@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Karama Deal Finder</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --border: #334155; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; max-width: 680px; margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    h1 { font-size: 1.25rem; margin: 0; }
+    #updated { font-size: 0.75rem; color: var(--muted); }
+    .search-box { width: 100%; padding: 12px 14px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; margin-bottom: 10px; }
+    .search-box:focus { border-color: var(--accent); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; cursor: pointer; }
+    .chip.active { background: var(--accent); color: #052e16; border-color: var(--accent); font-weight: 600; }
+    .controls { display: flex; gap: 8px; margin: 8px 0 14px; }
+    select { flex: 1; padding: 8px 10px; border-radius: 10px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 0.85rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .store-badge { display: inline-block; background: #0f172a; color: var(--accent); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; margin-right: 6px; }
+    .price-col { text-align: right; flex-shrink: 0; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .unit { font-size: 0.75rem; color: var(--muted); }
+    .flyer-link { display: inline-block; margin-top: 6px; font-size: 0.75rem; color: #38bdf8; text-decoration: none; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Karama Deal Finder</h1>
+    <span id="updated">Loading...</span>
+  </header>
+
+  <input id="q" class="search-box" type="search" placeholder="Search chicken, eggs, dates, milk..." autocomplete="off" />
+
+  <div class="chips" id="chips"></div>
+
+  <div class="controls">
+    <select id="storeFilter">
+      <option value="all">All 8 Karama Stores</option>
+      <option>LuLu</option><option>Nesto</option><option>Al Madina</option>
+      <option>Day to Day</option><option>VIVA</option><option>West Zone</option>
+      <option>Centro</option><option>KM Trading</option>
+    </select>
+    <select id="sortBy">
+      <option value="unit">Sort: Cheapest / Unit</option>
+      <option value="price">Sort: Lowest Pack Price</option>
+      <option value="store">Sort: Store A–Z</option>
+    </select>
+  </div>
+
+  <div id="results"></div>
+
+  <script>
+    const CATEGORIES = ["all", "chicken", "eggs", "milk", "vegetables", "fish", "seafood", "cashew", "dates", "pista"];
+    let allDeals = [];
+    let activeCat = "all";
+
+    const chipsEl = document.getElementById("chips");
+    CATEGORIES.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (cat === "all" ? " active" : "");
+      btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      btn.onclick = () => {
+        activeCat = cat;
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      };
+      chipsEl.appendChild(btn);
+    });
+
+    function isNotExpired(dateStr) {
+      if (!dateStr) return true;
+      const today = new Date().toISOString().slice(0, 10);
+      return dateStr >= today;
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const store = document.getElementById("storeFilter").value;
+      const sort = document.getElementById("sortBy").value;
+
+      let list = allDeals.filter(d => {
+        if (!isNotExpired(d.valid_until)) return false;
+        if (activeCat !== "all" && (d.category || "").toLowerCase() !== activeCat) return false;
+        if (store !== "all" && (d.store || "").toLowerCase() !== store.toLowerCase()) return false;
+        if (q) {
+          const hay = `${d.item} ${d.category} ${d.store} ${d.pack_size}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === "unit") return (a.unit_price_aed ?? a.price_aed) - (b.unit_price_aed ?? b.price_aed);
+        if (sort === "price") return a.price_aed - b.price_aed;
+        return (a.store || "").localeCompare(b.store || "");
+      });
+
+      const el = document.getElementById("results");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty">No active deals match your filter.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(d => `
+        <div class="card">
+          <div>
+            <div><span class="store-badge">${d.store}</span><strong>${d.item}</strong></div>
+            <div class="meta">${d.pack_size || ""} · Valid till ${d.valid_until || "N/A"}</div>
+            ${d.flyer_url ? `<a class="flyer-link" href="${d.flyer_url}" target="_blank" rel="noopener">View flyer →</a>` : ""}
+          </div>
+          <div class="price-col">
+            <div class="price">AED ${Number(d.price_aed).toFixed(2)}</div>
+            ${d.unit_price_aed ? `<div class="unit">AED ${Number(d.unit_price_aed).toFixed(2)} / ${d.unit_label || "kg"}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    ["q", "storeFilter", "sortBy"].forEach(id => document.getElementById(id).addEventListener("input", render));
+
+    fetch("./deals.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allDeals = data.deals || [];
+        const dt = data.updated_at ? new Date(data.updated_at).toLocaleDateString("en-AE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Unknown";
+        document.getElementById("updated").textContent = `Updated ${dt}`;
+        render();
+      })
+      .catch(() => {
+        document.getElementById("results").innerHTML = `<div class="empty">No deals.json found yet. Run the GitHub Action to populate deals.</div>`;
+      });
+  </script>
+</body>
+</html>
