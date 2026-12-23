@@ -1,0 +1,681 @@
+{
+  "eggs|mayas fresh egg 30s": [
+    {
+      "date": "2026-12-23",
+      "metric": 0.53,
+      "store": "Al Maya"
+    }
+  ],
+  "chicken|sadia whole chicken": [
+    {
+      "date": "2026-12-23",
+      "metric": 12.72,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|orange valencia": [
+    {
+      "date": "2026-12-23",
+      "metric": 2.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|red onion": [
+    {
+      "date": "2026-12-23",
+      "metric": 4.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|beetroot": [
+    {
+      "date": "2026-12-23",
+      "metric": 1.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|green cabbage": [
+    {
+      "date": "2026-12-23",
+      "metric": 3.99,
+      "store": "Al Maya"
+    }
+  ],
+  "electronics|portable stainless steel charcoal": [
+    {
+      "date": "2026-12-23",
+      "metric": 35.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|blackdecker capsule coffee maker": [
+    {
+      "date": "2026-12-23",
+      "metric": 299.0,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|capocamp camping chair asstd": [
+    {
+      "date": "2026-12-23",
+      "metric": 69.0,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|royalford pearl insula hotpot": [
+    {
+      "date": "2026-12-23",
+      "metric": 59.0,
+      "store": "Nesto"
+    }
+  ],
+  "eggs|west zone fresh eggs": [
+    {
+      "date": "2026-12-23",
+      "metric": 0.5,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken wings": [
+    {
+      "date": "2026-12-23",
+      "metric": 11.06,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken thighs": [
+    {
+      "date": "2026-12-23",
+      "metric": 13.28,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken whole legs": [
+    {
+      "date": "2026-12-23",
+      "metric": 13.28,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken griller": [
+    {
+      "date": "2026-12-23",
+      "metric": 12.27,
+      "store": "West Zone"
+    }
+  ],
+  "electronics|asus vivobook laptop": [
+    {
+      "date": "2026-12-23",
+      "metric": 1699.0,
+      "store": "KM Trading"
+    }
+  ],
+  "electronics|nano uhd": [
+    {
+      "date": "2026-12-23",
+      "metric": 1649.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|braun food processor 0132": [
+    {
+      "date": "2026-12-23",
+      "metric": 149.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|lenovo laptop ideapad slim": [
+    {
+      "date": "2026-12-23",
+      "metric": 2299.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|lenovo tablet one 305fu": [
+    {
+      "date": "2026-12-23",
+      "metric": 449.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|huawei tablet matepad": [
+    {
+      "date": "2026-12-23",
+      "metric": 1499.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|asus laptop vivobook e1404ta": [
+    {
+      "date": "2026-12-23",
+      "metric": 1249.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|acer laptop aspire lite": [
+    {
+      "date": "2026-12-23",
+      "metric": 2499.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|laptop omnibook": [
+    {
+      "date": "2026-12-23",
+      "metric": 3199.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|apple iphone pro max": [
+    {
+      "date": "2026-12-23",
+      "metric": 4449.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|samsung a18 lte smartphone": [
+    {
+      "date": "2026-12-23",
+      "metric": 769.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|samsung a08 lte smartphone": [
+    {
+      "date": "2026-12-23",
+      "metric": 549.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|huawei pura 90s pro": [
+    {
+      "date": "2026-12-23",
+      "metric": 2499.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|swiss military smartwatch alps4": [
+    {
+      "date": "2026-12-23",
+      "metric": 149.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|apple airpods": [
+    {
+      "date": "2026-12-23",
+      "metric": 349.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|anker soundcore p41i tws": [
+    {
+      "date": "2026-12-23",
+      "metric": 129.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|sony linkbuds wfl910": [
+    {
+      "date": "2026-12-23",
+      "metric": 199.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|belkin charger port gan": [
+    {
+      "date": "2026-12-23",
+      "metric": 95.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|epson projector ef22": [
+    {
+      "date": "2026-12-23",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|jbl soundbar mk2 black": [
+    {
+      "date": "2026-12-23",
+      "metric": 699.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|jbl bluetooth speaker partybox": [
+    {
+      "date": "2026-12-23",
+      "metric": 1699.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|c509dhg super drum series": [
+    {
+      "date": "2026-12-23",
+      "metric": 2299.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|mf100w70wgcc washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 899.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|mf200d80wbtgcc washer dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1749.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wan28282gc front load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1999.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wfl 08122s sbme front": [
+    {
+      "date": "2026-12-23",
+      "metric": 1999.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wte1014xm front load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 2099.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|alt2000m top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1599.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|awduhn1400lupsg top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1499.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|awm1100jupbsg top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1099.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|f318tlg fully auto washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1799.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wt312023ut top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 2299.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|zwm30psb mini washer with": [
+    {
+      "date": "2026-12-23",
+      "metric": 279.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|atl1100m top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 1099.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|f408tlw top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 899.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|fftm118x1sbsgcc heat pump tumble": [
+    {
+      "date": "2026-12-23",
+      "metric": 2699.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wt3k1123ut top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 899.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|zpb105888g fully auto washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 899.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|zpb80888g top load washer": [
+    {
+      "date": "2026-12-23",
+      "metric": 799.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|air brush multi dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 599.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bhd hair dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 149.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|brhd425sse hd42 hair dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 259.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bri92160 lumea advanced ipl": [
+    {
+      "date": "2026-12-23",
+      "metric": 1199.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|d580 ceramic hair dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 159.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|hair dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 89.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|hair styler": [
+    {
+      "date": "2026-12-23",
+      "metric": 239.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|styler brush": [
+    {
+      "date": "2026-12-23",
+      "metric": 339.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|styler onestep blowdry": [
+    {
+      "date": "2026-12-23",
+      "metric": 279.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|babc451sde hair curler": [
+    {
+      "date": "2026-12-23",
+      "metric": 149.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bhb86203 hair curler": [
+    {
+      "date": "2026-12-23",
+      "metric": 109.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bhs37503 hair straightener": [
+    {
+      "date": "2026-12-23",
+      "metric": 109.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|ehhv70 hair straightener": [
+    {
+      "date": "2026-12-23",
+      "metric": 249.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|ehka11 hair styler": [
+    {
+      "date": "2026-12-23",
+      "metric": 79.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|hs00 airwrap multistyler": [
+    {
+      "date": "2026-12-23",
+      "metric": 2179.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|rvdr5279arb1 hair dryer": [
+    {
+      "date": "2026-12-23",
+      "metric": 229.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|rvfb7021parb pediprep foot spa": [
+    {
+      "date": "2026-12-23",
+      "metric": 129.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|st3919sde hair straightener black": [
+    {
+      "date": "2026-12-23",
+      "metric": 199.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|08171027 cordless trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 499.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|086891136 corded trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 159.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|3026318 elite 8in1 multi": [
+    {
+      "date": "2026-12-23",
+      "metric": 169.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bt366515 3000 series beard": [
+    {
+      "date": "2026-12-23",
+      "metric": 169.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bt7520 series beard trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 389.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bt9520 series9 grooming kit": [
+    {
+      "date": "2026-12-23",
+      "metric": 469.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|ergb96 trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 299.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|ergk60 tshaped men trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 199.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|hc5050 hair clipper": [
+    {
+      "date": "2026-12-23",
+      "metric": 229.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|07064027 rechargeable electric cordless": [
+    {
+      "date": "2026-12-23",
+      "metric": 169.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|09657027 multi cut hair": [
+    {
+      "date": "2026-12-23",
+      "metric": 179.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|3028664 allinone cordless trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 109.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|3029380 color pro cordcordless": [
+    {
+      "date": "2026-12-23",
+      "metric": 109.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|9677cc series pro waterproof": [
+    {
+      "date": "2026-12-23",
+      "metric": 1899.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|bt361715 beard trimmer": [
+    {
+      "date": "2026-12-23",
+      "metric": 129.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|gbs4180 smart body fat": [
+    {
+      "date": "2026-12-23",
+      "metric": 69.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|hx333323 sonicare compact flosser": [
+    {
+      "date": "2026-12-23",
+      "metric": 279.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|wb2602 smart bathroom scale": [
+    {
+      "date": "2026-12-23",
+      "metric": 49.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "pantry & other|davidoff adventure perfume for": [
+    {
+      "date": "2026-12-23",
+      "metric": 89.0,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|davidoff cool water for": [
+    {
+      "date": "2026-12-23",
+      "metric": 54.4,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "pantry & other|hugo boss bottled unlimited": [
+    {
+      "date": "2026-12-23",
+      "metric": 103.1,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "pantry & other|leader sport sport cm003": [
+    {
+      "date": "2026-12-23",
+      "metric": 5.0,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|nike pacific womens laced": [
+    {
+      "date": "2026-12-23",
+      "metric": 79.39,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|bottled night perfume for": [
+    {
+      "date": "2026-12-23",
+      "metric": 100.8,
+      "store": "Union Coop"
+    }
+  ],
+  "electronics|mobile phone renewed galaxy": [
+    {
+      "date": "2026-12-23",
+      "metric": 1400.0,
+      "store": "Sharaf DG"
+    }
+  ]
+}

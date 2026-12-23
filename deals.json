@@ -1,6 +1,6 @@
 {
-  "updated_at": "23 Dec 2026, 04:01 PM GST",
-  "total_items": 116,
+  "updated_at": "23 Dec 2026, 08:36 PM GST",
+  "total_items": 97,
   "items": [
     {
       "item": "Maya’s Fresh Egg 30’s",
@@ -14,7 +14,8 @@
       "valid_until": "Dec 27",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
     },
     {
       "item": "Sadia Whole Chicken",
@@ -28,10 +29,26 @@
       "valid_until": "Dec 27",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Red Onion Per Kg",
+      "item": "Orange Valencia",
+      "pack_size": "1 kg",
+      "store": "Al Maya",
+      "category": "Vegetables",
+      "offer_price": 2.99,
+      "regular_price": 3.99,
+      "unit_price": "AED 2.99/kg",
+      "unit_price_numeric": 2.99,
+      "valid_until": "Dec 27",
+      "is_steal": true,
+      "image_url": "",
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
+    },
+    {
+      "item": "Red Onion",
       "pack_size": "1 kg",
       "store": "Al Maya",
       "category": "Vegetables",
@@ -42,38 +59,11 @@
       "valid_until": "Dec 27",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Carrot Per Kg",
-      "pack_size": "1 kg",
-      "store": "Al Maya",
-      "category": "Vegetables",
-      "offer_price": 4.99,
-      "regular_price": 15.99,
-      "unit_price": "AED 4.99/kg",
-      "unit_price_numeric": 4.99,
-      "valid_until": "Dec 27",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
-    },
-    {
-      "item": "Shrimp Medium 500gm",
-      "pack_size": "500gm",
-      "store": "Al Maya",
-      "category": "Fish & Seafood",
-      "offer_price": 12.99,
-      "regular_price": 12.99,
-      "unit_price": "AED 25.98/kg",
-      "unit_price_numeric": 25.98,
-      "valid_until": "Dec 27",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
-    },
-    {
-      "item": "Beetroot Per Kg",
+      "item": "Beetroot",
       "pack_size": "1 kg",
       "store": "Al Maya",
       "category": "Vegetables",
@@ -84,10 +74,11 @@
       "valid_until": "Dec 27",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Green Cabbage Per Kg",
+      "item": "Green Cabbage",
       "pack_size": "1 kg",
       "store": "Al Maya",
       "category": "Vegetables",
@@ -98,7 +89,8 @@
       "valid_until": "Dec 27",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "is_30d_low": false
     },
     {
       "item": "Portable Stainless Steel Charcoal Grill With Stand",
@@ -110,9 +102,10 @@
       "unit_price": "AED 35.00/pc",
       "unit_price_numeric": 35.0,
       "valid_until": "Jan 3",
-      "is_steal": false,
+      "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/"
+      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/",
+      "is_30d_low": false
     },
     {
       "item": "Black+Decker Capsule Coffee Maker BD-CCM100-B5",
@@ -124,9 +117,10 @@
       "unit_price": "AED 299.00/pc",
       "unit_price_numeric": 299.0,
       "valid_until": "Jan 3",
-      "is_steal": false,
+      "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/"
+      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/",
+      "is_30d_low": false
     },
     {
       "item": "CapoCamp Camping Chair asstd.",
@@ -138,9 +132,25 @@
       "unit_price": "AED 69.00/pc",
       "unit_price_numeric": 69.0,
       "valid_until": "Jan 3",
-      "is_steal": false,
+      "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/"
+      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/",
+      "is_30d_low": false
+    },
+    {
+      "item": "Royalford Pearl Insula Hotpot Set asstd.",
+      "pack_size": "1 set",
+      "store": "Nesto",
+      "category": "Pantry & Other",
+      "offer_price": 59.0,
+      "regular_price": 79.0,
+      "unit_price": "AED 59.00/set",
+      "unit_price_numeric": 59.0,
+      "valid_until": "Jan 3",
+      "is_steal": true,
+      "image_url": "",
+      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-winter-surprise-18-december-3-january-2027/",
+      "is_30d_low": false
     },
     {
       "item": "West Zone Fresh Eggs",
@@ -151,630 +161,390 @@
       "regular_price": 14.95,
       "unit_price": "AED 0.50/egg",
       "unit_price_numeric": 0.5,
-      "valid_until": "Dec 25",
+      "valid_until": "25 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Sadia Chicken Wings Amos Peelerz Holiday Mix",
-      "pack_size": "900g",
+      "item": "Sadia Chicken Wings",
+      "pack_size": "900 g",
       "store": "West Zone",
       "category": "Chicken",
-      "offer_price": 22.95,
-      "regular_price": 22.95,
-      "unit_price": "AED 25.50/kg",
-      "unit_price_numeric": 25.5,
-      "valid_until": "Dec 25",
+      "offer_price": 9.95,
+      "regular_price": 9.95,
+      "unit_price": "AED 11.06/kg",
+      "unit_price_numeric": 11.06,
+      "valid_until": "25 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Mayda Tender Chicken Breast",
-      "pack_size": "450g",
+      "item": "Sadia Chicken Thighs",
+      "pack_size": "900 g",
       "store": "West Zone",
       "category": "Chicken",
-      "offer_price": 13.95,
-      "regular_price": 13.95,
-      "unit_price": "AED 31.00/kg",
-      "unit_price_numeric": 31.0,
-      "valid_until": "Dec 25",
+      "offer_price": 11.95,
+      "regular_price": 11.95,
+      "unit_price": "AED 13.28/kg",
+      "unit_price_numeric": 13.28,
+      "valid_until": "25 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/",
+      "is_30d_low": false
+    },
+    {
+      "item": "Sadia Chicken Whole Legs",
+      "pack_size": "900 g",
+      "store": "West Zone",
+      "category": "Chicken",
+      "offer_price": 11.95,
+      "regular_price": 11.95,
+      "unit_price": "AED 13.28/kg",
+      "unit_price_numeric": 13.28,
+      "valid_until": "25 Dec 2026",
+      "is_steal": false,
+      "image_url": "",
+      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/",
+      "is_30d_low": false
     },
     {
       "item": "Sadia Chicken Griller",
-      "pack_size": "1100g",
+      "pack_size": "1100 g",
       "store": "West Zone",
       "category": "Chicken",
       "offer_price": 13.5,
       "regular_price": 13.5,
       "unit_price": "AED 12.27/kg",
       "unit_price_numeric": 12.27,
-      "valid_until": "Dec 25",
+      "valid_until": "25 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/west-zone-merry-christmas-to-18-25-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "ASUS Vivobook Go 14",
+      "item": "ASUS VivoBook Go 14 Laptop",
       "pack_size": "1 unit",
-      "store": "ASUS",
+      "store": "KM Trading",
       "category": "Electronics",
       "offer_price": 1699.0,
       "regular_price": 2199.0,
       "unit_price": "AED 1699.00/unit",
       "unit_price_numeric": 1699.0,
-      "valid_until": "Dec 30",
+      "valid_until": "30 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-23-30-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-23-30-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "LG Nano AI 4K UHD TV 65\"",
+      "item": "LG Nano AI 4K UHD TV",
       "pack_size": "65 inch",
-      "store": "LG",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 1649.0,
       "regular_price": 2699.0,
       "unit_price": "AED 1649.00/unit",
       "unit_price_numeric": 1649.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Braun food processor FP 0132",
+      "item": "Braun Food Processor FP 0132",
       "pack_size": "1 unit",
-      "store": "Braun",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 149.0,
       "regular_price": 299.0,
       "unit_price": "AED 149.00/unit",
       "unit_price_numeric": 149.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Lenovo laptop IdeaPad Slim 3",
+      "item": "Lenovo Laptop IdeaPad Slim 3",
       "pack_size": "1 unit",
-      "store": "Lenovo",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 2299.0,
       "regular_price": 3449.0,
       "unit_price": "AED 2299.00/unit",
       "unit_price_numeric": 2299.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Motorola G87 dual sim smartphone",
+      "item": "Lenovo Tablet One 305FU",
       "pack_size": "1 unit",
-      "store": "Motorola",
-      "category": "Electronics",
-      "offer_price": 1099.0,
-      "regular_price": 1299.0,
-      "unit_price": "AED 1099.00/unit",
-      "unit_price_numeric": 1099.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Lenovo tablet One 305FU",
-      "pack_size": "1 unit",
-      "store": "Lenovo",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 449.0,
       "regular_price": 699.0,
       "unit_price": "AED 449.00/unit",
       "unit_price_numeric": 449.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Huawei tablet MatePad",
+      "item": "Huawei Tablet MatePad",
       "pack_size": "1 unit",
-      "store": "Huawei",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 1499.0,
       "regular_price": 1999.0,
       "unit_price": "AED 1499.00/unit",
       "unit_price_numeric": 1499.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "HP 2in1 AI laptop 14KC0003",
-      "pack_size": "1 unit",
-      "store": "HP",
-      "category": "Electronics",
-      "offer_price": 5399.0,
-      "regular_price": 5999.0,
-      "unit_price": "AED 5399.00/unit",
-      "unit_price_numeric": 5399.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
       "item": "Asus Laptop Vivobook Go E1404TA",
       "pack_size": "1 unit",
-      "store": "Asus",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 1249.0,
       "regular_price": 1999.0,
       "unit_price": "AED 1249.00/unit",
       "unit_price_numeric": 1249.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Acer laptop Aspire Lite",
+      "item": "Acer Laptop Aspire Lite",
       "pack_size": "1 unit",
-      "store": "Acer",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 2499.0,
       "regular_price": 2999.0,
       "unit_price": "AED 2499.00/unit",
       "unit_price_numeric": 2499.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Lenovo 2in1 AI laptop Yoga 7",
-      "pack_size": "1 unit",
-      "store": "Lenovo",
-      "category": "Electronics",
-      "offer_price": 4399.0,
-      "regular_price": 4799.0,
-      "unit_price": "AED 4399.00/unit",
-      "unit_price_numeric": 4399.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "HP AI laptop OmniBook 3 14-hv0001",
+      "item": "HP AI Laptop OmniBook 3",
       "pack_size": "1 unit",
-      "store": "HP",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 3199.0,
       "regular_price": 3699.0,
       "unit_price": "AED 3199.00/unit",
       "unit_price_numeric": 3199.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "HP gaming laptop Hyper X Omen 15-gb0011",
-      "pack_size": "1 unit",
-      "store": "HP",
-      "category": "Electronics",
-      "offer_price": 6399.0,
-      "regular_price": 7599.0,
-      "unit_price": "AED 6399.00/unit",
-      "unit_price_numeric": 6399.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Lenovo gaming laptop LOQ",
-      "pack_size": "1 unit",
-      "store": "Lenovo",
-      "category": "Electronics",
-      "offer_price": 3499.0,
-      "regular_price": 3899.0,
-      "unit_price": "AED 3499.00/unit",
-      "unit_price_numeric": 3499.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Epson printer EcoTank L3351",
+      "item": "Apple iPhone 17 Pro Max",
       "pack_size": "1 unit",
-      "store": "Epson",
-      "category": "Electronics",
-      "offer_price": 599.0,
-      "regular_price": 719.0,
-      "unit_price": "AED 599.00/unit",
-      "unit_price_numeric": 599.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "HP printer smart tank 530",
-      "pack_size": "1 unit",
-      "store": "HP",
-      "category": "Electronics",
-      "offer_price": 739.0,
-      "regular_price": 949.0,
-      "unit_price": "AED 739.00/unit",
-      "unit_price_numeric": 739.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Brother printer DCP-T536W",
-      "pack_size": "1 unit",
-      "store": "Brother",
-      "category": "Electronics",
-      "offer_price": 529.0,
-      "regular_price": 599.0,
-      "unit_price": "AED 529.00/unit",
-      "unit_price_numeric": 529.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Canon printer G3480",
-      "pack_size": "1 unit",
-      "store": "Canon",
-      "category": "Electronics",
-      "offer_price": 689.0,
-      "regular_price": 899.0,
-      "unit_price": "AED 689.00/unit",
-      "unit_price_numeric": 689.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Sandisk solid state drive E31 G25",
-      "pack_size": "1 unit",
-      "store": "SanDisk",
-      "category": "Electronics",
-      "offer_price": 659.0,
-      "regular_price": 699.0,
-      "unit_price": "AED 659.00/unit",
-      "unit_price_numeric": 659.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Lexar solid state drive SL300",
-      "pack_size": "1 unit",
-      "store": "Lexar",
-      "category": "Electronics",
-      "offer_price": 959.0,
-      "regular_price": 1299.0,
-      "unit_price": "AED 959.00/unit",
-      "unit_price_numeric": 959.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Apple iPhone 17 pro max",
-      "pack_size": "1 unit",
-      "store": "Apple",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 4449.0,
       "regular_price": 5099.0,
       "unit_price": "AED 4449.00/unit",
       "unit_price_numeric": 4449.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Oppo A7 Pro dual sim smartphone",
+      "item": "Samsung A18 LTE Smartphone",
       "pack_size": "1 unit",
-      "store": "Oppo",
-      "category": "Electronics",
-      "offer_price": 1589.0,
-      "regular_price": 1619.0,
-      "unit_price": "AED 1589.00/unit",
-      "unit_price_numeric": 1589.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Honor 600 Lite dual sim smartphone + Honor X10 Lite",
-      "pack_size": "1 unit",
-      "store": "Honor",
-      "category": "Electronics",
-      "offer_price": 1199.0,
-      "regular_price": 1299.0,
-      "unit_price": "AED 1199.00/unit",
-      "unit_price_numeric": 1199.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Samsung A18 LTE dual sim smartphone",
-      "pack_size": "1 unit",
-      "store": "Samsung",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 769.0,
       "regular_price": 909.0,
       "unit_price": "AED 769.00/unit",
       "unit_price_numeric": 769.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Samsung A08 LTE dual sim smartphone",
+      "item": "Samsung A08 LTE Smartphone",
       "pack_size": "1 unit",
-      "store": "Samsung",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 549.0,
       "regular_price": 659.0,
       "unit_price": "AED 549.00/unit",
       "unit_price_numeric": 549.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Xiaomi Redmi Note 17 Pro dual sim smartphone",
+      "item": "Huawei Pura 90S Pro Smartphone",
       "pack_size": "1 unit",
-      "store": "Xiaomi",
-      "category": "Electronics",
-      "offer_price": 1529.0,
-      "regular_price": 1699.0,
-      "unit_price": "AED 1529.00/unit",
-      "unit_price_numeric": 1529.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Motorola Edge 70 Fusion dual sim smartphone",
-      "pack_size": "1 unit",
-      "store": "Motorola",
-      "category": "Electronics",
-      "offer_price": 1249.0,
-      "regular_price": 1459.0,
-      "unit_price": "AED 1249.00/unit",
-      "unit_price_numeric": 1249.0,
-      "valid_until": "Dec 24",
-      "is_steal": false,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Huawei Pura 90S Pro dual sim smartphone",
-      "pack_size": "1 unit",
-      "store": "Huawei",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 2499.0,
       "regular_price": 3249.0,
       "unit_price": "AED 2499.00/unit",
       "unit_price_numeric": 2499.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Swiss Military smartwatch ALPS4",
+      "item": "Swiss Military Smartwatch ALPS4",
       "pack_size": "1 unit",
-      "store": "Swiss Military",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 149.0,
       "regular_price": 299.0,
       "unit_price": "AED 149.00/unit",
       "unit_price_numeric": 149.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Apple airpods 4",
+      "item": "Apple AirPods 4",
       "pack_size": "1 unit",
-      "store": "Apple",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 349.0,
       "regular_price": 549.0,
       "unit_price": "AED 349.00/unit",
       "unit_price_numeric": 349.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Anker Soundcore P41I TWS",
+      "item": "Anker Soundcore P41I TWS Earbuds",
       "pack_size": "1 unit",
-      "store": "Anker",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 129.0,
       "regular_price": 169.0,
       "unit_price": "AED 129.00/unit",
       "unit_price_numeric": 129.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Honor earbuds Clip 2 Pro",
+      "item": "Sony Linkbuds WFL910",
       "pack_size": "1 unit",
-      "store": "Honor",
-      "category": "Electronics",
-      "offer_price": 199.0,
-      "regular_price": 299.0,
-      "unit_price": "AED 199.00/unit",
-      "unit_price_numeric": 199.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Sony linkbuds WFL910",
-      "pack_size": "1 unit",
-      "store": "Sony",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 199.0,
       "regular_price": 599.0,
       "unit_price": "AED 199.00/unit",
       "unit_price_numeric": 199.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Belkin charger 3 port GaN",
+      "item": "Belkin Charger 3 Port GaN",
       "pack_size": "1 unit",
-      "store": "Belkin",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 95.0,
       "regular_price": 175.0,
       "unit_price": "AED 95.00/unit",
       "unit_price_numeric": 95.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Anker magnetic power bank 622",
+      "item": "EPSON Projector EF-22",
       "pack_size": "1 unit",
-      "store": "Anker",
-      "category": "Electronics",
-      "offer_price": 99.0,
-      "regular_price": 149.0,
-      "unit_price": "AED 99.00/unit",
-      "unit_price_numeric": 99.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Mophi ess power bank",
-      "pack_size": "1 unit",
-      "store": "Mophie",
-      "category": "Electronics",
-      "offer_price": 49.0,
-      "regular_price": 129.0,
-      "unit_price": "AED 49.00/unit",
-      "unit_price_numeric": 49.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "EPSON PROJECTOR EF-22",
-      "pack_size": "1 unit",
-      "store": "Epson",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 1999.0,
       "regular_price": 2549.0,
       "unit_price": "AED 1999.00/unit",
       "unit_price_numeric": 1999.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "Anker bluetooth headphone soundcore Q11i",
+      "item": "JBL Soundbar 2.1 DB MK2 Black",
       "pack_size": "1 unit",
-      "store": "Anker",
+      "store": "Carrefour",
       "category": "Electronics",
-      "offer_price": 79.0,
-      "regular_price": 129.0,
-      "unit_price": "AED 79.00/unit",
-      "unit_price_numeric": 79.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Philips wireless headphone NC TAH6000 WH",
-      "pack_size": "1 unit",
-      "store": "Philips",
-      "category": "Electronics",
-      "offer_price": 149.0,
-      "regular_price": 249.0,
-      "unit_price": "AED 149.00/unit",
-      "unit_price_numeric": 149.0,
-      "valid_until": "Dec 24",
-      "is_steal": true,
-      "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
-    },
-    {
-      "item": "Sony soundbar HTS100",
-      "pack_size": "1 unit",
-      "store": "Sony",
-      "category": "Electronics",
-      "offer_price": 249.0,
-      "regular_price": 319.0,
-      "unit_price": "AED 249.00/unit",
-      "unit_price_numeric": 249.0,
-      "valid_until": "Dec 24",
+      "offer_price": 699.0,
+      "regular_price": 899.0,
+      "unit_price": "AED 699.00/unit",
+      "unit_price_numeric": 699.0,
+      "valid_until": "24 Dec 2026",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
-      "item": "JBL bluetooth speaker partybox 330",
+      "item": "JBL Bluetooth Speaker Partybox 330",
       "pack_size": "1 unit",
-      "store": "Harman",
+      "store": "Carrefour",
       "category": "Electronics",
       "offer_price": 1699.0,
       "regular_price": 2399.0,
       "unit_price": "AED 1699.00/unit",
       "unit_price_numeric": 1699.0,
-      "valid_until": "Dec 24",
+      "valid_until": "24 Dec 2026",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/"
+      "flyer_url": "https://3orod.net/ae/en/offers/carrefour-dubai-shopping-festival-15-24-december-2026/",
+      "is_30d_low": false
     },
     {
       "item": "C509DHG Super Drum Series G5 Front Load Heat Pump Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 2299.0,
@@ -784,11 +554,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "MF100W70WGCC Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 899.9,
@@ -796,13 +567,14 @@
       "unit_price": "AED 899.90/unit",
       "unit_price_numeric": 899.9,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "MF200D80WBT-GCC Washer & Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1749.9,
@@ -812,11 +584,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "WAN28282GC Front Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1999.9,
@@ -826,11 +599,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "WFL 08122S SBME Front Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1999.0,
@@ -840,11 +614,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "WTE1014XM Front Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 2099.9,
@@ -854,11 +629,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "ALT-2000M Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1599.9,
@@ -868,11 +644,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "AW-DUHN1400LUP/SG Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1499.9,
@@ -882,11 +659,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "AW-M1100JUP(BSG) Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1099.9,
@@ -896,11 +674,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "F318TLG Fully Auto Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1799.9,
@@ -910,11 +689,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "WT312023UT Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 2299.9,
@@ -924,7 +704,8 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "ZWM30PSB Mini Washer With Shoe Brush 3 KG",
@@ -938,11 +719,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "ATL-1100M Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1099.0,
@@ -952,11 +734,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "F408TLW Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 899.0,
@@ -964,13 +747,14 @@
       "unit_price": "AED 899.00/unit",
       "unit_price_numeric": 899.0,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "FFTM118X1SBSGCC Heat Pump Tumble Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 2699.9,
@@ -980,11 +764,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "WT3K1123UT Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 899.9,
@@ -994,11 +779,12 @@
       "valid_until": "Dec 29",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "ZPB105-888G Fully Auto Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 899.9,
@@ -1006,13 +792,14 @@
       "unit_price": "AED 899.90/unit",
       "unit_price_numeric": 899.9,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "ZPB80-888G Top Load Washer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 799.9,
@@ -1022,11 +809,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-3/",
+      "is_30d_low": false
     },
     {
       "item": "Air Brush Multi Dryer Digital",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 599.0,
@@ -1036,11 +824,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
-      "item": "BHD…/23 Hair Dryer",
-      "pack_size": "1 unit",
+      "item": "BHD Hair Dryer",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 149.9,
@@ -1050,11 +839,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BRHD425SSE HD4.2 Hair Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 259.9,
@@ -1064,11 +854,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BRI921/60 Lumea Advanced IPL Hair Removal Device",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1199.9,
@@ -1078,11 +869,12 @@
       "valid_until": "Dec 29",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
-      "item": "D580… Ceramic Hair Dryer",
-      "pack_size": "1 unit",
+      "item": "D580 Ceramic Hair Dryer",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 159.0,
@@ -1092,11 +884,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "Hair Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 89.9,
@@ -1104,13 +897,14 @@
       "unit_price": "AED 89.90/unit",
       "unit_price_numeric": 89.9,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "Hair Styler",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 239.9,
@@ -1118,13 +912,14 @@
       "unit_price": "AED 239.90/unit",
       "unit_price_numeric": 239.9,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "Styler Brush 2 Pc",
-      "pack_size": "2 pcs",
+      "pack_size": "2 Pc",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 339.9,
@@ -1134,11 +929,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "Styler One-Step Blow-Dry",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 279.0,
@@ -1148,11 +944,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BABC451SDE Hair Curler",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 149.0,
@@ -1162,11 +959,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BHB862/03 Hair Curler",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 109.9,
@@ -1176,11 +974,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BHS375/03 Hair Straightener",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 109.9,
@@ -1190,11 +989,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "EHHV70 Hair Straightener",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 249.9,
@@ -1204,11 +1004,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "EHKA11 Hair Styler",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 79.9,
@@ -1218,11 +1019,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "HS00 Airwrap Multi-Styler",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 2179.9,
@@ -1232,11 +1034,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "RVDR5279ARB1 Hair Dryer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 229.9,
@@ -1246,11 +1049,12 @@
       "valid_until": "Dec 29",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
-      "item": "RVFB7021PARB 6167021 Pediprep Foot Spa With Nailcare Set",
-      "pack_size": "1 unit",
+      "item": "RVFB7021PARB Pediprep Foot Spa With Nailcare Set",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 129.9,
@@ -1260,11 +1064,12 @@
       "valid_until": "Dec 29",
       "is_steal": true,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "ST3919SDE Hair Straightener Black",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 199.0,
@@ -1272,13 +1077,14 @@
       "unit_price": "AED 199.00/unit",
       "unit_price_numeric": 199.0,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "08171-027 Cordless Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 499.0,
@@ -1288,11 +1094,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "086891136 Corded Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 159.9,
@@ -1300,13 +1107,14 @@
       "unit_price": "AED 159.90/unit",
       "unit_price_numeric": 159.9,
       "valid_until": "Dec 29",
-      "is_steal": true,
+      "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "3026318 Elite 8-in-1 Multi Grooming Kit",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 169.9,
@@ -1316,11 +1124,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BT3665/15 3000 Series Beard Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 169.9,
@@ -1330,11 +1139,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BT7520 Series 7 Beard Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 389.9,
@@ -1344,11 +1154,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BT9520 Series9 Grooming Kit",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 469.9,
@@ -1358,11 +1169,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "ERGB96 Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 299.9,
@@ -1372,11 +1184,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "ERGK60 T-Shaped Men Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 199.9,
@@ -1386,11 +1199,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "HC5050 Hair Clipper",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 229.9,
@@ -1400,11 +1214,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "07064-027 Rechargeable Electric Cordless Shaver",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 169.9,
@@ -1414,11 +1229,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
-      "item": "09657-027 Multi Cut Hair Clipper Cord/Cordless",
-      "pack_size": "1 unit",
+      "item": "09657-027 Multi Cut Hair Clipper",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 179.9,
@@ -1428,11 +1244,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "3028664 All-in-One Cordless Trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 109.9,
@@ -1442,11 +1259,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "3029380 Color Pro Cord/Cordless Clipper",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 109.9,
@@ -1456,11 +1274,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "9677CC Series 9 Pro+ Waterproof Shaver",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 1899.9,
@@ -1470,11 +1289,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "BT3617/15 Beard trimmer",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 129.9,
@@ -1484,11 +1304,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "GBS4180 Smart Body Fat Scale",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 69.9,
@@ -1498,11 +1319,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "HX3333/23 Sonicare Compact Flosser 1000 Oral Irrigator",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 279.9,
@@ -1512,11 +1334,12 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "WB-2602 Smart Bathroom Scale",
-      "pack_size": "1 unit",
+      "pack_size": "1 Unit",
       "store": "Sharaf DG",
       "category": "Electronics",
       "offer_price": 49.9,
@@ -1526,7 +1349,8 @@
       "valid_until": "Dec 29",
       "is_steal": false,
       "image_url": "",
-      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/"
+      "flyer_url": "https://3orod.net/ae/en/offers/sharaf-dg-22-29-december-2026-2/",
+      "is_30d_low": false
     },
     {
       "item": "Davidoff Adventure Perfume for Men Eau De Toilette 100ML",
@@ -1540,7 +1364,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/71iWAq1WL0L._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/carrefour/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/carrefour/",
+      "is_30d_low": false
     },
     {
       "item": "Davidoff Cool Water for Men Eau de Toilette 125ml",
@@ -1554,7 +1379,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/617QWBNClkL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/lulu/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/lulu/",
+      "is_30d_low": false
     },
     {
       "item": "Hugo Boss Bottled Unlimited Perfume for Men Eau De Toilette 100ML",
@@ -1568,7 +1394,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/61-N21hfDhL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/lulu/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/lulu/",
+      "is_30d_low": false
     },
     {
       "item": "Leader Sport TA Sport CM-003 Usha Carrom Men Coins",
@@ -1582,7 +1409,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/81f9BBeX6sL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/nesto/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/nesto/",
+      "is_30d_low": false
     },
     {
       "item": "W NIKE PACIFIC womens Laced Shoes",
@@ -1596,7 +1424,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/71l+6-a83jL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/nesto/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/nesto/",
+      "is_30d_low": false
     },
     {
       "item": "Bottled Night Perfume for Men Eau De Toilette 100ML",
@@ -1610,7 +1439,8 @@
       "valid_until": "Dec 31",
       "is_steal": false,
       "image_url": "https://m.media-amazon.com/images/I/51T9-PdiTCL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/union-coop/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/union-coop/",
+      "is_30d_low": false
     },
     {
       "item": "Mobile Phone (Renewed) Galaxy S23 5G 8GB/128GB Lavender",
@@ -1624,7 +1454,8 @@
       "valid_until": "Dec 31, 2026",
       "is_steal": true,
       "image_url": "https://m.media-amazon.com/images/I/61L68P3+fxL._AC_SL300_.jpg",
-      "flyer_url": "https://www.uaecatalogues.com/catalogue/sharaf-dg/"
+      "flyer_url": "https://www.uaecatalogues.com/catalogue/sharaf-dg/",
+      "is_30d_low": false
     }
   ]
 }
