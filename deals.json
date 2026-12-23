@@ -1,6 +1,6 @@
 {
-  "updated_at": "23 Dec 2026, 11:09 AM GST",
-  "total_items": 27,
+  "updated_at": "23 Dec 2026, 01:16 PM GST",
+  "total_items": 17,
   "items": [
     {
       "item": "Purple Fog iPhone 17 Pro Max Apple MagSafe Case",
@@ -21,11 +21,11 @@
       "store": "Al Maya",
       "category": "Eggs",
       "offer_price": 15.99,
-      "regular_price": 15.99,
+      "regular_price": 19.99,
       "unit_price": "AED 0.53/egg",
       "valid_until": "Dec 27",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -34,11 +34,11 @@
       "store": "Al Maya",
       "category": "Chicken",
       "offer_price": 13.99,
-      "regular_price": 13.99,
+      "regular_price": 17.99,
       "unit_price": "AED 12.72/kg",
       "valid_until": "Dec 27",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -51,7 +51,7 @@
       "unit_price": "AED 4.99/kg",
       "valid_until": "Dec 27",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -64,7 +64,7 @@
       "unit_price": "AED 4.99/kg",
       "valid_until": "Dec 27",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -77,7 +77,7 @@
       "unit_price": "AED 1.99/kg",
       "valid_until": "Dec 27",
       "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -90,7 +90,7 @@
       "unit_price": "AED 3.99/kg",
       "valid_until": "Dec 27",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/al-maya-year-savings-old-dubai-23-27-december-2026/"
     },
     {
@@ -103,72 +103,20 @@
       "unit_price": "AED 3.99/kg",
       "valid_until": "Dec 23",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
-    },
-    {
-      "item": "Medjool Dates Jumbo Palestine",
-      "pack_size": "500 gm",
-      "store": "Nesto",
-      "category": "Dates",
-      "offer_price": 17.99,
-      "regular_price": 32.99,
-      "unit_price": "AED 35.98/kg",
-      "valid_until": "Dec 23",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
-    },
-    {
-      "item": "Mihan UHT Full Fat Milk",
-      "pack_size": "4 x 1 Ltr",
-      "store": "Nesto",
-      "category": "Milk",
-      "offer_price": 9.99,
-      "regular_price": 16.99,
-      "unit_price": "AED 2.50/L",
-      "valid_until": "Dec 23",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
-    },
-    {
-      "item": "Qualiko Whole Frozen Chicken",
-      "pack_size": "1400 gm",
-      "store": "Nesto",
-      "category": "Chicken",
-      "offer_price": 14.99,
-      "regular_price": 21.99,
-      "unit_price": "AED 10.71/kg",
-      "valid_until": "Dec 23",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
-    },
-    {
-      "item": "King Fish Medium Whole",
-      "pack_size": "1 kg",
-      "store": "Nesto",
-      "category": "Fish & Seafood",
-      "offer_price": 17.99,
-      "regular_price": 39.99,
-      "unit_price": "AED 17.99/kg",
-      "valid_until": "Dec 23",
-      "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
     },
     {
       "item": "Cashew Nut Plain/Roasted W320",
       "pack_size": "500 gm",
       "store": "Nesto",
-      "category": "Cashew",
+      "category": "Cashew Nuts",
       "offer_price": 21.99,
       "regular_price": 29.99,
       "unit_price": "AED 43.98/kg",
       "valid_until": "Dec 23",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
     },
     {
@@ -181,20 +129,20 @@
       "unit_price": "AED 16.99/kg",
       "valid_until": "Dec 23",
       "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
     },
     {
-      "item": "Fresh Chicken",
+      "item": "King Fish Medium Whole",
       "pack_size": "1 kg",
       "store": "Nesto",
-      "category": "Chicken",
-      "offer_price": 11.99,
-      "regular_price": 17.99,
-      "unit_price": "AED 11.99/kg",
+      "category": "Fish & Seafood",
+      "offer_price": 17.99,
+      "regular_price": 39.99,
+      "unit_price": "AED 17.99/kg",
       "valid_until": "Dec 23",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
+      "is_steal": true,
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
     },
     {
@@ -207,20 +155,7 @@
       "unit_price": "AED 44.99/kg",
       "valid_until": "Dec 23",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
-    },
-    {
-      "item": "Seabream (Local)",
-      "pack_size": "1 kg",
-      "store": "Nesto",
-      "category": "Fish & Seafood",
-      "offer_price": 29.99,
-      "regular_price": 42.99,
-      "unit_price": "AED 29.99/kg",
-      "valid_until": "Dec 23",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/nesto-dubai-mega-savings-21-23-december-2026/"
     },
     {
@@ -233,7 +168,7 @@
       "unit_price": "AED 0.43/egg",
       "valid_until": "Dec 2",
       "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
     },
     {
@@ -246,7 +181,7 @@
       "unit_price": "AED 11.11/kg",
       "valid_until": "Dec 2",
       "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
     },
     {
@@ -259,7 +194,7 @@
       "unit_price": "AED 1.99/kg",
       "valid_until": "Dec 2",
       "is_steal": true,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
     },
     {
@@ -272,20 +207,7 @@
       "unit_price": "AED 5.98/kg",
       "valid_until": "Dec 2",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
-    },
-    {
-      "item": "Terraviva Red Onion",
-      "pack_size": "1 kg",
-      "store": "VIVA",
-      "category": "Vegetables",
-      "offer_price": 3.99,
-      "regular_price": 5.99,
-      "unit_price": "AED 3.99/kg",
-      "valid_until": "Dec 2",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
     },
     {
@@ -298,60 +220,8 @@
       "unit_price": "AED 3.98/kg",
       "valid_until": "Dec 2",
       "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/",
+      "image_url": "",
       "flyer_url": "https://3orod.net/ae/en/offers/viva-26-november-2-december-2026/"
-    },
-    {
-      "item": "Frozen Chicken Griller",
-      "pack_size": "700 gm",
-      "store": "VIVA",
-      "category": "Chicken",
-      "offer_price": 7.99,
-      "regular_price": 12.99,
-      "unit_price": "AED 11.41/kg",
-      "valid_until": "Nov 25",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/"
-    },
-    {
-      "item": "Okra",
-      "pack_size": "250 gm",
-      "store": "VIVA",
-      "category": "Vegetables",
-      "offer_price": 2.99,
-      "regular_price": 3.99,
-      "unit_price": "AED 11.96/kg",
-      "valid_until": "Nov 25",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/"
-    },
-    {
-      "item": "Brown Onion",
-      "pack_size": "1 kg",
-      "store": "VIVA",
-      "category": "Vegetables",
-      "offer_price": 4.99,
-      "regular_price": 7.99,
-      "unit_price": "AED 4.99/kg",
-      "valid_until": "Nov 25",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/"
-    },
-    {
-      "item": "Tomato Round",
-      "pack_size": "500 gm",
-      "store": "VIVA",
-      "category": "Vegetables",
-      "offer_price": 2.99,
-      "regular_price": 5.99,
-      "unit_price": "AED 5.98/kg",
-      "valid_until": "Nov 25",
-      "is_steal": false,
-      "image_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/",
-      "flyer_url": "https://3orod.net/ae/en/offers/viva-19-25-november-2026/"
     }
   ]
 }
