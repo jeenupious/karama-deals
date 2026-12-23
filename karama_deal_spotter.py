@@ -182,16 +182,33 @@ async def send_telegram_alert(http: httpx.AsyncClient, data: dict):
         print("Skipping Telegram alert (no steals or missing credentials).")
         return
 
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    html_text = data["telegram_html"] + "\n\n🔍 <a href='https://jeenupious.github.io/karama-deals/'>Search all Karama prices live</a>"
+
     resp = await http.post(
-        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+        url,
         json={
             "chat_id": CHAT_ID,
-            "text": data["telegram_html"] + "\n\n🔍 <a href='https://jeenupious.github.io/karama-deals/'>Search all Karama prices live</a>",
+            "text": html_text[:4000],
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
         },
     )
     print("Telegram status:", resp.status_code)
+
+    # Fallback to plain text if Telegram rejects HTML formatting
+    if resp.status_code == 400:
+        print("Telegram 400 detail:", resp.text)
+        plain_text = BeautifulSoup(html_text, "html.parser").get_text()
+        resp2 = await http.post(
+            url,
+            json={
+                "chat_id": CHAT_ID,
+                "text": plain_text[:4000],
+                "disable_web_page_preview": True,
+            },
+        )
+        print("Telegram fallback status:", resp2.status_code, resp2.text if resp2.status_code != 200 else "")
 
 
 async def main():
