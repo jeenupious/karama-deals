@@ -20,7 +20,7 @@ DEALS_FILE = BASE_DIR / "deals.json"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-# Your selected Karama & nearby supermarkets + electronics
+# All 11 target stores around Al Karama / BurJuman + WoWDeals Dubai
 STORE_URLS = [
     ("LuLu Hypermarket", "https://3orod.net/ae/en/store/lulu-hypermarket/?town=dubai"),
     ("Nesto", "https://3orod.net/ae/en/store/nesto/?town=dubai"),
@@ -60,12 +60,19 @@ HEADERS = {
 
 
 async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
+    """Grab up to 2 newest flyer links per store so every store gets fair coverage."""
     found = []
+    seen_urls = set()
+
     for store_label, page_url in STORE_URLS:
+        store_count = 0
+        max_per_store = 4 if store_label == "WoWDeals Dubai" else 2
         try:
             resp = await http.get(page_url, headers=HEADERS, timeout=20)
             soup = BeautifulSoup(resp.text, "html.parser")
             for a in soup.find_all("a", href=True):
+                if store_count >= max_per_store:
+                    break
                 href = a["href"]
                 text = a.get_text(" ", strip=True)
                 low = f"{href} {text}".lower()
@@ -79,19 +86,27 @@ async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
                     else:
                         full_url = f"https://3orod.net{href}"
 
-                    if full_url not in [x["url"] for x in found]:
+                    if full_url not in seen_urls:
+                        seen_urls.add(full_url)
                         found.append({"store": store_label, "title": text[:80], "url": full_url})
+                        store_count += 1
         except Exception as exc:
             print(f"[WARN] {store_label}: {exc}")
-    return found[:20]
+    return found
 
 
 async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
     try:
         resp = await http.get(flyer["url"], headers=HEADERS, timeout=20)
         soup = BeautifulSoup(resp.text, "html.parser")
-        lines = []
 
+        # Grab page title / date header if present
+        header_txt = ""
+        h1 = soup.find("h1")
+        if h1:
+            header_txt = h1.get_text(" ", strip=True)
+
+        lines = []
         for tr in soup.find_all("tr"):
             cells = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
             if len(cells) >= 2 and "AED" in " ".join(cells):
@@ -107,38 +122,41 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
                     img_url = img["src"] if img and img.get("src", "").startswith("http") else ""
                     lines.append(f"{txt} {f'[IMG: {img_url}]' if img_url else ''}")
 
-        unique_lines = list(dict.fromkeys(lines))[:65]
+        unique_lines = list(dict.fromkeys(lines))[:55]
         if not unique_lines:
             return ""
-        return f"=== {flyer['store']} | {flyer['title']} ({flyer['url']}) ===\n" + "\n".join(unique_lines)
+        return (
+            f"=== STORE: {flyer['store']} | FLYER: {header_txt or flyer['title']} ({flyer['url']}) ===\n"
+            + "\n".join(unique_lines)
+        )
     except Exception as exc:
         print(f"[WARN] Flyer failed {flyer['url']}: {exc}")
         return ""
 
 
-def parse_and_compare_with_gemini(scraped_blob: str) -> dict:
+def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
+    """Extract active, non-expired items from a batch of 3-4 stores."""
     prompt = f"""
-    You are a Dubai supermarket price-indexing and deal-comparison engine for Al Karama, Dubai.
-    From the scraped flyers below, do TWO things:
+    Today's date in Dubai is: {today_str}.
+    You are a Dubai supermarket price-indexing engine for Al Karama, Dubai.
 
-    1. BUILD SEARCHABLE CATALOG (`all_items`):
-       Extract as many grocery, fresh food, household, and electronics items as possible (up to 120 items) with clean structured fields so a user can search any keyword (like "chicken", "eggs", "milk", "rice", "prawns", "cashew") and compare prices across supermarkets.
-       - Normalize pack sizes into a clear `unit_price` string when possible (e.g., "AED 9.33/kg", "AED 0.49/egg").
-       - Mark `"is_steal": true` ONLY if the item meets these strict weekly watchlist thresholds:
-         {WATCHLIST_RULES}
+    STRICT EXPIRY RULE:
+    - Check the flyer's valid dates / end date.
+    - COMPLETELY DROP any flyer or item whose end date is BEFORE {today_str}.
+    - Only keep items that are active on or after {today_str} (or have no end date listed and appear current).
 
-    2. BUILD WEEKLY TELEGRAM DIGEST (`telegram_html`):
-       Summarize ONLY the `"is_steal": true` winners grouped under:
-       🥚 <b>Eggs, Chicken &amp; Milk</b>
-       🐟 <b>Fish &amp; Seafood</b>
-       🥦 <b>Vegetables</b>
-       🥜 <b>Cashew, Dates &amp; Pista</b>
-       🔌 <b>Electronics &amp; Gadgets Steals</b>
-       End with a 2-line <b>Best Karama Route</b> recommendation.
+    EXTRACTION RULES:
+    - Extract up to 60 grocery, fresh food, household, and electronics items from this batch.
+    - Assign each item to ONE of these exact categories:
+      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
+    - Calculate `unit_price` (string like "AED 9.33/kg" or "AED 0.43/egg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray so items can be sorted fairly by unit cost).
+    - Mark `"is_steal": true` ONLY if the item meets these strict thresholds:
+      {WATCHLIST_RULES}
+    - Preserve exact `image_url` if `[IMG: ...]` is present, otherwise `""`.
 
-    Return valid JSON with this exact schema:
+    Return valid JSON:
     {{
-      "all_items": [
+      "items": [
         {{
           "item": "Sadia Whole Chicken",
           "pack_size": "1.5 kg",
@@ -147,18 +165,17 @@ def parse_and_compare_with_gemini(scraped_blob: str) -> dict:
           "offer_price": 13.99,
           "regular_price": 21.99,
           "unit_price": "AED 9.33/kg",
-          "valid_until": "Dec 25",
+          "unit_price_numeric": 9.33,
+          "valid_until": "Dec 27",
           "is_steal": true,
           "image_url": "https://...",
           "flyer_url": "https://..."
         }}
-      ],
-      "has_steals": true,
-      "telegram_html": "HTML message for Telegram (max 3500 chars)"
+      ]
     }}
 
-    SCRAPED DATA:
-    {scraped_blob[:35000]}
+    SCRAPED BATCH:
+    {batch_blob[:32000]}
     """
     for attempt in range(3):
         try:
@@ -170,20 +187,57 @@ def parse_and_compare_with_gemini(scraped_blob: str) -> dict:
                     temperature=0.1,
                 ),
             )
-            return json.loads(resp.text)
+            data = json.loads(resp.text)
+            return data.get("items", [])
         except Exception as exc:
-            print(f"[WARN] Gemini attempt {attempt + 1} failed: {exc}")
+            print(f"[WARN] Batch Gemini attempt {attempt + 1} failed: {exc}")
             time.sleep(5 * (attempt + 1))
-    return {"all_items": [], "has_steals": False, "telegram_html": ""}
+    return []
 
 
-async def send_telegram_alert(http: httpx.AsyncClient, data: dict):
-    if not TELEGRAM_BOT_TOKEN or not CHAT_ID or not data.get("has_steals"):
-        print("Skipping Telegram alert (no steals or missing credentials).")
+def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
+    """Create a clean, punchy Telegram digest omitting any empty categories."""
+    if not steal_items:
+        return ""
+
+    prompt = f"""
+    Today is {today_str}. Write a concise, clean Telegram HTML alert for a couple in Al Karama, Dubai based ONLY on these verified active steal deals:
+
+    {json.dumps(steal_items[:40], ensure_ascii=False)}
+
+    STRICT RULES:
+    - Group items under these headers ONLY IF that category has at least 1 item (OMIT any empty category completely):
+      🥚 <b>Eggs, Chicken &amp; Milk</b>
+      🐟 <b>Fish &amp; Seafood</b>
+      🥦 <b>Vegetables</b>
+      🥜 <b>Cashew, Dates &amp; Pista</b>
+      🔌 <b>Electronics &amp; Gadgets</b>
+    - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date)
+    - Escape any & as &amp; in HTML. Do NOT use <br> or unsupported tags.
+    - End with a 2-line <b>Best Karama Route</b> telling them which 1–2 stores give the biggest savings right now.
+    - Max 3200 characters. Return ONLY the HTML text (no markdown code fences).
+    """
+    for attempt in range(3):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(temperature=0.1),
+            )
+            return resp.text.strip()
+        except Exception as exc:
+            print(f"[WARN] Digest Gemini attempt {attempt + 1} failed: {exc}")
+            time.sleep(4 * (attempt + 1))
+    return ""
+
+
+async def send_telegram_alert(http: httpx.AsyncClient, html_body: str):
+    if not TELEGRAM_BOT_TOKEN or not CHAT_ID or not html_body:
+        print("Skipping Telegram alert (no active steals or missing credentials).")
         return
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    html_text = data["telegram_html"] + "\n\n🔍 <a href='https://jeenupious.github.io/karama-deals/'>Search all Karama prices live</a>"
+    html_text = html_body + "\n\n🔍 <a href='https://jeenupious.github.io/karama-deals/'>Search all Karama prices live</a>"
 
     resp = await http.post(
         url,
@@ -196,7 +250,6 @@ async def send_telegram_alert(http: httpx.AsyncClient, data: dict):
     )
     print("Telegram status:", resp.status_code)
 
-    # Fallback to plain text if Telegram rejects HTML formatting
     if resp.status_code == 400:
         print("Telegram 400 detail:", resp.text)
         plain_text = BeautifulSoup(html_text, "html.parser").get_text()
@@ -213,33 +266,55 @@ async def send_telegram_alert(http: httpx.AsyncClient, data: dict):
 
 async def main():
     dubai_tz = timezone(timedelta(hours=4))
-    now_str = datetime.now(dubai_tz).strftime("%d %b %Y, %I:%M %p GST")
-    print(f"[{now_str}] Scanning Karama supermarkets...")
+    now = datetime.now(dubai_tz)
+    now_str = now.strftime("%d %b %Y, %I:%M %p GST")
+    today_str = now.strftime("%d %b %Y")
+    print(f"[{now_str}] Scanning all 11 Karama supermarkets...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
         flyers = await discover_active_flyers(http)
-        print(f"Found {len(flyers)} active flyers.")
+        print(f"Found {len(flyers)} flyer pages across stores.")
         if not flyers:
             return
 
         pages = await asyncio.gather(*(extract_flyer_text(http, f) for f in flyers))
-        combined = "\n\n".join(p for p in pages if p)
-        if not combined.strip():
-            print("No price text extracted.")
-            return
+        valid_pages = [p for p in pages if p]
+        print(f"Extracted price tables from {len(valid_pages)} flyers.")
 
-        result = parse_and_compare_with_gemini(combined)
+        # Process in batches of 4 flyers so no store gets truncated
+        all_items = []
+        batch_size = 4
+        for i in range(0, len(valid_pages), batch_size):
+            batch_blob = "\n\n".join(valid_pages[i:i + batch_size])
+            batch_items = parse_batch_with_gemini(batch_blob, today_str)
+            all_items.extend(batch_items)
+            print(f"Batch {i // batch_size + 1}: +{len(batch_items)} active items")
 
-        # Save searchable database for GitHub Pages
+        # Deduplicate by (store, item, offer_price)
+        deduped = []
+        seen_keys = set()
+        for it in all_items:
+            key = (
+                str(it.get("store", "")).lower().strip(),
+                str(it.get("item", "")).lower().strip(),
+                it.get("offer_price"),
+            )
+            if key not in seen_keys and it.get("item") and it.get("offer_price"):
+                seen_keys.add(key)
+                deduped.append(it)
+
         payload = {
             "updated_at": now_str,
-            "total_items": len(result.get("all_items", [])),
-            "items": result.get("all_items", []),
+            "total_items": len(deduped),
+            "items": deduped,
         }
         DEALS_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"Saved {payload['total_items']} items to deals.json")
+        print(f"Saved {payload['total_items']} active items to deals.json")
 
-        await send_telegram_alert(http, result)
+        steals = [it for it in deduped if it.get("is_steal")]
+        print(f"Verified steals: {len(steals)}")
+        digest_html = build_telegram_digest(steals, today_str)
+        await send_telegram_alert(http, digest_html)
         print("Done!")
 
 
