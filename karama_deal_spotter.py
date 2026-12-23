@@ -35,6 +35,7 @@ STORE_URLS = [
     ("Al Maya", "https://3orod.net/ae/en/store/al-maya/?town=dubai"),
     ("Union Coop", "https://3orod.net/ae/en/store/union-coop/?town=dubai"),
     ("Sharaf DG", "https://3orod.net/ae/en/store/sharaf-dg/?town=dubai"),
+    ("Al Adil", "https://3orod.net/ae/en/store/al-adil/?town=dubai"),
     ("WoWDeals Dubai", "https://www.wowdeals.me/ae/dubai"),
     ("Leaflet Store Dubai", "https://leafletstore.com/location/dubai/"),
     ("UAE Catalogues Dubai", "https://www.uaecatalogues.com/offers/dubai/"),
@@ -52,10 +53,11 @@ TARGET_KEYWORDS = [
     "lulu", "nesto", "madina", "day-to-day", "day to day",
     "viva", "west-zone", "west zone", "centro", "km-trading",
     "km trading", "carrefour", "al-maya", "al maya", "union-coop",
-    "union coop", "sharaf-dg", "sharaf dg", "jumbo"
+    "union coop", "sharaf-dg", "sharaf dg", "al-adil", "al adil", "jumbo"
 ]
 
 FLYER_PATH_HINTS = ["/offer", "/offers", "/leaflet", "catalogue", "/uae/", "deals"]
+SKIP_IMG_WORDS = ("logo", "icon", "avatar", "flag", "sprite", "facebook", "twitter", "whatsapp", "playstore", "appstore")
 
 WATCHLIST_RULES = """
 1. Eggs: Steal if <= 14.50 AED for 30 pcs (<= 0.48 AED/egg).
@@ -75,7 +77,6 @@ HEADERS = {
 
 
 def normalize_item_key(item: dict) -> str:
-    """Create a consistent key across stores for 30-day price comparison."""
     cat = str(item.get("category", "other")).lower().strip()
     name = re.sub(r"[^a-z0-9\s]", "", str(item.get("item", "")).lower())
     words = [w for w in name.split() if len(w) > 2][:4]
@@ -83,7 +84,6 @@ def normalize_item_key(item: dict) -> str:
 
 
 def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
-    """Compare each item against its 30-day rolling history and tag 30-day lows."""
     history = {}
     if HISTORY_FILE.exists():
         try:
@@ -93,7 +93,6 @@ def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
 
     cutoff = (datetime.strptime(today_iso, "%Y-%m-%d") - timedelta(days=30)).strftime("%Y-%m-%d")
 
-    # Prune entries older than 30 days
     for k in list(history.keys()):
         history[k] = [e for e in history[k] if e.get("date", "") >= cutoff]
         if not history[k]:
@@ -117,7 +116,6 @@ def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
         else:
             it["is_30d_low"] = False
 
-        # Record today's lowest price for this item key
         today_entries = [e for e in history.get(key, []) if e.get("date") == today_iso]
         if not today_entries:
             history.setdefault(key, []).append({
@@ -164,7 +162,8 @@ async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
     return found
 
 
-async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
+async def extract_flyer_content(http: httpx.AsyncClient, flyer: dict) -> dict:
+    """Extract HTML price text; if image-only leaflet, return candidate flyer image URLs."""
     try:
         resp = await http.get(flyer["url"], headers=HEADERS, timeout=20)
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -191,15 +190,39 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
                     lines.append(f"{txt} {f'[IMG: {img_url}]' if img_url else ''}")
 
         unique_lines = list(dict.fromkeys(lines))[:55]
-        if not unique_lines:
-            return ""
-        return (
-            f"=== SOURCE: {flyer['store']} | FLYER: {header_txt or flyer['title']} ({flyer['url']}) ===\n"
-            + "\n".join(unique_lines)
-        )
+        if len(unique_lines) >= 3:
+            text_blob = (
+                f"=== SOURCE: {flyer['store']} | FLYER: {header_txt or flyer['title']} ({flyer['url']}) ===\n"
+                + "\n".join(unique_lines)
+            )
+            return {"mode": "text", "text": text_blob}
+
+        # Fallback: collect candidate leaflet images for Gemini Vision
+        img_urls = []
+        for img in soup.find_all("img"):
+            src = img.get("data-src") or img.get("data-lazy-src") or img.get("src") or ""
+            if not src or src.startswith("data:"):
+                continue
+            full_img = urljoin(flyer["url"], src)
+            low_img = full_img.lower()
+            if any(w in low_img for w in SKIP_IMG_WORDS):
+                continue
+            if any(ext in low_img for ext in (".jpg", ".jpeg", ".png", ".webp")):
+                if full_img not in img_urls:
+                    img_urls.append(full_img)
+
+        if img_urls:
+            return {
+                "mode": "vision",
+                "store": flyer["store"],
+                "title": header_txt or flyer["title"],
+                "url": flyer["url"],
+                "images": img_urls[:3],
+            }
+        return {"mode": "empty"}
     except Exception as exc:
         print(f"[WARN] Flyer failed {flyer['url']}: {exc}")
-        return ""
+        return {"mode": "empty"}
 
 
 def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
@@ -214,7 +237,7 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
 
     EXTRACTION RULES:
     - Extract up to 60 grocery, fresh food, household, and electronics items from this batch.
-    - Set `store` to the ACTUAL supermarket/retailer name (e.g., "Nesto", "LuLu Hypermarket", "VIVA", "Day to Day", "Al Madina", "Carrefour", "KM Trading", "West Zone", "Al Maya", "Union Coop", "Sharaf DG", "Jumbo"), NOT the aggregator name.
+    - Set `store` to the ACTUAL supermarket/retailer name (e.g., "Nesto", "LuLu Hypermarket", "VIVA", "Day to Day", "Al Madina", "Carrefour", "KM Trading", "West Zone", "Al Maya", "Union Coop", "Sharaf DG", "Al Adil", "Centro", "Jumbo"), NOT the aggregator name.
     - Assign each item to ONE of these exact categories:
       "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
     - Calculate `unit_price` (string like "AED 9.33/kg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray).
@@ -260,6 +283,79 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
         except Exception as exc:
             print(f"[WARN] Batch Gemini attempt {attempt + 1} failed: {exc}")
             time.sleep(5 * (attempt + 1))
+    return []
+
+
+async def parse_vision_flyer(http: httpx.AsyncClient, v_flyer: dict, today_str: str) -> list[dict]:
+    """Download leaflet images (>25KB) and read prices with Gemini Vision."""
+    parts = []
+    for img_url in v_flyer["images"]:
+        try:
+            r = await http.get(img_url, headers=HEADERS, timeout=15)
+            if r.status_code == 200 and len(r.content) > 25_000:
+                ctype = r.headers.get("content-type", "image/jpeg").split(";")[0].strip()
+                if ctype not in ("image/jpeg", "image/png", "image/webp"):
+                    ctype = "image/jpeg"
+                parts.append(types.Part.from_bytes(data=r.content, mime_type=ctype))
+        except Exception:
+            continue
+
+    if not parts:
+        return []
+
+    prompt = f"""
+    Today's date in Dubai is: {today_str}.
+    You are reading a Dubai supermarket flyer image for {v_flyer['store']} ({v_flyer['title']}).
+    Flyer URL: {v_flyer['url']}
+
+    STRICT EXPIRY RULE:
+    - If the flyer clearly shows an end date BEFORE {today_str}, return {{"items": []}}.
+
+    EXTRACTION RULES:
+    - Read up to 25 clearly visible grocery, fresh food, or electronics deals from these flyer images.
+    - Set `store` to the ACTUAL supermarket name visible on the flyer (or "{v_flyer['store']}").
+    - Set `flyer_url` to "{v_flyer['url']}" and `image_url` to "".
+    - Assign each item to ONE of these categories:
+      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
+    - Calculate `unit_price` (e.g., "AED 9.33/kg") and `unit_price_numeric` (number).
+    - Mark `"is_steal": true` ONLY if it meets:
+      {WATCHLIST_RULES}
+
+    Return valid JSON:
+    {{
+      "items": [
+        {{
+          "item": "Product Name",
+          "pack_size": "1 kg",
+          "store": "Day to Day",
+          "category": "Vegetables",
+          "offer_price": 3.50,
+          "regular_price": 5.00,
+          "unit_price": "AED 3.50/kg",
+          "unit_price_numeric": 3.50,
+          "valid_until": "Dec 27",
+          "is_steal": true,
+          "image_url": "",
+          "flyer_url": "{v_flyer['url']}"
+        }}
+      ]
+    }}
+    """
+    for attempt in range(2):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=[prompt, *parts],
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.1,
+                ),
+            )
+            data = json.loads(resp.text)
+            return data.get("items", [])
+        except Exception as exc:
+            print(f"[WARN] Vision attempt {attempt + 1} failed for {v_flyer['store']}: {exc}")
+            time.sleep(4)
     return []
 
 
@@ -356,7 +452,7 @@ async def main():
     now_str = now.strftime("%d %b %Y, %I:%M %p GST")
     today_str = now.strftime("%d %b %Y")
     today_iso = now.strftime("%Y-%m-%d")
-    print(f"[{now_str}] Scanning 5 UAE flyer platforms for Karama deals...")
+    print(f"[{now_str}] Scanning 5 UAE flyer platforms + Vision Mode for Karama deals...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
         flyers = await discover_active_flyers(http)
@@ -364,17 +460,23 @@ async def main():
         if not flyers:
             return
 
-        pages = await asyncio.gather(*(extract_flyer_text(http, f) for f in flyers))
-        valid_pages = [p for p in pages if p]
-        print(f"Extracted price tables from {len(valid_pages)} flyers.")
+        extracted = await asyncio.gather(*(extract_flyer_content(http, f) for f in flyers))
+        text_pages = [e["text"] for e in extracted if e.get("mode") == "text"]
+        vision_flyers = [e for e in extracted if e.get("mode") == "vision"][:4]  # Max 4 image-only flyers (<=12 imgs)
+        print(f"Extracted {len(text_pages)} text flyers and {len(vision_flyers)} image-only flyers for Vision.")
 
         all_items = []
         batch_size = 4
-        for i in range(0, len(valid_pages), batch_size):
-            batch_blob = "\n\n".join(valid_pages[i:i + batch_size])
+        for i in range(0, len(text_pages), batch_size):
+            batch_blob = "\n\n".join(text_pages[i:i + batch_size])
             batch_items = parse_batch_with_gemini(batch_blob, today_str)
             all_items.extend(batch_items)
-            print(f"Batch {i // batch_size + 1}: +{len(batch_items)} active items")
+            print(f"Text batch {i // batch_size + 1}: +{len(batch_items)} active items")
+
+        for vf in vision_flyers:
+            v_items = await parse_vision_flyer(http, vf, today_str)
+            all_items.extend(v_items)
+            print(f"Vision ({vf['store']}): +{len(v_items)} active items")
 
         deduped = []
         seen_keys = set()
@@ -388,7 +490,6 @@ async def main():
                 seen_keys.add(key)
                 deduped.append(it)
 
-        # Update 30-day price history and tag 30-day lows
         deduped = update_price_history(deduped, today_iso)
         lows_count = sum(1 for it in deduped if it.get("is_30d_low"))
         print(f"Tagged {lows_count} items as 30-day lows.")
