@@ -1,0 +1,39 @@
+name: Karama Deal Spotter
+
+on:
+  schedule:
+    - cron: '0 4 * * 0,4' # 8:00 AM Dubai time every Sunday & Thursday
+  workflow_dispatch:       # Manual run button anytime
+
+permissions:
+  contents: write
+
+jobs:
+  update-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install httpx beautifulsoup4 google-genai python-dotenv
+
+      - name: Run Karama Deal Spotter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          KARAMA_TELEGRAM_CHAT_ID: ${{ secrets.KARAMA_TELEGRAM_CHAT_ID }}
+        run: python karama_deal_spotter.py
+
+      - name: Commit updated deals.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add deals.json
+          git diff --staged --quiet || git commit -m "Update Karama deals database"
+          git push
