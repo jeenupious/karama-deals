@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import asyncio
@@ -18,10 +19,10 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("KARAMA_TELEGRAM_CHAT_ID")
 DEALS_FILE = BASE_DIR / "deals.json"
+HISTORY_FILE = BASE_DIR / "price_history.json"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-# All 11 target stores + 4 multi-store Dubai aggregators (5 platforms total)
 STORE_URLS = [
     ("LuLu Hypermarket", "https://3orod.net/ae/en/store/lulu-hypermarket/?town=dubai"),
     ("Nesto", "https://3orod.net/ae/en/store/nesto/?town=dubai"),
@@ -73,8 +74,66 @@ HEADERS = {
 }
 
 
+def normalize_item_key(item: dict) -> str:
+    """Create a consistent key across stores for 30-day price comparison."""
+    cat = str(item.get("category", "other")).lower().strip()
+    name = re.sub(r"[^a-z0-9\s]", "", str(item.get("item", "")).lower())
+    words = [w for w in name.split() if len(w) > 2][:4]
+    return f"{cat}|{' '.join(words)}"
+
+
+def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
+    """Compare each item against its 30-day rolling history and tag 30-day lows."""
+    history = {}
+    if HISTORY_FILE.exists():
+        try:
+            history = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            history = {}
+
+    cutoff = (datetime.strptime(today_iso, "%Y-%m-%d") - timedelta(days=30)).strftime("%Y-%m-%d")
+
+    # Prune entries older than 30 days
+    for k in list(history.keys()):
+        history[k] = [e for e in history[k] if e.get("date", "") >= cutoff]
+        if not history[k]:
+            del history[k]
+
+    for it in items:
+        key = normalize_item_key(it)
+        metric = float(it.get("unit_price_numeric") or it.get("offer_price") or 0)
+        if metric <= 0:
+            it["is_30d_low"] = False
+            continue
+
+        past_entries = [e for e in history.get(key, []) if e.get("date") != today_iso]
+        if past_entries:
+            prev_min = min(float(e["metric"]) for e in past_entries)
+            if metric < prev_min:
+                it["is_30d_low"] = True
+                it["prev_30d_low"] = round(prev_min, 2)
+            else:
+                it["is_30d_low"] = False
+        else:
+            it["is_30d_low"] = False
+
+        # Record today's lowest price for this item key
+        today_entries = [e for e in history.get(key, []) if e.get("date") == today_iso]
+        if not today_entries:
+            history.setdefault(key, []).append({
+                "date": today_iso,
+                "metric": round(metric, 2),
+                "store": it.get("store", ""),
+            })
+        elif metric < float(today_entries[0]["metric"]):
+            today_entries[0]["metric"] = round(metric, 2)
+            today_entries[0]["store"] = it.get("store", "")
+
+    HISTORY_FILE.write_text(json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8")
+    return items
+
+
 async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
-    """Grab up to 2 newest flyer links per store and up to 5 per multi-store aggregator."""
     found = []
     seen_urls = set()
 
@@ -91,7 +150,6 @@ async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
                 text = a.get_text(" ", strip=True)
                 low = f"{href} {text}".lower()
 
-                # Skip obvious expired badges or non-offer navigation links
                 if "expired" in low or href.startswith("#") or href.startswith("javascript:"):
                     continue
 
@@ -145,7 +203,6 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
 
 
 def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
-    """Extract active, non-expired items from a batch of 4 flyers."""
     prompt = f"""
     Today's date in Dubai is: {today_str}.
     You are a Dubai supermarket price-indexing engine for Al Karama, Dubai.
@@ -153,14 +210,14 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
     STRICT EXPIRY RULE:
     - Check the flyer's valid dates / end date.
     - COMPLETELY DROP any flyer or item whose end date is BEFORE {today_str}.
-    - Only keep items that are active on or after {today_str} (or have no end date listed and appear current).
+    - Only keep items active on or after {today_str} (or with no end date listed that appear current).
 
     EXTRACTION RULES:
     - Extract up to 60 grocery, fresh food, household, and electronics items from this batch.
     - Set `store` to the ACTUAL supermarket/retailer name (e.g., "Nesto", "LuLu Hypermarket", "VIVA", "Day to Day", "Al Madina", "Carrefour", "KM Trading", "West Zone", "Al Maya", "Union Coop", "Sharaf DG", "Jumbo"), NOT the aggregator name.
     - Assign each item to ONE of these exact categories:
       "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
-    - Calculate `unit_price` (string like "AED 9.33/kg" or "AED 0.43/egg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray).
+    - Calculate `unit_price` (string like "AED 9.33/kg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray).
     - Mark `"is_steal": true` ONLY if the item meets these strict thresholds:
       {WATCHLIST_RULES}
     - Preserve exact `image_url` if `[IMG: ...]` is present, otherwise `""`.
@@ -215,7 +272,6 @@ def discount_pct(item: dict) -> float:
 
 
 def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
-    """Create a clean Telegram digest with Electronics capped at the top 5 steals."""
     if not steal_items:
         return ""
 
@@ -227,7 +283,6 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
         it for it in steal_items
         if str(it.get("category", "")).lower() == "electronics"
     ]
-    # Keep only the top 5 electronics steals by highest % discount
     electronics_steals.sort(key=discount_pct, reverse=True)
     capped_steals = grocery_steals[:30] + electronics_steals[:5]
 
@@ -243,7 +298,7 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
       🥦 <b>Vegetables</b>
       🥜 <b>Cashew, Dates &amp; Pista</b>
       🔌 <b>Top 5 Electronics &amp; Gadgets</b>
-    - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date)
+    - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date). If `"is_30d_low": true`, append `📉 30-DAY LOW`.
     - Escape any & as &amp; in HTML. Do NOT use <br> or unsupported tags.
     - End with a 2-line <b>Best Karama Route</b> telling them which 1–2 stores give the biggest savings right now.
     - Max 3200 characters. Return ONLY the HTML text (no markdown code fences).
@@ -300,6 +355,7 @@ async def main():
     now = datetime.now(dubai_tz)
     now_str = now.strftime("%d %b %Y, %I:%M %p GST")
     today_str = now.strftime("%d %b %Y")
+    today_iso = now.strftime("%Y-%m-%d")
     print(f"[{now_str}] Scanning 5 UAE flyer platforms for Karama deals...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
@@ -320,7 +376,6 @@ async def main():
             all_items.extend(batch_items)
             print(f"Batch {i // batch_size + 1}: +{len(batch_items)} active items")
 
-        # Deduplicate across all 5 platforms by (store, item, offer_price)
         deduped = []
         seen_keys = set()
         for it in all_items:
@@ -333,6 +388,11 @@ async def main():
                 seen_keys.add(key)
                 deduped.append(it)
 
+        # Update 30-day price history and tag 30-day lows
+        deduped = update_price_history(deduped, today_iso)
+        lows_count = sum(1 for it in deduped if it.get("is_30d_low"))
+        print(f"Tagged {lows_count} items as 30-day lows.")
+
         payload = {
             "updated_at": now_str,
             "total_items": len(deduped),
@@ -341,8 +401,8 @@ async def main():
         DEALS_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Saved {payload['total_items']} active items to deals.json")
 
-        steals = [it for it in deduped if it.get("is_steal")]
-        print(f"Verified steals: {len(steals)}")
+        steals = [it for it in deduped if it.get("is_steal") or it.get("is_30d_low")]
+        print(f"Verified steals / 30-day lows: {len(steals)}")
         digest_html = build_telegram_digest(steals, today_str)
         await send_telegram_alert(http, digest_html)
         print("Done!")
