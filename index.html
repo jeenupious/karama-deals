@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
   <title>Karama Deal Finder</title>
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 1020px; margin-inline: auto; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 96px; max-width: 1020px; margin-inline: auto; }
     h1 { margin: 0 0 4px; font-size: 1.55rem; }
     .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -31,12 +35,36 @@
     .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
     .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
     .sub { color: var(--muted); font-size: 0.8rem; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
     .price-row { display: flex; align-items: baseline; gap: 8px; }
     .price { font-size: 1.28rem; font-weight: 800; color: #4ade80; }
     .old { text-decoration: line-through; color: var(--muted); font-size: 0.84rem; }
     .unit { font-size: 0.8rem; color: var(--blue); margin-top: 3px; font-weight: 600; }
     a.link { color: var(--muted); font-size: 0.78rem; margin-top: 6px; display: inline-block; text-decoration: none; }
     a.link:hover { color: #fff; }
+    .add-btn { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+    .add-btn.added { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    /* Floating Basket Bar */
+    .basket-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 680px; background: #1e293b; border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.55); z-index: 50; }
+    .basket-bar.show { display: flex; }
+    .basket-info { font-size: 0.9rem; line-height: 1.3; }
+    .basket-info strong { color: #4ade80; }
+    .basket-open-btn { background: var(--accent); color: #052e16; border: none; padding: 9px 14px; border-radius: 9px; font-weight: 800; cursor: pointer; font-size: 0.86rem; }
+
+    /* Basket Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #1e293b; border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 640px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { margin: 0; font-size: 1.1rem; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+    .store-group { margin-bottom: 16px; }
+    .store-group h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
+    .remove-btn { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 2px 6px; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+    .foot-btns { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
@@ -57,12 +85,37 @@
 
   <div class="grid" id="results"></div>
 
+  <!-- Floating Basket Bar -->
+  <div class="basket-bar" id="basketBar">
+    <div class="basket-info" id="basketSummary"></div>
+    <button class="basket-open-btn" onclick="openBasket()">View Route & Share</button>
+  </div>
+
+  <!-- Basket Modal -->
+  <div class="modal-bg" id="basketModal" onclick="if(event.target===this) closeBasket()">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🗺️ Karama Shopping List</h2>
+        <button class="btn" onclick="closeBasket()">✕</button>
+      </div>
+      <div class="modal-body" id="basketBody"></div>
+      <div class="modal-foot">
+        <div id="modalTotals" style="font-size:0.88rem;"></div>
+        <div class="foot-btns">
+          <button class="btn" onclick="clearBasket()" style="color:#f87171;">Clear</button>
+          <button class="btn active" id="copyBtn" onclick="copyList()">📋 Copy for WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     let allItems = [];
     let selectedStore = "All";
     let selectedCat = "All";
     let stealsOnly = false;
     let sortByUnit = true;
+    let basket = JSON.parse(localStorage.getItem("karama_basket") || "[]");
 
     const QUICK_CATS = [
       { label: "All", key: "All" },
@@ -75,7 +128,135 @@
       { label: "🔌 Electronics", key: "Electronics" }
     ];
 
+    function itemKey(i) {
+      return `${i.store || ""}|${i.item || ""}|${i.offer_price || ""}`;
+    }
+
+    function saveBasket() {
+      localStorage.setItem("karama_basket", JSON.stringify(basket));
+      updateBasketBar();
+    }
+
+    function toggleBasket(idx) {
+      const item = window._renderedItems[idx];
+      if (!item) return;
+      const key = itemKey(item);
+      const existing = basket.findIndex(b => itemKey(b) === key);
+      if (existing >= 0) {
+        basket.splice(existing, 1);
+      } else {
+        basket.push(item);
+      }
+      saveBasket();
+      render();
+    }
+
+    function removeFromBasket(key) {
+      basket = basket.filter(b => itemKey(b) !== key);
+      saveBasket();
+      renderBasketModal();
+      render();
+      if (!basket.length) closeBasket();
+    }
+
+    function clearBasket() {
+      basket = [];
+      saveBasket();
+      closeBasket();
+      render();
+    }
+
+    function calcTotals() {
+      let total = 0, savings = 0;
+      const stores = new Set();
+      basket.forEach(i => {
+        const offer = Number(i.offer_price) || 0;
+        const reg = Number(i.regular_price) || 0;
+        total += offer;
+        if (reg > offer) savings += (reg - offer);
+        if (i.store) stores.add(i.store);
+      });
+      return { total, savings, storeCount: stores.size };
+    }
+
+    function updateBasketBar() {
+      const bar = document.getElementById("basketBar");
+      if (!basket.length) {
+        bar.classList.remove("show");
+        return;
+      }
+      const { total, savings, storeCount } = calcTotals();
+      document.getElementById("basketSummary").innerHTML =
+        `<strong>${basket.length} item${basket.length > 1 ? 's' : ''}</strong> across ${storeCount} store${storeCount > 1 ? 's' : ''}<br>` +
+        `Est. AED ${total.toFixed(2)}` + (savings > 0 ? ` • Save AED ${savings.toFixed(2)}` : '');
+      bar.classList.add("show");
+    }
+
+    function openBasket() {
+      renderBasketModal();
+      document.getElementById("basketModal").classList.add("open");
+    }
+
+    function closeBasket() {
+      document.getElementById("basketModal").classList.remove("open");
+    }
+
+    function renderBasketModal() {
+      const grouped = {};
+      basket.forEach(i => {
+        const st = i.store || "Other Store";
+        if (!grouped[st]) grouped[st] = [];
+        grouped[st].push(i);
+      });
+
+      const body = document.getElementById("basketBody");
+      body.innerHTML = Object.keys(grouped).sort().map(store => `
+        <div class="store-group">
+          <h3>🏪 ${store} (${grouped[store].length})</h3>
+          ${grouped[store].map(i => `
+            <div class="basket-row">
+              <div>
+                <strong>${i.item}</strong> ${i.pack_size ? `(${i.pack_size})` : ''}
+                <div style="color:#94a3b8;font-size:0.78rem;">AED ${Number(i.offer_price || 0).toFixed(2)} ${i.unit_price ? '• ' + i.unit_price : ''}</div>
+              </div>
+              <button class="remove-btn" onclick="removeFromBasket('${itemKey(i).replace(/'/g, "\\'")}')">✕</button>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const { total, savings } = calcTotals();
+      document.getElementById("modalTotals").innerHTML =
+        `<strong>Total: AED ${total.toFixed(2)}</strong>` +
+        (savings > 0 ? `<br><span style="color:#4ade80;">Est. Savings: AED ${savings.toFixed(2)}</span>` : '');
+    }
+
+    function copyList() {
+      const grouped = {};
+      basket.forEach(i => {
+        const st = i.store || "Other Store";
+        if (!grouped[st]) grouped[st] = [];
+        grouped[st].push(i);
+      });
+      const { total, savings } = calcTotals();
+      let lines = ["🛒 *Karama Shopping List*", ""];
+      Object.keys(grouped).sort().forEach(store => {
+        lines.push(`*${store}*`);
+        grouped[store].forEach(i => {
+          lines.push(`• ${i.item}${i.pack_size ? ' (' + i.pack_size + ')' : ''} — AED ${Number(i.offer_price || 0).toFixed(2)}`);
+        });
+        lines.push("");
+      });
+      lines.push(`*Est. Total:* AED ${total.toFixed(2)}` + (savings > 0 ? ` (Save ~AED ${savings.toFixed(2)})` : ''));
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => btn.textContent = "📋 Copy for WhatsApp", 2000);
+      });
+    }
+
     async function init() {
+      updateBasketBar();
       try {
         const res = await fetch("deals.json?v=" + Date.now());
         const data = await res.json();
@@ -103,17 +284,8 @@
       ).join("");
     }
 
-    function setCat(cat) {
-      selectedCat = cat;
-      buildCatChips();
-      render();
-    }
-
-    function setStore(store) {
-      selectedStore = store;
-      buildStoreChips();
-      render();
-    }
+    function setCat(cat) { selectedCat = cat; buildCatChips(); render(); }
+    function setStore(store) { selectedStore = store; buildStoreChips(); render(); }
 
     function render() {
       const q = document.getElementById("search").value.trim().toLowerCase();
@@ -135,35 +307,46 @@
         return (Number(a.offer_price) || 9999) - (Number(b.offer_price) || 9999);
       });
 
+      window._renderedItems = filtered;
+      const basketKeys = new Set(basket.map(itemKey));
+
       const grid = document.getElementById("results");
       if (!filtered.length) {
         grid.innerHTML = `<p style="color:#94a3b8;">No matching active deals found right now.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(i => `
-        <div class="card ${i.is_steal ? 'steal' : ''}">
-          <div class="card-top">
-            ${i.image_url ? `<img class="thumb" src="${i.image_url}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ''}
-            <div>
-              <div class="badges">
-                <span class="badge store">${i.store || 'Store'}</span>
-                ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+      grid.innerHTML = filtered.map((i, idx) => {
+        const isAdded = basketKeys.has(itemKey(i));
+        return `
+          <div class="card ${i.is_steal ? 'steal' : ''}">
+            <div class="card-top">
+              ${i.image_url ? `<img class="thumb" src="${i.image_url}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ''}
+              <div>
+                <div class="badges">
+                  <span class="badge store">${i.store || 'Store'}</span>
+                  ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+                </div>
+                <div class="title">${i.item}</div>
+                <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
               </div>
-              <div class="title">${i.item}</div>
-              <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
+            </div>
+            <div class="card-bottom">
+              <div>
+                <div class="price-row">
+                  <span class="price">AED ${Number(i.offer_price || 0).toFixed(2)}</span>
+                  ${i.regular_price ? `<span class="old">AED ${Number(i.regular_price).toFixed(2)}</span>` : ''}
+                </div>
+                ${i.unit_price ? `<div class="unit">${i.unit_price}</div>` : ''}
+                ${i.flyer_url ? `<a class="link" href="${i.flyer_url}" target="_blank">View flyer →</a>` : ''}
+              </div>
+              <button class="add-btn ${isAdded ? 'added' : ''}" onclick="toggleBasket(${idx})">
+                ${isAdded ? '✓ Added' : '+ Add'}
+              </button>
             </div>
           </div>
-          <div>
-            <div class="price-row">
-              <span class="price">AED ${Number(i.offer_price || 0).toFixed(2)}</span>
-              ${i.regular_price ? `<span class="old">AED ${Number(i.regular_price).toFixed(2)}</span>` : ''}
-            </div>
-            ${i.unit_price ? `<div class="unit">${i.unit_price}</div>` : ''}
-            ${i.flyer_url ? `<a class="link" href="${i.flyer_url}" target="_blank">View flyer →</a>` : ''}
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     document.getElementById("search").addEventListener("input", render);
