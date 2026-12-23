@@ -677,5 +677,271 @@
       "metric": 1400.0,
       "store": "Sharaf DG"
     }
+  ],
+  "chicken|sadia whole chicken 1100gm": [
+    {
+      "date": "2026-12-23",
+      "metric": 12.72,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|avocado per": [
+    {
+      "date": "2026-12-23",
+      "metric": 14.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|purple eggplant per": [
+    {
+      "date": "2026-12-23",
+      "metric": 6.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|orange valencia per": [
+    {
+      "date": "2026-12-23",
+      "metric": 2.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|broccoli per": [
+    {
+      "date": "2026-12-23",
+      "metric": 7.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|red onion per": [
+    {
+      "date": "2026-12-23",
+      "metric": 4.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|carrot per": [
+    {
+      "date": "2026-12-23",
+      "metric": 4.99,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|salmon head 500gm": [
+    {
+      "date": "2026-12-23",
+      "metric": 9.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|shrimp medium 500gm": [
+    {
+      "date": "2026-12-23",
+      "metric": 25.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|sardine big 500gm": [
+    {
+      "date": "2026-12-23",
+      "metric": 9.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|seema fish 500gm": [
+    {
+      "date": "2026-12-23",
+      "metric": 7.98,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|beetroot per": [
+    {
+      "date": "2026-12-23",
+      "metric": 1.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|green cabbage per": [
+    {
+      "date": "2026-12-23",
+      "metric": 3.99,
+      "store": "Al Maya"
+    }
+  ],
+  "electronics|capocamp camping chair asstd": [
+    {
+      "date": "2026-12-23",
+      "metric": 69.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|royalford pearl insula hotpot": [
+    {
+      "date": "2026-12-23",
+      "metric": 59.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|denmor vacuum flask asstd": [
+    {
+      "date": "2026-12-23",
+      "metric": 25.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|hoffman forged cookware set": [
+    {
+      "date": "2026-12-23",
+      "metric": 139.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|delcasa 9pc non stick": [
+    {
+      "date": "2026-12-23",
+      "metric": 129.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|royalford diecast aluminium cookware": [
+    {
+      "date": "2026-12-23",
+      "metric": 269.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|prestige stainless steel popular": [
+    {
+      "date": "2026-12-23",
+      "metric": 99.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|delcasa mesh ironing board": [
+    {
+      "date": "2026-12-23",
+      "metric": 79.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|royalford cloth dry stand": [
+    {
+      "date": "2026-12-23",
+      "metric": 99.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|delcasa spin easy mop": [
+    {
+      "date": "2026-12-23",
+      "metric": 69.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|tramontina knife set dynamic": [
+    {
+      "date": "2026-12-23",
+      "metric": 29.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|royalford 3layer steamer with": [
+    {
+      "date": "2026-12-23",
+      "metric": 69.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|glass table with 2pc": [
+    {
+      "date": "2026-12-23",
+      "metric": 139.0,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|sadia chicken wings amos": [
+    {
+      "date": "2026-12-23",
+      "metric": 22.95,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|mayda tender chicken breast": [
+    {
+      "date": "2026-12-23",
+      "metric": 13.95,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|seara chicken griller": [
+    {
+      "date": "2026-12-23",
+      "metric": 11.5,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken wings 900g": [
+    {
+      "date": "2026-12-23",
+      "metric": 11.06,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken thighs 900g": [
+    {
+      "date": "2026-12-23",
+      "metric": 13.28,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|chicken whole legs 900g": [
+    {
+      "date": "2026-12-23",
+      "metric": 13.28,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken griller 1100g": [
+    {
+      "date": "2026-12-23",
+      "metric": 12.27,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia tender chicken breasts": [
+    {
+      "date": "2026-12-23",
+      "metric": 15.44,
+      "store": "West Zone"
+    }
+  ],
+  "electronics|leader sport sport cm003": [
+    {
+      "date": "2026-12-23",
+      "metric": 5.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|motorola g54 dual sim": [
+    {
+      "date": "2026-12-23",
+      "metric": 1099.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|nanocell uhd": [
+    {
+      "date": "2026-12-23",
+      "metric": 1649.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|braun food processor": [
+    {
+      "date": "2026-12-23",
+      "metric": 149.0,
+      "store": "Carrefour"
+    }
   ]
 }
