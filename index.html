@@ -33,6 +33,7 @@
     .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
     .badge.store { background: #334155; color: #e2e8f0; }
     .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .badge.low { background: rgba(56,189,248,0.2); color: #38bdf8; }
     .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
     .sub { color: var(--muted); font-size: 0.8rem; }
     .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
@@ -326,6 +327,7 @@
                 <div class="badges">
                   <span class="badge store">${i.store || 'Store'}</span>
                   ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+                  ${i.is_30d_low ? '<span class="badge low">📉 30-DAY LOW</span>' : ''}
                 </div>
                 <div class="title">${i.item}</div>
                 <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
