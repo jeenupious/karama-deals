@@ -3,6 +3,7 @@ import json
 import time
 import asyncio
 from pathlib import Path
+from urllib.parse import urljoin
 from datetime import datetime, timezone, timedelta
 import httpx
 from bs4 import BeautifulSoup
@@ -20,7 +21,7 @@ DEALS_FILE = BASE_DIR / "deals.json"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-# All 11 target stores around Al Karama / BurJuman + WoWDeals Dubai
+# All 11 target stores + 4 multi-store Dubai aggregators (5 platforms total)
 STORE_URLS = [
     ("LuLu Hypermarket", "https://3orod.net/ae/en/store/lulu-hypermarket/?town=dubai"),
     ("Nesto", "https://3orod.net/ae/en/store/nesto/?town=dubai"),
@@ -34,13 +35,26 @@ STORE_URLS = [
     ("Union Coop", "https://3orod.net/ae/en/store/union-coop/?town=dubai"),
     ("Sharaf DG", "https://3orod.net/ae/en/store/sharaf-dg/?town=dubai"),
     ("WoWDeals Dubai", "https://www.wowdeals.me/ae/dubai"),
+    ("Leaflet Store Dubai", "https://leafletstore.com/location/dubai/"),
+    ("UAE Catalogues Dubai", "https://www.uaecatalogues.com/offers/dubai/"),
+    ("WowDeals360 UAE", "https://wowdeals360.com/"),
 ]
+
+AGGREGATOR_LABELS = {
+    "WoWDeals Dubai",
+    "Leaflet Store Dubai",
+    "UAE Catalogues Dubai",
+    "WowDeals360 UAE",
+}
 
 TARGET_KEYWORDS = [
     "lulu", "nesto", "madina", "day-to-day", "day to day",
     "viva", "west-zone", "west zone", "centro", "km-trading",
-    "km trading", "carrefour", "al-maya", "union-coop", "sharaf-dg"
+    "km trading", "carrefour", "al-maya", "al maya", "union-coop",
+    "union coop", "sharaf-dg", "sharaf dg", "jumbo"
 ]
+
+FLYER_PATH_HINTS = ["/offer", "/offers", "/leaflet", "catalogue", "/uae/", "deals"]
 
 WATCHLIST_RULES = """
 1. Eggs: Steal if <= 14.50 AED for 30 pcs (<= 0.48 AED/egg).
@@ -60,33 +74,30 @@ HEADERS = {
 
 
 async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
-    """Grab up to 2 newest flyer links per store so every store gets fair coverage."""
+    """Grab up to 2 newest flyer links per store and up to 5 per multi-store aggregator."""
     found = []
     seen_urls = set()
 
     for store_label, page_url in STORE_URLS:
         store_count = 0
-        max_per_store = 4 if store_label == "WoWDeals Dubai" else 2
+        max_per_source = 5 if store_label in AGGREGATOR_LABELS else 2
         try:
             resp = await http.get(page_url, headers=HEADERS, timeout=20)
             soup = BeautifulSoup(resp.text, "html.parser")
             for a in soup.find_all("a", href=True):
-                if store_count >= max_per_store:
+                if store_count >= max_per_source:
                     break
-                href = a["href"]
+                href = a["href"].strip()
                 text = a.get_text(" ", strip=True)
                 low = f"{href} {text}".lower()
-                if any(k in low for k in TARGET_KEYWORDS) and (
-                    "/offer" in href.lower() or "catalogue" in href.lower() or "offers" in href.lower()
-                ):
-                    if href.startswith("http"):
-                        full_url = href
-                    elif "wowdeals.me" in page_url:
-                        full_url = f"https://www.wowdeals.me{href}"
-                    else:
-                        full_url = f"https://3orod.net{href}"
 
-                    if full_url not in seen_urls:
+                # Skip obvious expired badges or non-offer navigation links
+                if "expired" in low or href.startswith("#") or href.startswith("javascript:"):
+                    continue
+
+                if any(k in low for k in TARGET_KEYWORDS) and any(h in href.lower() for h in FLYER_PATH_HINTS):
+                    full_url = urljoin(page_url, href)
+                    if full_url not in seen_urls and full_url != page_url:
                         seen_urls.add(full_url)
                         found.append({"store": store_label, "title": text[:80], "url": full_url})
                         store_count += 1
@@ -100,7 +111,6 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
         resp = await http.get(flyer["url"], headers=HEADERS, timeout=20)
         soup = BeautifulSoup(resp.text, "html.parser")
 
-        # Grab page title / date header if present
         header_txt = ""
         h1 = soup.find("h1")
         if h1:
@@ -126,7 +136,7 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
         if not unique_lines:
             return ""
         return (
-            f"=== STORE: {flyer['store']} | FLYER: {header_txt or flyer['title']} ({flyer['url']}) ===\n"
+            f"=== SOURCE: {flyer['store']} | FLYER: {header_txt or flyer['title']} ({flyer['url']}) ===\n"
             + "\n".join(unique_lines)
         )
     except Exception as exc:
@@ -135,7 +145,7 @@ async def extract_flyer_text(http: httpx.AsyncClient, flyer: dict) -> str:
 
 
 def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
-    """Extract active, non-expired items from a batch of 3-4 stores."""
+    """Extract active, non-expired items from a batch of 4 flyers."""
     prompt = f"""
     Today's date in Dubai is: {today_str}.
     You are a Dubai supermarket price-indexing engine for Al Karama, Dubai.
@@ -147,9 +157,10 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
 
     EXTRACTION RULES:
     - Extract up to 60 grocery, fresh food, household, and electronics items from this batch.
+    - Set `store` to the ACTUAL supermarket/retailer name (e.g., "Nesto", "LuLu Hypermarket", "VIVA", "Day to Day", "Al Madina", "Carrefour", "KM Trading", "West Zone", "Al Maya", "Union Coop", "Sharaf DG", "Jumbo"), NOT the aggregator name.
     - Assign each item to ONE of these exact categories:
       "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
-    - Calculate `unit_price` (string like "AED 9.33/kg" or "AED 0.43/egg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray so items can be sorted fairly by unit cost).
+    - Calculate `unit_price` (string like "AED 9.33/kg" or "AED 0.43/egg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray).
     - Mark `"is_steal": true` ONLY if the item meets these strict thresholds:
       {WATCHLIST_RULES}
     - Preserve exact `image_url` if `[IMG: ...]` is present, otherwise `""`.
@@ -195,15 +206,35 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
     return []
 
 
+def discount_pct(item: dict) -> float:
+    offer = float(item.get("offer_price") or 0)
+    reg = float(item.get("regular_price") or 0)
+    if reg > offer > 0:
+        return (reg - offer) / reg
+    return 0.0
+
+
 def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
-    """Create a clean, punchy Telegram digest omitting any empty categories."""
+    """Create a clean Telegram digest with Electronics capped at the top 5 steals."""
     if not steal_items:
         return ""
+
+    grocery_steals = [
+        it for it in steal_items
+        if str(it.get("category", "")).lower() != "electronics"
+    ]
+    electronics_steals = [
+        it for it in steal_items
+        if str(it.get("category", "")).lower() == "electronics"
+    ]
+    # Keep only the top 5 electronics steals by highest % discount
+    electronics_steals.sort(key=discount_pct, reverse=True)
+    capped_steals = grocery_steals[:30] + electronics_steals[:5]
 
     prompt = f"""
     Today is {today_str}. Write a concise, clean Telegram HTML alert for a couple in Al Karama, Dubai based ONLY on these verified active steal deals:
 
-    {json.dumps(steal_items[:40], ensure_ascii=False)}
+    {json.dumps(capped_steals, ensure_ascii=False)}
 
     STRICT RULES:
     - Group items under these headers ONLY IF that category has at least 1 item (OMIT any empty category completely):
@@ -211,7 +242,7 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
       🐟 <b>Fish &amp; Seafood</b>
       🥦 <b>Vegetables</b>
       🥜 <b>Cashew, Dates &amp; Pista</b>
-      🔌 <b>Electronics &amp; Gadgets</b>
+      🔌 <b>Top 5 Electronics &amp; Gadgets</b>
     - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date)
     - Escape any & as &amp; in HTML. Do NOT use <br> or unsupported tags.
     - End with a 2-line <b>Best Karama Route</b> telling them which 1–2 stores give the biggest savings right now.
@@ -269,11 +300,11 @@ async def main():
     now = datetime.now(dubai_tz)
     now_str = now.strftime("%d %b %Y, %I:%M %p GST")
     today_str = now.strftime("%d %b %Y")
-    print(f"[{now_str}] Scanning all 11 Karama supermarkets...")
+    print(f"[{now_str}] Scanning 5 UAE flyer platforms for Karama deals...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
         flyers = await discover_active_flyers(http)
-        print(f"Found {len(flyers)} flyer pages across stores.")
+        print(f"Found {len(flyers)} flyer pages across all platforms.")
         if not flyers:
             return
 
@@ -281,7 +312,6 @@ async def main():
         valid_pages = [p for p in pages if p]
         print(f"Extracted price tables from {len(valid_pages)} flyers.")
 
-        # Process in batches of 4 flyers so no store gets truncated
         all_items = []
         batch_size = 4
         for i in range(0, len(valid_pages), batch_size):
@@ -290,7 +320,7 @@ async def main():
             all_items.extend(batch_items)
             print(f"Batch {i // batch_size + 1}: +{len(batch_items)} active items")
 
-        # Deduplicate by (store, item, offer_price)
+        # Deduplicate across all 5 platforms by (store, item, offer_price)
         deduped = []
         seen_keys = set()
         for it in all_items:
