@@ -5,31 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karama Deal Finder</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 960px; margin-inline: auto; }
-    h1 { margin: 0 0 4px; font-size: 1.5rem; }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    input[type="search"] { flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); font-size: 1rem; }
-    .btn { padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 1020px; margin-inline: auto; }
+    h1 { margin: 0 0 4px; font-size: 1.55rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    input[type="search"] { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.98rem; }
+    .btn { padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.88rem; }
     .btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .chip { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: var(--muted); cursor: pointer; font-size: 0.82rem; }
-    .chip.active { background: #38bdf8; color: #082f49; border-color: #38bdf8; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-    .card { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .btn.sort-active { background: var(--blue); color: #082f49; border-color: var(--blue); }
+    .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.82rem; }
+    .chip.active { background: var(--blue); color: #082f49; border-color: var(--blue); font-weight: 700; }
+    .chip.cat-active { background: #f59e0b; color: #451a03; border-color: #f59e0b; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .card.steal { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,0.25); }
-    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .card-top { display: flex; gap: 10px; align-items: flex-start; }
+    .thumb { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
     .badge.store { background: #334155; color: #e2e8f0; }
-    .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; margin-left: 6px; }
-    .title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
+    .sub { color: var(--muted); font-size: 0.8rem; }
     .price-row { display: flex; align-items: baseline; gap: 8px; }
-    .price { font-size: 1.3rem; font-weight: 800; color: #4ade80; }
-    .old { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; }
-    .unit { font-size: 0.8rem; color: #38bdf8; margin-top: 4px; }
-    a.link { color: #94a3b8; font-size: 0.78rem; margin-top: 8px; text-decoration: none; }
+    .price { font-size: 1.28rem; font-weight: 800; color: #4ade80; }
+    .old { text-decoration: line-through; color: var(--muted); font-size: 0.84rem; }
+    .unit { font-size: 0.8rem; color: var(--blue); margin-top: 3px; font-weight: 600; }
+    a.link { color: var(--muted); font-size: 0.78rem; margin-top: 6px; display: inline-block; text-decoration: none; }
     a.link:hover { color: #fff; }
   </style>
 </head>
@@ -39,16 +45,35 @@
 
   <div class="controls">
     <input type="search" id="search" placeholder="Search item (e.g. chicken, eggs, prawns, cashew, milk)..." />
-    <button class="btn" id="stealsBtn">🔥 Weekly Steals Only</button>
+    <button class="btn" id="stealsBtn">🔥 Steals Only</button>
+    <button class="btn sort-active" id="sortBtn">⚖️ Sort: Lowest AED/kg</button>
   </div>
 
+  <div class="section-label">Quick Watchlist</div>
+  <div class="chips" id="catChips"></div>
+
+  <div class="section-label">Stores</div>
   <div class="chips" id="storeChips"></div>
+
   <div class="grid" id="results"></div>
 
   <script>
     let allItems = [];
     let selectedStore = "All";
+    let selectedCat = "All";
     let stealsOnly = false;
+    let sortByUnit = true;
+
+    const QUICK_CATS = [
+      { label: "All", key: "All" },
+      { label: "🍗 Chicken", key: "Chicken" },
+      { label: "🥚 Eggs", key: "Eggs" },
+      { label: "🥛 Milk", key: "Milk" },
+      { label: "🐟 Fish & Seafood", key: "Fish & Seafood" },
+      { label: "🥦 Vegetables", key: "Vegetables" },
+      { label: "🥜 Cashew, Dates & Pista", key: "Cashew, Dates & Pista" },
+      { label: "🔌 Electronics", key: "Electronics" }
+    ];
 
     async function init() {
       try {
@@ -56,7 +81,8 @@
         const data = await res.json();
         allItems = data.items || [];
         document.getElementById("meta").textContent =
-          `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} items indexed`;
+          `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} active items across Karama`;
+        buildCatChips();
         buildStoreChips();
         render();
       } catch (e) {
@@ -64,12 +90,23 @@
       }
     }
 
+    function buildCatChips() {
+      document.getElementById("catChips").innerHTML = QUICK_CATS.map(c =>
+        `<button class="chip ${c.key === selectedCat ? 'cat-active' : ''}" onclick="setCat('${c.key}')">${c.label}</button>`
+      ).join("");
+    }
+
     function buildStoreChips() {
       const stores = ["All", ...new Set(allItems.map(i => i.store).filter(Boolean)).values()].sort();
-      const wrap = document.getElementById("storeChips");
-      wrap.innerHTML = stores.map(s =>
+      document.getElementById("storeChips").innerHTML = stores.map(s =>
         `<button class="chip ${s === selectedStore ? 'active' : ''}" onclick="setStore('${s.replace(/'/g, "\\'")}')">${s}</button>`
       ).join("");
+    }
+
+    function setCat(cat) {
+      selectedCat = cat;
+      buildCatChips();
+      render();
     }
 
     function setStore(store) {
@@ -82,30 +119,40 @@
       const q = document.getElementById("search").value.trim().toLowerCase();
       let filtered = allItems.filter(i => {
         const matchStore = selectedStore === "All" || i.store === selectedStore;
+        const matchCat = selectedCat === "All" || (i.category || "").toLowerCase() === selectedCat.toLowerCase();
         const matchSteal = !stealsOnly || i.is_steal;
         const hay = `${i.item} ${i.category} ${i.store} ${i.pack_size}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
-        return matchStore && matchSteal && matchQ;
+        return matchStore && matchCat && matchSteal && matchQ;
       });
 
-      // Sort by lowest offer price first
-      filtered.sort((a, b) => (a.offer_price || 9999) - (b.offer_price || 9999));
+      filtered.sort((a, b) => {
+        if (sortByUnit) {
+          const ua = Number(a.unit_price_numeric) || Number(a.offer_price) || 9999;
+          const ub = Number(b.unit_price_numeric) || Number(b.offer_price) || 9999;
+          return ua - ub;
+        }
+        return (Number(a.offer_price) || 9999) - (Number(b.offer_price) || 9999);
+      });
 
       const grid = document.getElementById("results");
       if (!filtered.length) {
-        grid.innerHTML = `<p style="color:#94a3b8;">No matching deals found right now.</p>`;
+        grid.innerHTML = `<p style="color:#94a3b8;">No matching active deals found right now.</p>`;
         return;
       }
 
       grid.innerHTML = filtered.map(i => `
         <div class="card ${i.is_steal ? 'steal' : ''}">
-          <div>
+          <div class="card-top">
+            ${i.image_url ? `<img class="thumb" src="${i.image_url}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ''}
             <div>
-              <span class="badge store">${i.store || 'Store'}</span>
-              ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+              <div class="badges">
+                <span class="badge store">${i.store || 'Store'}</span>
+                ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+              </div>
+              <div class="title">${i.item}</div>
+              <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
             </div>
-            <div class="title">${i.item}</div>
-            <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
           </div>
           <div>
             <div class="price-row">
@@ -123,6 +170,12 @@
     document.getElementById("stealsBtn").addEventListener("click", (e) => {
       stealsOnly = !stealsOnly;
       e.target.classList.toggle("active", stealsOnly);
+      render();
+    });
+    document.getElementById("sortBtn").addEventListener("click", (e) => {
+      sortByUnit = !sortByUnit;
+      e.target.textContent = sortByUnit ? "⚖️ Sort: Lowest AED/kg" : "🏷️ Sort: Lowest Price";
+      e.target.classList.toggle("sort-active", sortByUnit);
       render();
     });
 
