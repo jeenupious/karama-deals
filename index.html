@@ -2,140 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karama Deal Finder</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --border: #334155; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; max-width: 680px; margin-inline: auto; }
-    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-    h1 { font-size: 1.25rem; margin: 0; }
-    #updated { font-size: 0.75rem; color: var(--muted); }
-    .search-box { width: 100%; padding: 12px 14px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; margin-bottom: 10px; }
-    .search-box:focus { border-color: var(--accent); }
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; cursor: pointer; }
-    .chip.active { background: var(--accent); color: #052e16; border-color: var(--accent); font-weight: 600; }
-    .controls { display: flex; gap: 8px; margin: 8px 0 14px; }
-    select { flex: 1; padding: 8px 10px; border-radius: 10px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 0.85rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-    .store-badge { display: inline-block; background: #0f172a; color: var(--accent); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; margin-right: 6px; }
-    .price-col { text-align: right; flex-shrink: 0; }
-    .price { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
-    .unit { font-size: 0.75rem; color: var(--muted); }
-    .flyer-link { display: inline-block; margin-top: 6px; font-size: 0.75rem; color: #38bdf8; text-decoration: none; }
-    .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 960px; margin-inline: auto; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    input[type="search"] { flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); font-size: 1rem; }
+    .btn { padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; }
+    .btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip { padding: 6px 12px; border-radius: 999px; background: #1e293b; border: 1px solid #334155; color: var(--muted); cursor: pointer; font-size: 0.82rem; }
+    .chip.active { background: #38bdf8; color: #082f49; border-color: #38bdf8; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid #334155; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.steal { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,0.25); }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .badge.store { background: #334155; color: #e2e8f0; }
+    .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; margin-left: 6px; }
+    .title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 1.3rem; font-weight: 800; color: #4ade80; }
+    .old { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; }
+    .unit { font-size: 0.8rem; color: #38bdf8; margin-top: 4px; }
+    a.link { color: #94a3b8; font-size: 0.78rem; margin-top: 8px; text-decoration: none; }
+    a.link:hover { color: #fff; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Karama Deal Finder</h1>
-    <span id="updated">Loading...</span>
-  </header>
-
-  <input id="q" class="search-box" type="search" placeholder="Search chicken, eggs, dates, milk..." autocomplete="off" />
-
-  <div class="chips" id="chips"></div>
+  <h1>🛒 Karama Deal Finder</h1>
+  <div class="meta" id="meta">Loading latest supermarket prices...</div>
 
   <div class="controls">
-    <select id="storeFilter">
-      <option value="all">All 8 Karama Stores</option>
-      <option>LuLu</option><option>Nesto</option><option>Al Madina</option>
-      <option>Day to Day</option><option>VIVA</option><option>West Zone</option>
-      <option>Centro</option><option>KM Trading</option>
-    </select>
-    <select id="sortBy">
-      <option value="unit">Sort: Cheapest / Unit</option>
-      <option value="price">Sort: Lowest Pack Price</option>
-      <option value="store">Sort: Store A–Z</option>
-    </select>
+    <input type="search" id="search" placeholder="Search item (e.g. chicken, eggs, prawns, cashew, milk)..." />
+    <button class="btn" id="stealsBtn">🔥 Weekly Steals Only</button>
   </div>
 
-  <div id="results"></div>
+  <div class="chips" id="storeChips"></div>
+  <div class="grid" id="results"></div>
 
   <script>
-    const CATEGORIES = ["all", "chicken", "eggs", "milk", "vegetables", "fish", "seafood", "cashew", "dates", "pista"];
-    let allDeals = [];
-    let activeCat = "all";
+    let allItems = [];
+    let selectedStore = "All";
+    let stealsOnly = false;
 
-    const chipsEl = document.getElementById("chips");
-    CATEGORIES.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = "chip" + (cat === "all" ? " active" : "");
-      btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-      btn.onclick = () => {
-        activeCat = cat;
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
+    async function init() {
+      try {
+        const res = await fetch("deals.json?v=" + Date.now());
+        const data = await res.json();
+        allItems = data.items || [];
+        document.getElementById("meta").textContent =
+          `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} items indexed`;
+        buildStoreChips();
         render();
-      };
-      chipsEl.appendChild(btn);
-    });
+      } catch (e) {
+        document.getElementById("meta").textContent = "No deals.json found yet. Run the GitHub Action once to populate prices.";
+      }
+    }
 
-    function isNotExpired(dateStr) {
-      if (!dateStr) return true;
-      const today = new Date().toISOString().slice(0, 10);
-      return dateStr >= today;
+    function buildStoreChips() {
+      const stores = ["All", ...new Set(allItems.map(i => i.store).filter(Boolean)).values()].sort();
+      const wrap = document.getElementById("storeChips");
+      wrap.innerHTML = stores.map(s =>
+        `<button class="chip ${s === selectedStore ? 'active' : ''}" onclick="setStore('${s.replace(/'/g, "\\'")}')">${s}</button>`
+      ).join("");
+    }
+
+    function setStore(store) {
+      selectedStore = store;
+      buildStoreChips();
+      render();
     }
 
     function render() {
-      const q = document.getElementById("q").value.trim().toLowerCase();
-      const store = document.getElementById("storeFilter").value;
-      const sort = document.getElementById("sortBy").value;
-
-      let list = allDeals.filter(d => {
-        if (!isNotExpired(d.valid_until)) return false;
-        if (activeCat !== "all" && (d.category || "").toLowerCase() !== activeCat) return false;
-        if (store !== "all" && (d.store || "").toLowerCase() !== store.toLowerCase()) return false;
-        if (q) {
-          const hay = `${d.item} ${d.category} ${d.store} ${d.pack_size}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      let filtered = allItems.filter(i => {
+        const matchStore = selectedStore === "All" || i.store === selectedStore;
+        const matchSteal = !stealsOnly || i.is_steal;
+        const hay = `${i.item} ${i.category} ${i.store} ${i.pack_size}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchStore && matchSteal && matchQ;
       });
 
-      list.sort((a, b) => {
-        if (sort === "unit") return (a.unit_price_aed ?? a.price_aed) - (b.unit_price_aed ?? b.price_aed);
-        if (sort === "price") return a.price_aed - b.price_aed;
-        return (a.store || "").localeCompare(b.store || "");
-      });
+      // Sort by lowest offer price first
+      filtered.sort((a, b) => (a.offer_price || 9999) - (b.offer_price || 9999));
 
-      const el = document.getElementById("results");
-      if (!list.length) {
-        el.innerHTML = `<div class="empty">No active deals match your filter.</div>`;
+      const grid = document.getElementById("results");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:#94a3b8;">No matching deals found right now.</p>`;
         return;
       }
 
-      el.innerHTML = list.map(d => `
-        <div class="card">
+      grid.innerHTML = filtered.map(i => `
+        <div class="card ${i.is_steal ? 'steal' : ''}">
           <div>
-            <div><span class="store-badge">${d.store}</span><strong>${d.item}</strong></div>
-            <div class="meta">${d.pack_size || ""} · Valid till ${d.valid_until || "N/A"}</div>
-            ${d.flyer_url ? `<a class="flyer-link" href="${d.flyer_url}" target="_blank" rel="noopener">View flyer →</a>` : ""}
+            <div>
+              <span class="badge store">${i.store || 'Store'}</span>
+              ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
+            </div>
+            <div class="title">${i.item}</div>
+            <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
           </div>
-          <div class="price-col">
-            <div class="price">AED ${Number(d.price_aed).toFixed(2)}</div>
-            ${d.unit_price_aed ? `<div class="unit">AED ${Number(d.unit_price_aed).toFixed(2)} / ${d.unit_label || "kg"}</div>` : ""}
+          <div>
+            <div class="price-row">
+              <span class="price">AED ${Number(i.offer_price || 0).toFixed(2)}</span>
+              ${i.regular_price ? `<span class="old">AED ${Number(i.regular_price).toFixed(2)}</span>` : ''}
+            </div>
+            ${i.unit_price ? `<div class="unit">${i.unit_price}</div>` : ''}
+            ${i.flyer_url ? `<a class="link" href="${i.flyer_url}" target="_blank">View flyer →</a>` : ''}
           </div>
         </div>
       `).join("");
     }
 
-    ["q", "storeFilter", "sortBy"].forEach(id => document.getElementById(id).addEventListener("input", render));
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("stealsBtn").addEventListener("click", (e) => {
+      stealsOnly = !stealsOnly;
+      e.target.classList.toggle("active", stealsOnly);
+      render();
+    });
 
-    fetch("./deals.json?t=" + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        allDeals = data.deals || [];
-        const dt = data.updated_at ? new Date(data.updated_at).toLocaleDateString("en-AE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Unknown";
-        document.getElementById("updated").textContent = `Updated ${dt}`;
-        render();
-      })
-      .catch(() => {
-        document.getElementById("results").innerHTML = `<div class="empty">No deals.json found yet. Run the GitHub Action to populate deals.</div>`;
-      });
+    init();
   </script>
 </body>
 </html>
