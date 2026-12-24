@@ -4,6 +4,11 @@
       "date": "2026-12-23",
       "metric": 0.53,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 0.53,
+      "store": "Al Maya"
     }
   ],
   "chicken|sadia whole chicken": [
@@ -74,6 +79,11 @@
       "date": "2026-12-23",
       "metric": 0.5,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 0.5,
+      "store": "West Zone"
     }
   ],
   "chicken|sadia chicken wings": [
@@ -102,6 +112,11 @@
       "date": "2026-12-23",
       "metric": 12.27,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 12.27,
+      "store": "West Zone"
     }
   ],
   "electronics|asus vivobook laptop": [
@@ -123,6 +138,11 @@
       "date": "2026-12-23",
       "metric": 149.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 149.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|lenovo laptop ideapad slim": [
@@ -130,11 +150,21 @@
       "date": "2026-12-23",
       "metric": 2299.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 2299.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|lenovo tablet one 305fu": [
     {
       "date": "2026-12-23",
+      "metric": 449.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 449.0,
       "store": "Carrefour"
     }
@@ -149,6 +179,11 @@
   "electronics|asus laptop vivobook e1404ta": [
     {
       "date": "2026-12-23",
+      "metric": 1249.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 1249.0,
       "store": "Carrefour"
     }
@@ -170,6 +205,11 @@
   "electronics|apple iphone pro max": [
     {
       "date": "2026-12-23",
+      "metric": 4449.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 4449.0,
       "store": "Carrefour"
     }
@@ -207,6 +247,11 @@
       "date": "2026-12-23",
       "metric": 349.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 349.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|anker soundcore p41i tws": [
@@ -219,6 +264,11 @@
   "electronics|sony linkbuds wfl910": [
     {
       "date": "2026-12-23",
+      "metric": 199.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 199.0,
       "store": "Carrefour"
     }
@@ -669,6 +719,11 @@
       "date": "2026-12-23",
       "metric": 100.8,
       "store": "Union Coop"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 1008.0,
+      "store": "Union Coop"
     }
   ],
   "electronics|mobile phone renewed galaxy": [
@@ -676,11 +731,21 @@
       "date": "2026-12-23",
       "metric": 1400.0,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 1400.0,
+      "store": "Sharaf DG"
     }
   ],
   "chicken|sadia whole chicken 1100gm": [
     {
       "date": "2026-12-23",
+      "metric": 12.72,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 12.72,
       "store": "Al Maya"
     }
@@ -718,11 +783,21 @@
       "date": "2026-12-23",
       "metric": 4.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 4.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|carrot per": [
     {
       "date": "2026-12-23",
+      "metric": 4.99,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 4.99,
       "store": "Al Maya"
     }
@@ -760,11 +835,21 @@
       "date": "2026-12-23",
       "metric": 1.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 1.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|green cabbage per": [
     {
       "date": "2026-12-23",
+      "metric": 3.99,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 3.99,
       "store": "Al Maya"
     }
@@ -872,6 +957,11 @@
       "date": "2026-12-23",
       "metric": 13.95,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 31.0,
+      "store": "West Zone"
     }
   ],
   "chicken|seara chicken griller": [
@@ -914,6 +1004,11 @@
       "date": "2026-12-23",
       "metric": 15.44,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 15.44,
+      "store": "West Zone"
     }
   ],
   "electronics|leader sport sport cm003": [
@@ -928,11 +1023,21 @@
       "date": "2026-12-23",
       "metric": 1099.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
+      "metric": 1099.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|nanocell uhd": [
     {
       "date": "2026-12-23",
+      "metric": 1649.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-24",
       "metric": 1649.0,
       "store": "Carrefour"
     }
@@ -942,6 +1047,265 @@
       "date": "2026-12-23",
       "metric": 149.0,
       "store": "Carrefour"
+    }
+  ],
+  "vegetables|onion india per": [
+    {
+      "date": "2026-12-24",
+      "metric": 1.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|potato pakistan per": [
+    {
+      "date": "2026-12-24",
+      "metric": 1.99,
+      "store": "Nesto"
+    }
+  ],
+  "milk|anchor milk powder pouch": [
+    {
+      "date": "2026-12-24",
+      "metric": 4.44,
+      "store": "Nesto"
+    }
+  ],
+  "milk|marmum milk full cream": [
+    {
+      "date": "2026-12-24",
+      "metric": 4.5,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|seara chicken": [
+    {
+      "date": "2026-12-24",
+      "metric": 7.99,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|fresh chicken per": [
+    {
+      "date": "2026-12-24",
+      "metric": 9.99,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|norwegian salmon whole per": [
+    {
+      "date": "2026-12-24",
+      "metric": 37.99,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|seara tender chicken breast": [
+    {
+      "date": "2026-12-24",
+      "metric": 13.88,
+      "store": "Nesto"
+    }
+  ],
+  "eggs|safa egg economy medium": [
+    {
+      "date": "2026-12-24",
+      "metric": 0.37,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|king fish medium whole": [
+    {
+      "date": "2026-12-24",
+      "metric": 14.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|eggplant big": [
+    {
+      "date": "2026-12-24",
+      "metric": 3.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|broccoli": [
+    {
+      "date": "2026-12-24",
+      "metric": 4.99,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|fresh prawns large": [
+    {
+      "date": "2026-12-24",
+      "metric": 20.99,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|black para whole": [
+    {
+      "date": "2026-12-24",
+      "metric": 10.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|onion india": [
+    {
+      "date": "2026-12-24",
+      "metric": 3.95,
+      "store": "West Zone"
+    }
+  ],
+  "vegetables|potato syriapakistan": [
+    {
+      "date": "2026-12-24",
+      "metric": 3.95,
+      "store": "West Zone"
+    }
+  ],
+  "vegetables|eggplant superstarbbcpurple oman": [
+    {
+      "date": "2026-12-24",
+      "metric": 2.95,
+      "store": "West Zone"
+    }
+  ],
+  "vegetables|cabbage whitered jordan": [
+    {
+      "date": "2026-12-24",
+      "metric": 2.95,
+      "store": "West Zone"
+    }
+  ],
+  "electronics|nano uhd 65nu830b6la": [
+    {
+      "date": "2026-12-24",
+      "metric": 1649.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|motorola g87 dual sim": [
+    {
+      "date": "2026-12-24",
+      "metric": 1099.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|huawei tablet kyw txzw09f": [
+    {
+      "date": "2026-12-24",
+      "metric": 1499.0,
+      "store": "Carrefour"
+    }
+  ],
+  "fish & seafood|salmon head": [
+    {
+      "date": "2026-12-24",
+      "metric": 9.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|shrimp medium": [
+    {
+      "date": "2026-12-24",
+      "metric": 25.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|sardine big": [
+    {
+      "date": "2026-12-24",
+      "metric": 9.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|seema fish": [
+    {
+      "date": "2026-12-24",
+      "metric": 7.98,
+      "store": "Al Maya"
+    }
+  ],
+  "electronics|davidoff adventure perfume for": [
+    {
+      "date": "2026-12-24",
+      "metric": 89.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|davidoff cool water for": [
+    {
+      "date": "2026-12-24",
+      "metric": 54.4,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "electronics|hugo boss bottled unlimited": [
+    {
+      "date": "2026-12-24",
+      "metric": 103.1,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "electronics|braun food processor fp3132": [
+    {
+      "date": "2026-12-24",
+      "metric": 149.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|kick scooter assorted": [
+    {
+      "date": "2026-12-24",
+      "metric": 99.0,
+      "store": "LuLu"
+    }
+  ],
+  "electronics|little nano baby stroller": [
+    {
+      "date": "2026-12-24",
+      "metric": 79.0,
+      "store": "LuLu"
+    }
+  ],
+  "electronics|first step baby stroller": [
+    {
+      "date": "2026-12-24",
+      "metric": 299.0,
+      "store": "LuLu"
+    }
+  ],
+  "chicken|sadia chicken nuggets": [
+    {
+      "date": "2026-12-24",
+      "metric": 32.38,
+      "store": "LuLu"
+    }
+  ],
+  "chicken|sadia chicken franks hot": [
+    {
+      "date": "2026-12-24",
+      "metric": 20.44,
+      "store": "LuLu"
+    }
+  ],
+  "chicken|sadia mini chef chicken": [
+    {
+      "date": "2026-12-24",
+      "metric": 25.0,
+      "store": "LuLu"
+    }
+  ],
+  "vegetables|sadia garden peas": [
+    {
+      "date": "2026-12-24",
+      "metric": 18.89,
+      "store": "LuLu"
+    }
+  ],
+  "chicken|sadia chicken tikka shish": [
+    {
+      "date": "2026-12-24",
+      "metric": 46.25,
+      "store": "LuLu"
     }
   ]
 }
