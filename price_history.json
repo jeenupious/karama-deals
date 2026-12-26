@@ -9,6 +9,11 @@
       "date": "2026-12-24",
       "metric": 0.53,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 0.53,
+      "store": "Al Maya"
     }
   ],
   "chicken|sadia whole chicken": [
@@ -724,6 +729,11 @@
       "date": "2026-12-24",
       "metric": 1008.0,
       "store": "Union Coop"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 1.01,
+      "store": "Union Coop"
     }
   ],
   "electronics|mobile phone renewed galaxy": [
@@ -748,6 +758,11 @@
       "date": "2026-12-24",
       "metric": 12.72,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 12.72,
+      "store": "Al Maya"
     }
   ],
   "vegetables|avocado per": [
@@ -769,6 +784,11 @@
       "date": "2026-12-23",
       "metric": 2.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 2.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|broccoli per": [
@@ -776,6 +796,11 @@
       "date": "2026-12-23",
       "metric": 7.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 5.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|red onion per": [
@@ -788,6 +813,11 @@
       "date": "2026-12-24",
       "metric": 4.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 4.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|carrot per": [
@@ -798,6 +828,11 @@
     },
     {
       "date": "2026-12-24",
+      "metric": 4.99,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
       "metric": 4.99,
       "store": "Al Maya"
     }
@@ -840,6 +875,11 @@
       "date": "2026-12-24",
       "metric": 1.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 1.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|green cabbage per": [
@@ -850,6 +890,11 @@
     },
     {
       "date": "2026-12-24",
+      "metric": 3.99,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-26",
       "metric": 3.99,
       "store": "Al Maya"
     }
@@ -1016,6 +1061,11 @@
       "date": "2026-12-23",
       "metric": 5.0,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 5.0,
+      "store": "Nesto"
     }
   ],
   "electronics|motorola g54 dual sim": [
@@ -1054,6 +1104,11 @@
       "date": "2026-12-24",
       "metric": 1.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 3.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|potato pakistan per": [
@@ -1061,12 +1116,22 @@
       "date": "2026-12-24",
       "metric": 1.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 2.99,
+      "store": "Nesto"
     }
   ],
   "milk|anchor milk powder pouch": [
     {
       "date": "2026-12-24",
       "metric": 4.44,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 22.22,
       "store": "Nesto"
     }
   ],
@@ -1116,6 +1181,11 @@
     {
       "date": "2026-12-24",
       "metric": 14.99,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-26",
+      "metric": 18.99,
       "store": "Nesto"
     }
   ],
@@ -1306,6 +1376,104 @@
       "date": "2026-12-24",
       "metric": 46.25,
       "store": "LuLu"
+    }
+  ],
+  "milk|hayatna fresh milk full": [
+    {
+      "date": "2026-12-26",
+      "metric": 4.5,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|seara chicken 12kg": [
+    {
+      "date": "2026-12-26",
+      "metric": 10.83,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|cucina tender chicken breast": [
+    {
+      "date": "2026-12-26",
+      "metric": 13.5,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|cashew nut plain india": [
+    {
+      "date": "2026-12-26",
+      "metric": 33.98,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|eggplant big per": [
+    {
+      "date": "2026-12-26",
+      "metric": 3.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|lady finger per": [
+    {
+      "date": "2026-12-26",
+      "metric": 6.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|garlic white per": [
+    {
+      "date": "2026-12-26",
+      "metric": 7.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|cabbage per": [
+    {
+      "date": "2026-12-26",
+      "metric": 2.5,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|cashew nut borma roasted": [
+    {
+      "date": "2026-12-26",
+      "metric": 31.98,
+      "store": "Nesto"
+    }
+  ],
+  "milk|panda uht milk full": [
+    {
+      "date": "2026-12-26",
+      "metric": 2.5,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|bitter gourd local per": [
+    {
+      "date": "2026-12-26",
+      "metric": 4.5,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|pumpkin red per": [
+    {
+      "date": "2026-12-26",
+      "metric": 1.5,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|nike pacific womens laced": [
+    {
+      "date": "2026-12-26",
+      "metric": 79.39,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|renewed galaxy s23 sms911bds": [
+    {
+      "date": "2026-12-26",
+      "metric": 1400.0,
+      "store": "Sharaf DG"
     }
   ]
 }
