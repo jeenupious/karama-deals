@@ -21,6 +21,11 @@
       "date": "2026-12-23",
       "metric": 12.72,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 10.9,
+      "store": "Nesto"
     }
   ],
   "vegetables|orange valencia": [
@@ -42,6 +47,11 @@
       "date": "2026-12-23",
       "metric": 1.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 2.5,
+      "store": "Nesto"
     }
   ],
   "vegetables|green cabbage": [
@@ -89,6 +99,11 @@
       "date": "2026-12-24",
       "metric": 0.5,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 0.57,
+      "store": "West Zone"
     }
   ],
   "chicken|sadia chicken wings": [
@@ -121,6 +136,11 @@
     {
       "date": "2026-12-24",
       "metric": 12.27,
+      "store": "West Zone"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 13.95,
       "store": "West Zone"
     }
   ],
@@ -689,6 +709,11 @@
       "date": "2026-12-23",
       "metric": 89.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 89.0,
+      "store": "Carrefour"
     }
   ],
   "pantry & other|davidoff cool water for": [
@@ -696,11 +721,21 @@
       "date": "2026-12-23",
       "metric": 54.4,
       "store": "LuLu Hypermarket"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 68.0,
+      "store": "LuLu Hypermarket"
     }
   ],
   "pantry & other|hugo boss bottled unlimited": [
     {
       "date": "2026-12-23",
+      "metric": 103.1,
+      "store": "LuLu Hypermarket"
+    },
+    {
+      "date": "2026-12-29",
       "metric": 103.1,
       "store": "LuLu Hypermarket"
     }
@@ -1014,6 +1049,11 @@
       "date": "2026-12-23",
       "metric": 11.5,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 11.95,
+      "store": "West Zone"
     }
   ],
   "chicken|sadia chicken wings 900g": [
@@ -1175,6 +1215,11 @@
       "date": "2026-12-24",
       "metric": 0.37,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 0.4,
+      "store": "Nesto"
     }
   ],
   "fish & seafood|king fish medium whole": [
@@ -1194,12 +1239,22 @@
       "date": "2026-12-24",
       "metric": 3.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 3.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|broccoli": [
     {
       "date": "2026-12-24",
       "metric": 4.99,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 5.99,
       "store": "Nesto"
     }
   ],
@@ -1222,6 +1277,11 @@
       "date": "2026-12-24",
       "metric": 3.95,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 2.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|potato syriapakistan": [
@@ -1327,6 +1387,11 @@
       "date": "2026-12-24",
       "metric": 99.0,
       "store": "LuLu"
+    },
+    {
+      "date": "2026-12-29",
+      "metric": 99.0,
+      "store": "LuLu"
     }
   ],
   "electronics|little nano baby stroller": [
@@ -1381,6 +1446,11 @@
   "milk|hayatna fresh milk full": [
     {
       "date": "2026-12-26",
+      "metric": 4.5,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-29",
       "metric": 4.5,
       "store": "Nesto"
     }
@@ -1474,6 +1544,461 @@
       "date": "2026-12-26",
       "metric": 1400.0,
       "store": "Sharaf DG"
+    }
+  ],
+  "electronics|samsung mini led": [
+    {
+      "date": "2026-12-29",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|ninja air fryer fn101megy": [
+    {
+      "date": "2026-12-29",
+      "metric": 469.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|laptop 15fc007one": [
+    {
+      "date": "2026-12-29",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|xiaomi redmi note lte": [
+    {
+      "date": "2026-12-29",
+      "metric": 849.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|apple iphone pro": [
+    {
+      "date": "2026-12-29",
+      "metric": 3999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|motorola g37 dual sim": [
+    {
+      "date": "2026-12-29",
+      "metric": 499.0,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|sunwhite calrose rice 5kg1kg": [
+    {
+      "date": "2026-12-29",
+      "metric": 6.67,
+      "store": "Carrefour"
+    }
+  ],
+  "eggs|dana omega white eggs": [
+    {
+      "date": "2026-12-29",
+      "metric": 24.29,
+      "store": "Carrefour"
+    }
+  ],
+  "milk|carrefour fresh milk full": [
+    {
+      "date": "2026-12-29",
+      "metric": 8.0,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|cucumber uae": [
+    {
+      "date": "2026-12-29",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|orange navel australia": [
+    {
+      "date": "2026-12-29",
+      "metric": 3.5,
+      "store": "Nesto"
+    }
+  ],
+  "milk|nido fortified milk powder": [
+    {
+      "date": "2026-12-29",
+      "metric": 39.99,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|fresh chicken": [
+    {
+      "date": "2026-12-29",
+      "metric": 10.99,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|tilapia fresh egyptian": [
+    {
+      "date": "2026-12-29",
+      "metric": 9.99,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|black pomfret defrost": [
+    {
+      "date": "2026-12-29",
+      "metric": 19.99,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|kabeer tender chicken breast": [
+    {
+      "date": "2026-12-29",
+      "metric": 10.99,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|almond raw nuts large": [
+    {
+      "date": "2026-12-29",
+      "metric": 35.98,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|potato pakistan": [
+    {
+      "date": "2026-12-29",
+      "metric": 2.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|cabbage": [
+    {
+      "date": "2026-12-29",
+      "metric": 1.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|pumpkin red": [
+    {
+      "date": "2026-12-29",
+      "metric": 1.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|sibling glutinous rice sweet": [
+    {
+      "date": "2026-12-29",
+      "metric": 8.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|sunwhite calrose rice": [
+    {
+      "date": "2026-12-29",
+      "metric": 7.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|century tuna assorted": [
+    {
+      "date": "2026-12-29",
+      "metric": 27.76,
+      "store": "Nesto"
+    }
+  ],
+  "milk|nido milk powder growing": [
+    {
+      "date": "2026-12-29",
+      "metric": 58.33,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|neskers peanut butter creamycrunchy": [
+    {
+      "date": "2026-12-29",
+      "metric": 14.68,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|pinoyz chicken hotdog regularjumbo": [
+    {
+      "date": "2026-12-29",
+      "metric": 27.98,
+      "store": "Nesto"
+    }
+  ],
+  "eggs|cosco white eggs medium": [
+    {
+      "date": "2026-12-29",
+      "metric": 0.43,
+      "store": "West Zone"
+    }
+  ],
+  "milk|rawabi full cream fresh": [
+    {
+      "date": "2026-12-29",
+      "metric": 7.5,
+      "store": "West Zone"
+    }
+  ],
+  "milk|hayatna fresh milk": [
+    {
+      "date": "2026-12-29",
+      "metric": 4.5,
+      "store": "Nesto"
+    }
+  ],
+  "chicken|zaeem tender chicken breast": [
+    {
+      "date": "2026-12-29",
+      "metric": 10.99,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|almond raw usa large": [
+    {
+      "date": "2026-12-29",
+      "metric": 35.98,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|lemon big": [
+    {
+      "date": "2026-12-29",
+      "metric": 4.99,
+      "store": "Nesto"
+    }
+  ],
+  "milk|unikai yoghurt": [
+    {
+      "date": "2026-12-29",
+      "metric": 5.25,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|pumpkin seed": [
+    {
+      "date": "2026-12-29",
+      "metric": 21.98,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|walnut usa cran": [
+    {
+      "date": "2026-12-29",
+      "metric": 35.98,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|raisins golden": [
+    {
+      "date": "2026-12-29",
+      "metric": 11.98,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|coriander powder": [
+    {
+      "date": "2026-12-29",
+      "metric": 11.98,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|honor 600 lite lnanx12": [
+    {
+      "date": "2026-12-29",
+      "metric": 1249.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|samsung galaxy a07 lte": [
+    {
+      "date": "2026-12-29",
+      "metric": 599.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|samsung galaxy a56": [
+    {
+      "date": "2026-12-29",
+      "metric": 1699.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|huawei nova max": [
+    {
+      "date": "2026-12-29",
+      "metric": 1449.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|honor play 20a": [
+    {
+      "date": "2026-12-29",
+      "metric": 429.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|oppo reno16 cph2859": [
+    {
+      "date": "2026-12-29",
+      "metric": 1799.9,
+      "store": "Sharaf DG"
+    }
+  ],
+  "milk|anchor uht milk full": [
+    {
+      "date": "2026-12-29",
+      "metric": 2.5,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|black pomfret detroit": [
+    {
+      "date": "2026-12-29",
+      "metric": 19.99,
+      "store": "Nesto"
+    }
+  ],
+  "cashew, dates & pista|arjoon khudrisagai dates": [
+    {
+      "date": "2026-12-29",
+      "metric": 17.49,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|fresh organic salmon fillet": [
+    {
+      "date": "2026-12-29",
+      "metric": 96.99,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|lamb forequarter": [
+    {
+      "date": "2026-12-29",
+      "metric": 59.99,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|beef tbone steaks": [
+    {
+      "date": "2026-12-29",
+      "metric": 139.0,
+      "store": "Carrefour"
+    }
+  ],
+  "fish & seafood|john west light meat": [
+    {
+      "date": "2026-12-29",
+      "metric": 33.31,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|loacker biscuit hazelnut": [
+    {
+      "date": "2026-12-29",
+      "metric": 94.68,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|cucumbers": [
+    {
+      "date": "2026-12-29",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|strawberry": [
+    {
+      "date": "2026-12-29",
+      "metric": 19.96,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|lamb carcass": [
+    {
+      "date": "2026-12-29",
+      "metric": 36.99,
+      "store": "Carrefour"
+    }
+  ],
+  "eggs|zena omega white eggs": [
+    {
+      "date": "2026-12-29",
+      "metric": 0.81,
+      "store": "Carrefour"
+    }
+  ],
+  "chicken|sadia white chicken bag": [
+    {
+      "date": "2026-12-29",
+      "metric": 12.99,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|mai dubai drinking water": [
+    {
+      "date": "2026-12-29",
+      "metric": 0.75,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|sunria cooking frying oil": [
+    {
+      "date": "2026-12-29",
+      "metric": 5.0,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|cadbury dairy milk chocolate": [
+    {
+      "date": "2026-12-29",
+      "metric": 48.98,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|best minis chocolate": [
+    {
+      "date": "2026-12-29",
+      "metric": 80.7,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|persil power gel liquid": [
+    {
+      "date": "2026-12-29",
+      "metric": 9.9,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|dove shampoo 400ml assorted": [
+    {
+      "date": "2026-12-29",
+      "metric": 17.95,
+      "store": "LuLu"
+    }
+  ],
+  "pantry & other|tresemme shampoo keratin smooth": [
+    {
+      "date": "2026-12-29",
+      "metric": 27.35,
+      "store": "LuLu"
+    }
+  ],
+  "pantry & other|sunsilk shampoo 350ml assorted": [
+    {
+      "date": "2026-12-29",
+      "metric": 14.9,
+      "store": "LuLu"
+    }
+  ],
+  "pantry & other|clear men shampoo 400ml": [
+    {
+      "date": "2026-12-29",
+      "metric": 17.9,
+      "store": "LuLu"
     }
   ]
 }
