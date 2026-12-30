@@ -26,6 +26,11 @@
       "date": "2026-12-29",
       "metric": 10.9,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 12.99,
+      "store": "Carrefour"
     }
   ],
   "vegetables|orange valencia": [
@@ -104,6 +109,11 @@
       "date": "2026-12-29",
       "metric": 0.57,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 0.57,
+      "store": "West Zone"
     }
   ],
   "chicken|sadia chicken wings": [
@@ -140,6 +150,11 @@
     },
     {
       "date": "2026-12-29",
+      "metric": 13.95,
+      "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 13.95,
       "store": "West Zone"
     }
@@ -781,6 +796,11 @@
       "date": "2026-12-24",
       "metric": 1400.0,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1400.0,
+      "store": "Sharaf DG"
     }
   ],
   "chicken|sadia whole chicken 1100gm": [
@@ -1392,6 +1412,11 @@
       "date": "2026-12-29",
       "metric": 99.0,
       "store": "LuLu"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 99.0,
+      "store": "LuLu"
     }
   ],
   "electronics|little nano baby stroller": [
@@ -1551,6 +1576,11 @@
       "date": "2026-12-29",
       "metric": 1999.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1999.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|ninja air fryer fn101megy": [
@@ -1572,11 +1602,21 @@
       "date": "2026-12-29",
       "metric": 849.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 849.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|apple iphone pro": [
     {
       "date": "2026-12-29",
+      "metric": 3999.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 3999.0,
       "store": "Carrefour"
     }
@@ -1600,12 +1640,22 @@
       "date": "2026-12-29",
       "metric": 24.29,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 0.81,
+      "store": "Carrefour"
     }
   ],
   "milk|carrefour fresh milk full": [
     {
       "date": "2026-12-29",
       "metric": 8.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 4.22,
       "store": "Carrefour"
     }
   ],
@@ -1740,6 +1790,11 @@
       "date": "2026-12-29",
       "metric": 7.5,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 7.5,
+      "store": "West Zone"
     }
   ],
   "milk|hayatna fresh milk": [
@@ -1810,11 +1865,21 @@
       "date": "2026-12-29",
       "metric": 1249.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1249.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|samsung galaxy a07 lte": [
     {
       "date": "2026-12-29",
+      "metric": 599.9,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 599.9,
       "store": "Sharaf DG"
     }
@@ -1824,11 +1889,21 @@
       "date": "2026-12-29",
       "metric": 1699.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1699.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|huawei nova max": [
     {
       "date": "2026-12-29",
+      "metric": 1449.0,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 1449.0,
       "store": "Sharaf DG"
     }
@@ -1838,11 +1913,21 @@
       "date": "2026-12-29",
       "metric": 429.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 429.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|oppo reno16 cph2859": [
     {
       "date": "2026-12-29",
+      "metric": 1799.9,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 1799.9,
       "store": "Sharaf DG"
     }
@@ -1871,6 +1956,11 @@
   "fish & seafood|fresh organic salmon fillet": [
     {
       "date": "2026-12-29",
+      "metric": 96.99,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 96.99,
       "store": "Carrefour"
     }
@@ -1985,11 +2075,21 @@
       "date": "2026-12-29",
       "metric": 27.35,
       "store": "LuLu"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 27.95,
+      "store": "LuLu"
     }
   ],
   "pantry & other|sunsilk shampoo 350ml assorted": [
     {
       "date": "2026-12-29",
+      "metric": 14.9,
+      "store": "LuLu"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 14.9,
       "store": "LuLu"
     }
@@ -1998,6 +2098,95 @@
     {
       "date": "2026-12-29",
       "metric": 17.9,
+      "store": "LuLu"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 17.5,
+      "store": "LuLu"
+    }
+  ],
+  "chicken|sadia chicken whole leg": [
+    {
+      "date": "2026-12-30",
+      "metric": 12.17,
+      "store": "West Zone"
+    }
+  ],
+  "electronics|ninja air fryer": [
+    {
+      "date": "2026-12-30",
+      "metric": 469.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|laptop": [
+    {
+      "date": "2026-12-30",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|cucumber": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|pumpkin large": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.89,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|white round cabbage": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|perfume bottled night perfume": [
+    {
+      "date": "2026-12-30",
+      "metric": 1008.0,
+      "store": "Union Coop"
+    }
+  ],
+  "snacks & favorites|loacker biscuit hazelnut 38g": [
+    {
+      "date": "2026-12-30",
+      "metric": 3.6,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|cucumbers per local": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "eggs|zana omega white eggs": [
+    {
+      "date": "2026-12-30",
+      "metric": 0.81,
+      "store": "Carrefour"
+    }
+  ],
+  "chicken|sadia whole chicken 1kg": [
+    {
+      "date": "2026-12-30",
+      "metric": 12.99,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|dove shampoo 400ml conditioner": [
+    {
+      "date": "2026-12-30",
+      "metric": 17.95,
       "store": "LuLu"
     }
   ]
