@@ -2,6 +2,7 @@ import os
 import re
 import json
 import time
+import html
 import asyncio
 from pathlib import Path
 from urllib.parse import urljoin
@@ -18,6 +19,7 @@ load_dotenv(BASE_DIR / ".env")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 CHAT_ID = os.getenv("KARAMA_TELEGRAM_CHAT_ID")
+WATCHLIST_URL = "https://karama-deals-bot.jeenupious111.workers.dev/watchlist"
 DEALS_FILE = BASE_DIR / "deals.json"
 HISTORY_FILE = BASE_DIR / "price_history.json"
 
@@ -131,6 +133,55 @@ def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
     return items
 
 
+async def fetch_personal_watchlist(http: httpx.AsyncClient) -> list[dict]:
+    """Fetch user's /watch price targets from the Cloudflare Worker."""
+    try:
+        resp = await http.get(WATCHLIST_URL, timeout=10)
+        if resp.status_code == 200:
+            return resp.json().get("rules", [])
+    except Exception as exc:
+        print(f"[WARN] Could not fetch personal watchlist: {exc}")
+    return []
+
+
+def apply_personal_watchlist(items: list[dict], rules: list[dict]) -> list[dict]:
+    """Flag any item matching a /watch rule at or below the target price."""
+    hits = []
+    for it in items:
+        it["is_watch_hit"] = False
+        hay = f"{it.get('item', '')} {it.get('category', '')}".lower()
+        offer = float(it.get("offer_price") or 0)
+        unit_num = float(it.get("unit_price_numeric") or 0)
+
+        for rule in rules:
+            term = str(rule.get("item", "")).lower().strip()
+            target = float(rule.get("max_price") or 0)
+            if not term or target <= 0:
+                continue
+            if re.search(rf"\b{re.escape(term)}", hay):
+                if (0 < offer <= target) or (0 < unit_num <= target):
+                    it["is_watch_hit"] = True
+                    it["watch_target"] = target
+                    hits.append(it)
+                    break
+    return hits
+
+
+def format_watch_hits_html(hits: list[dict]) -> str:
+    if not hits:
+        return ""
+    lines = ["🎯 <b>PERSONAL PRICE ALERTS HIT!</b>"]
+    for it in hits[:10]:
+        name = html.escape(str(it.get("item", "")))
+        pack = f" ({html.escape(str(it.get('pack_size')))})" if it.get("pack_size") else ""
+        store = html.escape(str(it.get("store", "Store")))
+        price = float(it.get("offer_price") or 0)
+        unit = f", {html.escape(str(it.get('unit_price')))}" if it.get("unit_price") else ""
+        target = float(it.get("watch_target") or 0)
+        lines.append(f"• {name}{pack} @ {store} — <b>AED {price:.2f}</b> (target ≤ {target:.2f}{unit})")
+    return "\n".join(lines) + "\n\n"
+
+
 async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
     found = []
     seen_urls = set()
@@ -163,7 +214,6 @@ async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
 
 
 async def extract_flyer_content(http: httpx.AsyncClient, flyer: dict) -> dict:
-    """Extract HTML price text; if image-only leaflet, return candidate flyer image URLs."""
     try:
         resp = await http.get(flyer["url"], headers=HEADERS, timeout=20)
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -197,7 +247,6 @@ async def extract_flyer_content(http: httpx.AsyncClient, flyer: dict) -> dict:
             )
             return {"mode": "text", "text": text_blob}
 
-        # Fallback: collect candidate leaflet images for Gemini Vision
         img_urls = []
         for img in soup.find_all("img"):
             src = img.get("data-src") or img.get("data-lazy-src") or img.get("src") or ""
@@ -257,7 +306,7 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
           "regular_price": 21.99,
           "unit_price": "AED 9.33/kg",
           "unit_price_numeric": 9.33,
-          "valid_until": "Dec 27",
+          "valid_until": "Dec 31",
           "is_steal": true,
           "image_url": "https://...",
           "flyer_url": "https://..."
@@ -287,7 +336,6 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
 
 
 async def parse_vision_flyer(http: httpx.AsyncClient, v_flyer: dict, today_str: str) -> list[dict]:
-    """Download leaflet images (>25KB) and read prices with Gemini Vision."""
     parts = []
     for img_url in v_flyer["images"]:
         try:
@@ -333,7 +381,7 @@ async def parse_vision_flyer(http: httpx.AsyncClient, v_flyer: dict, today_str: 
           "regular_price": 5.00,
           "unit_price": "AED 3.50/kg",
           "unit_price_numeric": 3.50,
-          "valid_until": "Dec 27",
+          "valid_until": "Dec 31",
           "is_steal": true,
           "image_url": "",
           "flyer_url": "{v_flyer['url']}"
@@ -397,7 +445,7 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
     - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date). If `"is_30d_low": true`, append `📉 30-DAY LOW`.
     - Escape any & as &amp; in HTML. Do NOT use <br> or unsupported tags.
     - End with a 2-line <b>Best Karama Route</b> telling them which 1–2 stores give the biggest savings right now.
-    - Max 3200 characters. Return ONLY the HTML text (no markdown code fences).
+    - Max 3000 characters. Return ONLY the HTML text (no markdown code fences).
     """
     for attempt in range(3):
         try:
@@ -414,8 +462,8 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
 
 
 async def send_telegram_alert(http: httpx.AsyncClient, html_body: str):
-    if not TELEGRAM_BOT_TOKEN or not CHAT_ID or not html_body:
-        print("Skipping Telegram alert (no active steals or missing credentials).")
+    if not TELEGRAM_BOT_TOKEN or not CHAT_ID or not html_body.strip():
+        print("Skipping Telegram alert (no active steals/hits or missing credentials).")
         return
 
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
@@ -455,14 +503,17 @@ async def main():
     print(f"[{now_str}] Scanning 5 UAE flyer platforms + Vision Mode for Karama deals...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
-        flyers = await discover_active_flyers(http)
-        print(f"Found {len(flyers)} flyer pages across all platforms.")
+        flyers, watch_rules = await asyncio.gather(
+            discover_active_flyers(http),
+            fetch_personal_watchlist(http),
+        )
+        print(f"Found {len(flyers)} flyer pages. Loaded {len(watch_rules)} personal /watch alerts.")
         if not flyers:
             return
 
         extracted = await asyncio.gather(*(extract_flyer_content(http, f) for f in flyers))
         text_pages = [e["text"] for e in extracted if e.get("mode") == "text"]
-        vision_flyers = [e for e in extracted if e.get("mode") == "vision"][:4]  # Max 4 image-only flyers (<=12 imgs)
+        vision_flyers = [e for e in extracted if e.get("mode") == "vision"][:4]
         print(f"Extracted {len(text_pages)} text flyers and {len(vision_flyers)} image-only flyers for Vision.")
 
         all_items = []
@@ -491,8 +542,8 @@ async def main():
                 deduped.append(it)
 
         deduped = update_price_history(deduped, today_iso)
-        lows_count = sum(1 for it in deduped if it.get("is_30d_low"))
-        print(f"Tagged {lows_count} items as 30-day lows.")
+        watch_hits = apply_personal_watchlist(deduped, watch_rules)
+        print(f"Tagged {sum(1 for it in deduped if it.get('is_30d_low'))} 30-day lows and {len(watch_hits)} personal /watch hits.")
 
         payload = {
             "updated_at": now_str,
@@ -503,9 +554,9 @@ async def main():
         print(f"Saved {payload['total_items']} active items to deals.json")
 
         steals = [it for it in deduped if it.get("is_steal") or it.get("is_30d_low")]
-        print(f"Verified steals / 30-day lows: {len(steals)}")
         digest_html = build_telegram_digest(steals, today_str)
-        await send_telegram_alert(http, digest_html)
+        final_html = format_watch_hits_html(watch_hits) + digest_html
+        await send_telegram_alert(http, final_html)
         print("Done!")
 
 
