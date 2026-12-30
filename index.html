@@ -1,155 +1,334 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <title>Karama Deal Finder</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --warn: #f59e0b; --danger: #f87171; --purple: #c084fc; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 96px; max-width: 1020px; margin-inline: auto; }
-    h1 { margin: 0 0 4px; font-size: 1.55rem; }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --glass: rgba(255, 255, 255, 0.86);
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+      --accent-text: #15803d;
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.13);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --purple: #9333ea;
+      --purple-soft: rgba(147, 51, 234, 0.12);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
 
-    /* Staples Scorecard Strip */
-    .scorecard { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
-    .staple-pill { flex: 0 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; cursor: pointer; min-width: 132px; transition: border-color 0.15s; }
-    .staple-pill:hover { border-color: var(--blue); }
-    .staple-pill.buy { border-color: rgba(34,197,94,0.6); }
-    .staple-pill.wait { border-color: rgba(248,113,113,0.55); }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-soft: #0f172a;
+      --glass: rgba(11, 17, 32, 0.84);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26344a;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.18);
+      --accent-text: #4ade80;
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.18);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s; }
+
+    /* Sticky Frosted Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
+    .meta { color: var(--muted); font-size: 0.74rem; margin-top: 2px; font-weight: 500; }
+    .icon-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
+    }
+
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-wrap input {
+      width: 100%; padding: 10px 14px 10px 36px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.92rem; font-weight: 500; outline: none; box-shadow: var(--shadow);
+    }
+    .search-wrap input:focus { border-color: var(--blue); }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; opacity: 0.6; pointer-events: none; }
+
+    /* Main Container */
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px 16px 24px; }
+
+    .filter-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      flex: 0 0 auto; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; box-shadow: var(--shadow); transition: all 0.15s;
+    }
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill-btn.soon-active { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .pill-btn.sort-active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; }
+    .section-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 800; }
+
+    /* Staples Scorecard */
+    .scorecard { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; scrollbar-width: none; }
+    .scorecard::-webkit-scrollbar { display: none; }
+    .staple-pill {
+      flex: 0 0 auto; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 12px; cursor: pointer; min-width: 138px;
+      box-shadow: var(--shadow); transition: transform 0.12s, border-color 0.15s;
+    }
+    .staple-pill:active { transform: scale(0.97); }
+    .staple-pill.buy { border-color: var(--accent); }
+    .staple-pill.wait { border-color: var(--danger); }
     .staple-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 3px; }
-    .staple-sig { font-size: 0.68rem; font-weight: 800; padding: 2px 5px; border-radius: 5px; }
-    .staple-sig.buy { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .staple-sig.fair { background: rgba(245,158,11,0.2); color: #fbbf24; }
-    .staple-sig.wait { background: rgba(248,113,113,0.2); color: #f87171; }
-    .staple-sig.none { background: #334155; color: var(--muted); }
-    .staple-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .staple-sig { font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+    .staple-sig.buy { background: var(--accent-soft); color: var(--accent-text); }
+    .staple-sig.fair { background: var(--warn-soft); color: var(--warn); }
+    .staple-sig.wait { background: var(--danger-soft); color: var(--danger); }
+    .staple-sig.none { background: var(--surface-soft); color: var(--muted); }
+    .staple-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    input[type="search"] { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.98rem; }
-    .btn { padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.86rem; }
-    .btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
-    .btn.soon-active { background: var(--danger); color: #450a0a; border-color: var(--danger); }
-    .btn.sort-active { background: var(--blue); color: #082f49; border-color: var(--blue); }
-    .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.82rem; }
-    .chip.active { background: var(--blue); color: #082f49; border-color: var(--blue); font-weight: 700; }
-    .chip.cat-active { background: var(--warn); color: #451a03; border-color: var(--warn); font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .card.steal { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,0.25); }
-    .card.watch-hit { border-color: var(--purple); box-shadow: 0 0 0 1px rgba(192,132,252,0.35); }
-    .card.fake { border-color: rgba(245,158,11,0.55); }
-    .card-top { display: flex; gap: 10px; align-items: flex-start; }
-    .thumb { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
-    .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-    .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-    .badge.store { background: #334155; color: #e2e8f0; }
-    .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .badge.low { background: rgba(56,189,248,0.2); color: #38bdf8; }
-    .badge.target { background: rgba(192,132,252,0.22); color: #d8b4fe; }
-    .badge.soon { background: rgba(248,113,113,0.22); color: #fca5a5; }
-    .badge.fake { background: rgba(245,158,11,0.2); color: #fbbf24; }
-    .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
-    .sub { color: var(--muted); font-size: 0.8rem; }
-    .spark-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15,23,42,0.55); border: 1px solid rgba(51,65,85,0.7); border-radius: 8px; padding: 6px 8px; }
-    .spark-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+    /* Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.8rem; font-weight: 600;
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 700; }
+    .chip.cat-active { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 700; }
+
+    /* Deals Grid & List Views */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid.list-view { grid-template-columns: 1fr; gap: 8px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow); transition: transform 0.15s;
+    }
+    .card.steal { border-color: var(--accent); }
+    .card.watch-hit { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple-soft), var(--shadow); }
+    .card.fake { border-color: var(--warn); }
+
+    .card-top { display: flex; gap: 11px; align-items: flex-start; }
+    .thumb { width: 64px; height: 64px; object-fit: contain; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px; flex-shrink: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+    .badge { font-size: 0.67rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; letter-spacing: 0.01em; }
+    .badge.store { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+    .badge.online { background: var(--blue-soft); color: var(--blue); }
+    .badge.steal { background: var(--accent-soft); color: var(--accent-text); }
+    .badge.low { background: var(--blue-soft); color: var(--blue); }
+    .badge.target { background: var(--purple-soft); color: var(--purple); }
+    .badge.soon { background: var(--danger-soft); color: var(--danger); }
+    .badge.fake { background: var(--warn-soft); color: var(--warn); }
+
+    .title { font-weight: 700; font-size: 0.94rem; line-height: 1.28; margin-bottom: 3px; }
+    .sub { color: var(--muted); font-size: 0.76rem; font-weight: 500; }
+
+    .spark-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 6px 9px;
+    }
+    .spark-meta { font-size: 0.7rem; color: var(--muted); line-height: 1.3; font-weight: 500; }
     .spark-meta strong { color: var(--text); }
-    .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; }
-    .price { font-size: 1.28rem; font-weight: 800; color: #4ade80; }
-    .old { text-decoration: line-through; color: var(--muted); font-size: 0.84rem; }
-    .unit { font-size: 0.8rem; color: var(--blue); margin-top: 3px; font-weight: 600; }
-    a.link { color: var(--muted); font-size: 0.78rem; margin-top: 6px; display: inline-block; text-decoration: none; }
-    a.link:hover { color: #fff; }
-    .add-btn { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
-    .add-btn.added { background: var(--accent); color: #052e16; border-color: var(--accent); }
 
-    /* Floating Basket Bar */
-    .basket-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 680px; background: #1e293b; border: 1px solid var(--accent); border-radius: 14px; padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.55); z-index: 50; }
-    .basket-bar.show { display: flex; }
-    .basket-info { font-size: 0.9rem; line-height: 1.3; }
-    .basket-info strong { color: #4ade80; }
-    .basket-open-btn { background: var(--accent); color: #052e16; border: none; padding: 9px 14px; border-radius: 9px; font-weight: 800; cursor: pointer; font-size: 0.86rem; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+    .price-row { display: flex; align-items: baseline; gap: 7px; }
+    .price { font-size: 1.25rem; font-weight: 800; color: var(--accent-text); letter-spacing: -0.02em; }
+    .old { text-decoration: line-through; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+    .unit { font-size: 0.76rem; color: var(--blue); margin-top: 2px; font-weight: 700; }
+    a.link { color: var(--muted); font-size: 0.74rem; margin-top: 5px; display: inline-block; text-decoration: none; font-weight: 600; }
+    a.link:hover { color: var(--blue); }
+
+    .add-btn {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+    }
+    .add-btn.added { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Compact List View Overrides */
+    .grid.list-view .card { flex-direction: row; align-items: center; padding: 10px 12px; gap: 10px; }
+    .grid.list-view .card-top { flex: 1; align-items: center; min-width: 0; }
+    .grid.list-view .thumb { width: 46px; height: 46px; }
+    .grid.list-view .spark-row { display: none; }
+    .grid.list-view .card-bottom { flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .grid.list-view .price { font-size: 1.05rem; }
+    .grid.list-view a.link { display: none; }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-item {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.7rem; font-weight: 700; padding: 4px 0; position: relative;
+    }
+    .nav-item .nav-ic { font-size: 1.2rem; line-height: 1; }
+    .nav-item.active { color: var(--accent-text); }
+    .nav-badge {
+      position: absolute; top: 0; right: 20%; background: var(--accent); color: #fff;
+      font-size: 0.64rem; font-weight: 800; min-width: 18px; height: 18px;
+      border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 5px;
+    }
+    .nav-badge.show { display: inline-flex; }
 
     /* Basket Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.68); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; padding: 12px; }
     .modal-bg.open { display: flex; }
-    .modal { background: #1e293b; border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 640px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; }
-    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .modal-head h2 { margin: 0; font-size: 1.1rem; }
-    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
-    .split-box { background: rgba(15,23,42,0.75); border: 1px solid var(--blue); border-radius: 12px; padding: 12px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.45; }
-    .split-box-title { font-weight: 800; color: var(--blue); margin-bottom: 6px; font-size: 0.88rem; }
-    .split-verdict { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(51,65,85,0.8); font-weight: 700; }
-    .split-verdict.good { color: #4ade80; }
-    .split-verdict.skip { color: #fbbf24; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; width: 100%; max-width: 640px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-head h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .modal-body { padding: 14px 18px; overflow-y: auto; flex: 1; }
+    .split-box { background: var(--surface-soft); border: 1px solid var(--blue); border-radius: 12px; padding: 12px; margin-bottom: 16px; font-size: 0.82rem; line-height: 1.45; }
+    .split-box-title { font-weight: 800; color: var(--blue); margin-bottom: 5px; font-size: 0.86rem; }
+    .split-verdict { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); font-weight: 700; }
+    .split-verdict.good { color: var(--accent-text); }
+    .split-verdict.skip { color: var(--warn); }
     .store-group { margin-bottom: 16px; }
-    .store-group h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); border-bottom: 1px solid #334155; padding-bottom: 4px; }
-    .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
-    .remove-btn { background: none; border: none; color: var(--danger); cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 2px 6px; }
-    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .store-group h3 { margin: 0 0 8px; font-size: 0.88rem; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 4px; font-weight: 800; }
+    .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.86rem; }
+    .remove-btn { background: none; border: none; color: var(--danger); cursor: pointer; font-weight: 800; font-size: 0.9rem; padding: 2px 6px; }
+    .modal-foot { padding: 13px 18px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; background: var(--surface-soft); }
     .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .foot-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    .foot-btns .btn { flex: 1; text-align: center; min-width: 120px; }
-    .mode-toggle { display: inline-flex; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .mode-btn { background: none; border: none; color: var(--muted); padding: 6px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .mode-btn.active { background: var(--blue); color: #082f49; }
+    .foot-btns .pill-btn { flex: 1; text-align: center; min-width: 125px; border-radius: 10px; padding: 10px 12px; }
+    .mode-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+    .mode-btn { background: none; border: none; color: var(--muted); padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: var(--blue); color: #fff; }
   </style>
 </head>
 <body>
-  <h1>🛒 Karama Deal Finder</h1>
-  <div class="meta" id="meta">Loading latest supermarket prices...</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <h1>🛒 Karama Deals</h1>
+          <div class="meta" id="meta">Loading latest supermarket prices...</div>
+        </div>
+        <div class="icon-actions">
+          <button class="icon-btn" id="viewBtn" onclick="toggleViewMode()" title="Switch Grid / List View">☰</button>
+          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Light / Dark Mode">🌙</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search" placeholder="Search chicken, eggs, Loacker, Pofaki, prawns..." />
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <div class="section-label">📊 Staples Scorecard (Tap to Filter)</div>
-  <div class="scorecard" id="scorecard"></div>
+  <main class="container">
+    <div class="filter-pills">
+      <button class="pill-btn" id="stealsBtn">🔥 Steals</button>
+      <button class="pill-btn" id="soonBtn">⏳ Ending Soon</button>
+      <button class="pill-btn sort-active" id="sortBtn">⚖️ Lowest AED/kg</button>
+    </div>
 
-  <div class="controls">
-    <input type="search" id="search" placeholder="Search item (e.g. chicken, eggs, prawns, cashew, milk)..." />
-    <button class="btn" id="stealsBtn">🔥 Steals</button>
-    <button class="btn" id="soonBtn">⏳ Ending Soon</button>
-    <button class="btn sort-active" id="sortBtn">⚖️ Sort: Lowest AED/kg</button>
-  </div>
+    <div id="staplesSection">
+      <div class="section-head">
+        <span class="section-label">📊 Staples Scorecard (Tap to Filter)</span>
+      </div>
+      <div class="scorecard" id="scorecard"></div>
+    </div>
 
-  <div class="section-label">Quick Watchlist</div>
-  <div class="chips" id="catChips"></div>
+    <div class="section-head">
+      <span class="section-label">Categories</span>
+    </div>
+    <div class="chips" id="catChips"></div>
 
-  <div class="section-label">Stores</div>
-  <div class="chips" id="storeChips"></div>
+    <div class="section-head">
+      <span class="section-label">Stores (Karama & Online)</span>
+    </div>
+    <div class="chips" id="storeChips"></div>
 
-  <div class="grid" id="results"></div>
+    <div class="grid" id="results"></div>
+  </main>
 
-  <!-- Floating Basket Bar -->
-  <div class="basket-bar" id="basketBar">
-    <div class="basket-info" id="basketSummary"></div>
-    <button class="basket-open-btn" onclick="openBasket()">View Route & Share</button>
-  </div>
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" id="navDeals" onclick="navTo('deals')">
+        <span class="nav-ic">🏠</span><span>Deals</span>
+      </button>
+      <button class="nav-item" id="navFavs" onclick="navTo('favorites')">
+        <span class="nav-ic">🍿</span><span>Favorites</span>
+      </button>
+      <button class="nav-item" id="navStaples" onclick="navTo('staples')">
+        <span class="nav-ic">📊</span><span>Staples</span>
+      </button>
+      <button class="nav-item" id="navBasket" onclick="openBasket()">
+        <span class="nav-ic">🛒</span><span>Basket</span>
+        <span class="nav-badge" id="navBasketBadge">0</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Basket Modal -->
   <div class="modal-bg" id="basketModal" onclick="if(event.target===this) closeBasket()">
     <div class="modal">
       <div class="modal-head">
         <h2>🗺️ Karama Shopping List</h2>
-        <button class="btn" onclick="closeBasket()">✕</button>
+        <button class="icon-btn" onclick="closeBasket()">✕</button>
       </div>
       <div class="modal-body" id="basketBody"></div>
       <div class="modal-foot">
         <div class="foot-top">
-          <div id="modalTotals" style="font-size:0.88rem;"></div>
+          <div id="modalTotals" style="font-size:0.86rem;"></div>
           <div class="mode-toggle" title="Google Maps travel mode">
             <button class="mode-btn active" id="modeWalk" onclick="setTravelMode('walking')">🚶 Walk</button>
             <button class="mode-btn" id="modeDrive" onclick="setTravelMode('driving')">🚗 Drive</button>
           </div>
         </div>
         <div class="foot-btns">
-          <button class="btn sort-active" onclick="openMapsRoute()">🗺️ Open Route in Maps</button>
-          <button class="btn active" id="copyBtn" onclick="copyList()">📋 Copy for WhatsApp</button>
-          <button class="btn" onclick="clearBasket()" style="color:#f87171; flex:0 0 auto; min-width:auto;">Clear</button>
+          <button class="pill-btn sort-active" onclick="openMapsRoute()">🗺️ Open Route in Maps</button>
+          <button class="pill-btn active" id="copyBtn" onclick="copyList()">📋 Copy for WhatsApp</button>
+          <button class="pill-btn" onclick="clearBasket()" style="color:var(--danger); flex:0 0 auto; min-width:auto;">Clear</button>
         </div>
       </div>
     </div>
@@ -164,7 +343,64 @@
     let endingSoonOnly = false;
     let sortByUnit = true;
     let travelMode = "walking";
+    let listView = localStorage.getItem("karama_view") === "list";
     let basket = JSON.parse(localStorage.getItem("karama_basket") || "[]");
+
+    // Theme initialization
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("karama_theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeColorMeta").setAttribute("content", theme === "dark" ? "#0b1120" : "#ffffff");
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem("karama_theme") || "light");
+
+    // Grid / List view toggle
+    function applyViewMode() {
+      document.getElementById("results").classList.toggle("list-view", listView);
+      document.getElementById("viewBtn").textContent = listView ? "⊞" : "☰";
+      localStorage.setItem("karama_view", listView ? "list" : "grid");
+    }
+    function toggleViewMode() {
+      listView = !listView;
+      applyViewMode();
+    }
+    applyViewMode();
+
+    // Bottom Navigation
+    function setActiveNav(id) {
+      ["navDeals", "navFavs", "navStaples", "navBasket"].forEach(n => {
+        document.getElementById(n).classList.toggle("active", n === id);
+      });
+    }
+    function navTo(tab) {
+      if (tab === "deals") {
+        setActiveNav("navDeals");
+        selectedCat = "All";
+        selectedStore = "All";
+        document.getElementById("search").value = "";
+        buildCatChips();
+        buildStoreChips();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "favorites") {
+        setActiveNav("navFavs");
+        selectedCat = "Snacks & Favorites";
+        selectedStore = "All";
+        document.getElementById("search").value = "";
+        buildCatChips();
+        buildStoreChips();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "staples") {
+        setActiveNav("navStaples");
+        document.getElementById("staplesSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
 
     const STAPLES = [
       { label: "Eggs", query: "egg", emoji: "🥚", regex: /\begg(s)?\b/i, fallback: 14.5 },
@@ -181,6 +417,7 @@
 
     const QUICK_CATS = [
       { label: "All", key: "All" },
+      { label: "🍿 Snacks & Favorites", key: "Snacks & Favorites" },
       { label: "🍗 Chicken", key: "Chicken" },
       { label: "🥚 Eggs", key: "Eggs" },
       { label: "🥛 Milk", key: "Milk" },
@@ -214,7 +451,11 @@
       oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
     };
 
-    // Parse "Dec 31", "04 January", "Jan 4, 2027", etc. relative to today's date
+    function isOnlineStore(item) {
+      const s = `${item.store || ""} ${item.valid_until || ""}`.toLowerCase();
+      return s.includes("online") || s.includes("amazon") || s.includes("noon") || s.includes("kibsons");
+    }
+
     function getDaysUntilExpiry(validStr) {
       if (!validStr) return null;
       const clean = String(validStr).replace(/,/g, " ").trim().toLowerCase();
@@ -226,13 +467,9 @@
       const m2 = clean.match(/\b(\d{1,2})\s+([a-z]{3,9})(?:\s+(\d{4}))?\b/);
 
       if (m1 && MONTHS[m1[1]] !== undefined) {
-        month = MONTHS[m1[1]];
-        day = parseInt(m1[2], 10);
-        year = m1[3] ? parseInt(m1[3], 10) : null;
+        month = MONTHS[m1[1]]; day = parseInt(m1[2], 10); year = m1[3] ? parseInt(m1[3], 10) : null;
       } else if (m2 && MONTHS[m2[2]] !== undefined) {
-        day = parseInt(m2[1], 10);
-        month = MONTHS[m2[2]];
-        year = m2[3] ? parseInt(m2[3], 10) : null;
+        day = parseInt(m2[1], 10); month = MONTHS[m2[2]]; year = m2[3] ? parseInt(m2[3], 10) : null;
       } else {
         return null;
       }
@@ -242,9 +479,7 @@
         if (today.getMonth() === 11 && month <= 1) year += 1;
         else if (today.getMonth() === 0 && month >= 10) year -= 1;
       }
-
-      const expDate = new Date(year, month, day);
-      return Math.round((expDate - today) / 86400000);
+      return Math.round((new Date(year, month, day) - today) / 86400000);
     }
 
     function renderScorecard() {
@@ -298,13 +533,8 @@
     }
 
     const STOP_WORDS = new Set(["per", "pack", "fresh", "the", "with", "and", "for", "pcs", "assorted", "premium"]);
-
     function itemTokens(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, "")
-        .split(/\s+/)
-        .filter(w => w.length > 2 && !STOP_WORDS.has(w));
+      return String(str || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w));
     }
 
     function buildSplitComparison() {
@@ -316,68 +546,45 @@
 
       for (const store of candidateStores) {
         const storeItems = allItems.filter(i => i.store === store);
-        let matchedCount = 0;
-        let singleStoreTotal = 0;
-        let splitSubsetTotal = 0;
+        let matchedCount = 0, singleStoreTotal = 0, splitSubsetTotal = 0;
 
         for (const bItem of basket) {
           const bOffer = Number(bItem.offer_price) || 0;
           if (bItem.store === store) {
-            matchedCount++;
-            singleStoreTotal += bOffer;
-            splitSubsetTotal += bOffer;
-            continue;
+            matchedCount++; singleStoreTotal += bOffer; splitSubsetTotal += bOffer; continue;
           }
-
           const bTokens = itemTokens(bItem.item);
           const bCat = String(bItem.category || "").toLowerCase();
-
           const matches = storeItems.filter(sItem => {
             if (bCat && String(sItem.category || "").toLowerCase() !== bCat) return false;
             const sTokens = new Set(itemTokens(sItem.item));
             return bTokens.some(t => sTokens.has(t));
           });
-
           if (matches.length) {
             matches.sort((a, b) => (Number(a.unit_price_numeric) || Number(a.offer_price) || 9999) - (Number(b.unit_price_numeric) || Number(b.offer_price) || 9999));
-            matchedCount++;
-            singleStoreTotal += Number(matches[0].offer_price) || 0;
-            splitSubsetTotal += bOffer;
+            matchedCount++; singleStoreTotal += Number(matches[0].offer_price) || 0; splitSubsetTotal += bOffer;
           }
         }
 
-        if (matchedCount >= 2) {
-          if (
-            !bestAlt ||
-            matchedCount > bestAlt.matchedCount ||
-            (matchedCount === bestAlt.matchedCount && singleStoreTotal < bestAlt.singleStoreTotal)
-          ) {
-            bestAlt = { store, matchedCount, singleStoreTotal, splitSubsetTotal };
-          }
+        if (matchedCount >= 2 && (!bestAlt || matchedCount > bestAlt.matchedCount || (matchedCount === bestAlt.matchedCount && singleStoreTotal < bestAlt.singleStoreTotal))) {
+          bestAlt = { store, matchedCount, singleStoreTotal, splitSubsetTotal };
         }
       }
 
       if (!bestAlt) return "";
-
       const diff = bestAlt.singleStoreTotal - bestAlt.splitSubsetTotal;
       const isFullMatch = bestAlt.matchedCount === basket.length;
-      const scopeLabel = isFullMatch
-        ? `all ${basket.length} items`
-        : `${bestAlt.matchedCount} of ${basket.length} items on flyer`;
+      const scopeLabel = isFullMatch ? `all ${basket.length} items` : `${bestAlt.matchedCount} of ${basket.length} items on flyer`;
 
       let verdictHtml = "";
-      if (diff <= 0) {
-        verdictHtml = `<div class="split-verdict skip">💡 ${bestAlt.store} matches or beats your split on ${scopeLabel} — save the extra walk!</div>`;
-      } else if (diff <= 5 && isFullMatch) {
-        verdictHtml = `<div class="split-verdict skip">💡 Splitting only saves AED ${diff.toFixed(2)} — 1 stop at ${bestAlt.store} might be easier.</div>`;
-      } else {
-        verdictHtml = `<div class="split-verdict good">✅ Splitting across ${uniqueStores.length} stores saves AED ${diff.toFixed(2)} over ${bestAlt.store} — worth the route!</div>`;
-      }
+      if (diff <= 0) verdictHtml = `<div class="split-verdict skip">💡 ${bestAlt.store} matches or beats your split on ${scopeLabel} — save the extra walk!</div>`;
+      else if (diff <= 5 && isFullMatch) verdictHtml = `<div class="split-verdict skip">💡 Splitting only saves AED ${diff.toFixed(2)} — 1 stop at ${bestAlt.store} might be easier.</div>`;
+      else verdictHtml = `<div class="split-verdict good">✅ Splitting across ${uniqueStores.length} stores saves AED ${diff.toFixed(2)} over ${bestAlt.store} — worth the route!</div>`;
 
       return `
         <div class="split-box">
           <div class="split-box-title">⚖️ Split vs. Single-Store Check</div>
-          <div>• <strong>Multi-Store Split (${uniqueStores.length} stores):</strong> AED ${bestAlt.splitSubsetTotal.toFixed(2)} <span style="color:#94a3b8;">(${scopeLabel})</span></div>
+          <div>• <strong>Multi-Store Split (${uniqueStores.length} stores):</strong> AED ${bestAlt.splitSubsetTotal.toFixed(2)} <span style="color:var(--muted);">(${scopeLabel})</span></div>
           <div>• <strong>Best 1-Stop (${bestAlt.store}):</strong> AED ${bestAlt.singleStoreTotal.toFixed(2)}</div>
           ${verdictHtml}
         </div>
@@ -393,40 +600,33 @@
 
     function analyzeHistory(item) {
       const key = normalizeHistoryKey(item);
-      const entries = (priceHistory[key] || [])
-        .filter(e => Number(e.metric) > 0)
-        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
-
+      const entries = (priceHistory[key] || []).filter(e => Number(e.metric) > 0).sort((a, b) => String(a.date).localeCompare(String(b.date)));
       if (entries.length < 2) return null;
 
       const vals = entries.map(e => Number(e.metric));
-      const min = Math.min(...vals);
-      const max = Math.max(...vals);
+      const min = Math.min(...vals), max = Math.max(...vals);
       const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
       const current = Number(item.unit_price_numeric) || Number(item.offer_price) || vals[vals.length - 1];
 
-      const offer = Number(item.offer_price) || 0;
-      const reg = Number(item.regular_price) || 0;
+      const offer = Number(item.offer_price) || 0, reg = Number(item.regular_price) || 0;
       const claimedDiscount = reg > offer && offer > 0 ? (reg - offer) / reg : 0;
       const isFakeDiscount = claimedDiscount >= 0.15 && current >= avg * 0.98 && !item.is_30d_low;
 
-      const w = 100, h = 24, pad = 3;
-      const range = max - min;
+      const w = 96, h = 24, pad = 3, range = max - min;
       const pts = vals.map((v, idx) => {
         const x = pad + (idx / (vals.length - 1)) * (w - pad * 2);
         const y = range === 0 ? h / 2 : h - pad - ((v - min) / range) * (h - pad * 2);
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       });
       const lastPt = pts[pts.length - 1].split(",");
-      const dotColor = current <= avg ? "#4ade80" : "#fbbf24";
+      const dotColor = current <= avg ? "#16a34a" : "#d97706";
 
       const svg = `
         <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="flex-shrink:0;">
-          <polyline fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
+          <polyline fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
           <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${dotColor}" />
         </svg>
       `;
-
       return { min, max, avg, count: entries.length, isFakeDiscount, claimedPct: Math.round(claimedDiscount * 100), svg };
     }
 
@@ -445,39 +645,29 @@
     }
 
     function openMapsRoute() {
-      const uniqueStores = [...new Set(basket.map(i => i.store).filter(Boolean))];
-      if (!uniqueStores.length) return;
-
-      const stops = uniqueStores.map(resolveStoreLocation);
+      const physicalStores = [...new Set(basket.filter(i => !isOnlineStore(i)).map(i => i.store).filter(Boolean))];
+      if (!physicalStores.length) {
+        alert("Your basket only has online items—no physical store route needed!");
+        return;
+      }
+      const stops = physicalStores.map(resolveStoreLocation);
       const destination = stops[stops.length - 1];
       const waypoints = stops.slice(0, -1).slice(0, 9);
-
       let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=${travelMode}`;
-      if (waypoints.length) {
-        url += `&waypoints=${encodeURIComponent(waypoints.join("|"))}`;
-      }
+      if (waypoints.length) url += `&waypoints=${encodeURIComponent(waypoints.join("|"))}`;
       window.open(url, "_blank");
     }
 
-    function itemKey(i) {
-      return `${i.store || ""}|${i.item || ""}|${i.offer_price || ""}`;
-    }
-
-    function saveBasket() {
-      localStorage.setItem("karama_basket", JSON.stringify(basket));
-      updateBasketBar();
-    }
+    function itemKey(i) { return `${i.store || ""}|${i.item || ""}|${i.offer_price || ""}`; }
+    function saveBasket() { localStorage.setItem("karama_basket", JSON.stringify(basket)); updateBasketBadge(); }
 
     function toggleBasket(idx) {
       const item = window._renderedItems[idx];
       if (!item) return;
       const key = itemKey(item);
       const existing = basket.findIndex(b => itemKey(b) === key);
-      if (existing >= 0) {
-        basket.splice(existing, 1);
-      } else {
-        basket.push(item);
-      }
+      if (existing >= 0) basket.splice(existing, 1);
+      else basket.push(item);
       saveBasket();
       render();
     }
@@ -490,19 +680,13 @@
       if (!basket.length) closeBasket();
     }
 
-    function clearBasket() {
-      basket = [];
-      saveBasket();
-      closeBasket();
-      render();
-    }
+    function clearBasket() { basket = []; saveBasket(); closeBasket(); render(); }
 
     function calcTotals() {
       let total = 0, savings = 0;
       const stores = new Set();
       basket.forEach(i => {
-        const offer = Number(i.offer_price) || 0;
-        const reg = Number(i.regular_price) || 0;
+        const offer = Number(i.offer_price) || 0, reg = Number(i.regular_price) || 0;
         total += offer;
         if (reg > offer) savings += (reg - offer);
         if (i.store) stores.add(i.store);
@@ -510,29 +694,26 @@
       return { total, savings, storeCount: stores.size };
     }
 
-    function updateBasketBar() {
-      const bar = document.getElementById("basketBar");
-      if (!basket.length) {
-        bar.classList.remove("show");
-        return;
-      }
-      const { total, savings, storeCount } = calcTotals();
-      document.getElementById("basketSummary").innerHTML =
-        `<strong>${basket.length} item${basket.length > 1 ? 's' : ''}</strong> across ${storeCount} store${storeCount > 1 ? 's' : ''}<br>` +
-        `Est. AED ${total.toFixed(2)}` + (savings > 0 ? ` • Save AED ${savings.toFixed(2)}` : '');
-      bar.classList.add("show");
+    function updateBasketBadge() {
+      const badge = document.getElementById("navBasketBadge");
+      badge.textContent = basket.length;
+      badge.classList.toggle("show", basket.length > 0);
     }
 
     function openBasket() {
       renderBasketModal();
       document.getElementById("basketModal").classList.add("open");
     }
-
-    function closeBasket() {
-      document.getElementById("basketModal").classList.remove("open");
-    }
+    function closeBasket() { document.getElementById("basketModal").classList.remove("open"); }
 
     function renderBasketModal() {
+      const body = document.getElementById("basketBody");
+      if (!basket.length) {
+        body.innerHTML = `<p style="color:var(--muted); text-align:center; padding:24px 0;">Your basket is empty. Tap <strong>+ Add</strong> on any deal to build your Karama shopping route.</p>`;
+        document.getElementById("modalTotals").innerHTML = `<strong>Total: AED 0.00</strong>`;
+        return;
+      }
+
       const grouped = {};
       basket.forEach(i => {
         const st = i.store || "Other Store";
@@ -540,9 +721,7 @@
         grouped[st].push(i);
       });
 
-      const body = document.getElementById("basketBody");
       const splitHtml = buildSplitComparison();
-
       body.innerHTML = splitHtml + Object.keys(grouped).sort().map(store => `
         <div class="store-group">
           <h3>🏪 ${store} (${grouped[store].length})</h3>
@@ -550,7 +729,7 @@
             <div class="basket-row">
               <div>
                 <strong>${i.item}</strong> ${i.pack_size ? `(${i.pack_size})` : ''}
-                <div style="color:#94a3b8;font-size:0.78rem;">AED ${Number(i.offer_price || 0).toFixed(2)} ${i.unit_price ? '• ' + i.unit_price : ''}</div>
+                <div style="color:var(--muted);font-size:0.76rem;">AED ${Number(i.offer_price || 0).toFixed(2)} ${i.unit_price ? '• ' + i.unit_price : ''}</div>
               </div>
               <button class="remove-btn" onclick="removeFromBasket('${itemKey(i).replace(/'/g, "\\'")}')">✕</button>
             </div>
@@ -561,10 +740,11 @@
       const { total, savings } = calcTotals();
       document.getElementById("modalTotals").innerHTML =
         `<strong>Total: AED ${total.toFixed(2)}</strong>` +
-        (savings > 0 ? `<br><span style="color:#4ade80;">Est. Savings: AED ${savings.toFixed(2)}</span>` : '');
+        (savings > 0 ? `<br><span style="color:var(--accent-text);">Est. Savings: AED ${savings.toFixed(2)}</span>` : '');
     }
 
     function copyList() {
+      if (!basket.length) return;
       const grouped = {};
       basket.forEach(i => {
         const st = i.store || "Other Store";
@@ -589,33 +769,25 @@
     }
 
     async function init() {
-      updateBasketBar();
+      updateBasketBadge();
       const ts = Date.now();
       try {
         const [dealsRes, histRes] = await Promise.allSettled([
           fetch("deals.json?v=" + ts),
           fetch("price_history.json?v=" + ts)
         ]);
-
-        if (histRes.status === "fulfilled" && histRes.value.ok) {
-          priceHistory = await histRes.value.json();
-        }
+        if (histRes.status === "fulfilled" && histRes.value.ok) priceHistory = await histRes.value.json();
         if (dealsRes.status === "fulfilled" && dealsRes.value.ok) {
           const data = await dealsRes.value.json();
           allItems = data.items || [];
-          const trackedCount = Object.keys(priceHistory).length;
-          document.getElementById("meta").textContent =
-            `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} active items` +
-            (trackedCount ? ` • ${trackedCount} items in 30d history` : "");
+          document.getElementById("meta").textContent = `${data.updated_at || "Live"} • ${allItems.length} active deals`;
           renderScorecard();
           buildCatChips();
           buildStoreChips();
           render();
-        } else {
-          throw new Error("deals.json missing");
-        }
+        } else throw new Error("deals.json missing");
       } catch (e) {
-        document.getElementById("meta").textContent = "No deals.json found yet. Run the GitHub Action once to populate prices.";
+        document.getElementById("meta").textContent = "No deals.json found yet. Run the GitHub Action once.";
       }
     }
 
@@ -644,8 +816,7 @@
         const daysLeft = getDaysUntilExpiry(i.valid_until);
         const matchSoon = !endingSoonOnly || (daysLeft !== null && daysLeft >= 0 && daysLeft <= 1);
         const hay = `${i.item} ${i.category} ${i.store} ${i.pack_size}`.toLowerCase();
-        const matchQ = !q || hay.includes(q);
-        return matchStore && matchCat && matchSteal && matchSoon && matchQ;
+        return matchStore && matchCat && matchSteal && matchSoon && (!q || hay.includes(q));
       });
 
       filtered.sort((a, b) => {
@@ -659,10 +830,10 @@
 
       window._renderedItems = filtered;
       const basketKeys = new Set(basket.map(itemKey));
-
       const grid = document.getElementById("results");
+
       if (!filtered.length) {
-        grid.innerHTML = `<p style="color:#94a3b8;">No matching active deals found right now.</p>`;
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:28px 0;">No matching active deals found right now.</p>`;
         return;
       }
 
@@ -670,28 +841,28 @@
         const isAdded = basketKeys.has(itemKey(i));
         const hist = analyzeHistory(i);
         const daysLeft = getDaysUntilExpiry(i.valid_until);
+        const online = isOnlineStore(i);
         const soonBadge = daysLeft === 0
           ? '<span class="badge soon">⏳ ENDS TODAY</span>'
           : (daysLeft === 1 ? '<span class="badge soon">⏳ ENDS TOMORROW</span>' : '');
-        const cardClass = i.is_watch_hit
-          ? 'watch-hit'
-          : (i.is_steal ? 'steal' : (hist && hist.isFakeDiscount ? 'fake' : ''));
+        const cardClass = i.is_watch_hit ? 'watch-hit' : (i.is_steal ? 'steal' : (hist && hist.isFakeDiscount ? 'fake' : ''));
 
         return `
           <div class="card ${cardClass}">
             <div class="card-top">
               ${i.image_url ? `<img class="thumb" src="${i.image_url}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ''}
-              <div>
+              <div style="min-width:0;">
                 <div class="badges">
                   <span class="badge store">${i.store || 'Store'}</span>
+                  ${online ? '<span class="badge online">🌐 ONLINE</span>' : ''}
                   ${i.is_watch_hit ? '<span class="badge target">🎯 TARGET HIT</span>' : ''}
                   ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
-                  ${i.is_30d_low ? '<span class="badge low">📉 30-DAY LOW</span>' : ''}
+                  ${i.is_30d_low ? '<span class="badge low">📉 30D LOW</span>' : ''}
                   ${soonBadge}
                   ${hist && hist.isFakeDiscount ? `<span class="badge fake" title="Claims ${hist.claimedPct}% off, but 30d avg is AED ${hist.avg.toFixed(2)}">⚠️ INFLATED MRP</span>` : ''}
                 </div>
                 <div class="title">${i.item}</div>
-                <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
+                <div class="sub">${i.pack_size || ''}${i.valid_until ? ' • ' + i.valid_until : ''}</div>
               </div>
             </div>
             ${hist ? `
@@ -710,7 +881,7 @@
                   ${i.regular_price ? `<span class="old">AED ${Number(i.regular_price).toFixed(2)}</span>` : ''}
                 </div>
                 ${i.unit_price ? `<div class="unit">${i.unit_price}</div>` : ''}
-                ${i.flyer_url ? `<a class="link" href="${i.flyer_url}" target="_blank">View flyer →</a>` : ''}
+                ${i.flyer_url ? `<a class="link" href="${i.flyer_url}" target="_blank">${online ? 'Open product →' : 'View flyer →'}</a>` : ''}
               </div>
               <button class="add-btn ${isAdded ? 'added' : ''}" onclick="toggleBasket(${idx})">
                 ${isAdded ? '✓ Added' : '+ Add'}
@@ -734,7 +905,7 @@
     });
     document.getElementById("sortBtn").addEventListener("click", (e) => {
       sortByUnit = !sortByUnit;
-      e.target.textContent = sortByUnit ? "⚖️ Sort: Lowest AED/kg" : "🏷️ Sort: Lowest Price";
+      e.target.textContent = sortByUnit ? "⚖️ Lowest AED/kg" : "🏷️ Lowest Price";
       e.target.classList.toggle("sort-active", sortByUnit);
       render();
     });
