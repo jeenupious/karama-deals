@@ -9,15 +9,31 @@
   <link rel="manifest" href="manifest.json" />
   <title>Karama Deal Finder</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --warn: #f59e0b; --danger: #f87171; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --warn: #f59e0b; --danger: #f87171; --purple: #c084fc; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 96px; max-width: 1020px; margin-inline: auto; }
     h1 { margin: 0 0 4px; font-size: 1.55rem; }
     .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+
+    /* Staples Scorecard Strip */
+    .scorecard { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+    .staple-pill { flex: 0 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; cursor: pointer; min-width: 132px; transition: border-color 0.15s; }
+    .staple-pill:hover { border-color: var(--blue); }
+    .staple-pill.buy { border-color: rgba(34,197,94,0.6); }
+    .staple-pill.wait { border-color: rgba(248,113,113,0.55); }
+    .staple-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 3px; }
+    .staple-sig { font-size: 0.68rem; font-weight: 800; padding: 2px 5px; border-radius: 5px; }
+    .staple-sig.buy { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .staple-sig.fair { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .staple-sig.wait { background: rgba(248,113,113,0.2); color: #f87171; }
+    .staple-sig.none { background: #334155; color: var(--muted); }
+    .staple-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     input[type="search"] { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.98rem; }
-    .btn { padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+    .btn { padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.86rem; }
     .btn.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .btn.soon-active { background: var(--danger); color: #450a0a; border-color: var(--danger); }
     .btn.sort-active { background: var(--blue); color: #082f49; border-color: var(--blue); }
     .section-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -27,6 +43,7 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .card.steal { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,0.25); }
+    .card.watch-hit { border-color: var(--purple); box-shadow: 0 0 0 1px rgba(192,132,252,0.35); }
     .card.fake { border-color: rgba(245,158,11,0.55); }
     .card-top { display: flex; gap: 10px; align-items: flex-start; }
     .thumb { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
@@ -35,6 +52,8 @@
     .badge.store { background: #334155; color: #e2e8f0; }
     .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
     .badge.low { background: rgba(56,189,248,0.2); color: #38bdf8; }
+    .badge.target { background: rgba(192,132,252,0.22); color: #d8b4fe; }
+    .badge.soon { background: rgba(248,113,113,0.22); color: #fca5a5; }
     .badge.fake { background: rgba(245,158,11,0.2); color: #fbbf24; }
     .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
     .sub { color: var(--muted); font-size: 0.8rem; }
@@ -87,9 +106,13 @@
   <h1>🛒 Karama Deal Finder</h1>
   <div class="meta" id="meta">Loading latest supermarket prices...</div>
 
+  <div class="section-label">📊 Staples Scorecard (Tap to Filter)</div>
+  <div class="scorecard" id="scorecard"></div>
+
   <div class="controls">
     <input type="search" id="search" placeholder="Search item (e.g. chicken, eggs, prawns, cashew, milk)..." />
-    <button class="btn" id="stealsBtn">🔥 Steals Only</button>
+    <button class="btn" id="stealsBtn">🔥 Steals</button>
+    <button class="btn" id="soonBtn">⏳ Ending Soon</button>
     <button class="btn sort-active" id="sortBtn">⚖️ Sort: Lowest AED/kg</button>
   </div>
 
@@ -138,9 +161,23 @@
     let selectedStore = "All";
     let selectedCat = "All";
     let stealsOnly = false;
+    let endingSoonOnly = false;
     let sortByUnit = true;
     let travelMode = "walking";
     let basket = JSON.parse(localStorage.getItem("karama_basket") || "[]");
+
+    const STAPLES = [
+      { label: "Eggs", query: "egg", emoji: "🥚", regex: /\begg(s)?\b/i, fallback: 14.5 },
+      { label: "Chicken", query: "chicken", emoji: "🍗", regex: /\bchicken\b/i, fallback: 11.5 },
+      { label: "Milk", query: "milk", emoji: "🥛", regex: /\bmilk\b/i, fallback: 10.5 },
+      { label: "Prawns", query: "prawn", emoji: "🦐", regex: /\b(prawn|shrimp)s?\b/i, fallback: 22.0 },
+      { label: "King Fish", query: "king fish", emoji: "🐟", regex: /\bking\s*fish\b/i, fallback: 24.0 },
+      { label: "Onion", query: "onion", emoji: "🧅", regex: /\bonion(s)?\b/i, fallback: 3.5 },
+      { label: "Tomato", query: "tomato", emoji: "🍅", regex: /\btomato(es)?\b/i, fallback: 3.5 },
+      { label: "Cashew", query: "cashew", emoji: "🥜", regex: /\bcashew(s)?\b/i, fallback: 35.0 },
+      { label: "Dates", query: "dates", emoji: "🌴", regex: /\b(dates|khalas|khudri|madjool)\b/i, fallback: 12.0 },
+      { label: "Pista", query: "pista", emoji: "🟢", regex: /\b(pista|pistachio)s?\b/i, fallback: 44.0 }
+    ];
 
     const QUICK_CATS = [
       { label: "All", key: "All" },
@@ -170,6 +207,96 @@
       "jumbo": "Jumbo Electronics BurJuman, Dubai"
     };
 
+    const MONTHS = {
+      jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2,
+      apr: 3, april: 3, may: 4, jun: 5, june: 5, jul: 6, july: 6,
+      aug: 7, august: 7, sep: 8, sept: 8, september: 8,
+      oct: 9, october: 9, nov: 10, november: 10, dec: 11, december: 11
+    };
+
+    // Parse "Dec 31", "04 January", "Jan 4, 2027", etc. relative to today's date
+    function getDaysUntilExpiry(validStr) {
+      if (!validStr) return null;
+      const clean = String(validStr).replace(/,/g, " ").trim().toLowerCase();
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      let day = null, month = null, year = null;
+      const m1 = clean.match(/\b([a-z]{3,9})\s+(\d{1,2})(?:\s+(\d{4}))?\b/);
+      const m2 = clean.match(/\b(\d{1,2})\s+([a-z]{3,9})(?:\s+(\d{4}))?\b/);
+
+      if (m1 && MONTHS[m1[1]] !== undefined) {
+        month = MONTHS[m1[1]];
+        day = parseInt(m1[2], 10);
+        year = m1[3] ? parseInt(m1[3], 10) : null;
+      } else if (m2 && MONTHS[m2[2]] !== undefined) {
+        day = parseInt(m2[1], 10);
+        month = MONTHS[m2[2]];
+        year = m2[3] ? parseInt(m2[3], 10) : null;
+      } else {
+        return null;
+      }
+
+      if (!year) {
+        year = today.getFullYear();
+        if (today.getMonth() === 11 && month <= 1) year += 1;
+        else if (today.getMonth() === 0 && month >= 10) year -= 1;
+      }
+
+      const expDate = new Date(year, month, day);
+      return Math.round((expDate - today) / 86400000);
+    }
+
+    function renderScorecard() {
+      const container = document.getElementById("scorecard");
+      container.innerHTML = STAPLES.map(st => {
+        const matches = allItems
+          .filter(i => st.regex.test(`${i.item || ""}`))
+          .sort((a, b) => (Number(a.unit_price_numeric) || Number(a.offer_price) || 9999) - (Number(b.unit_price_numeric) || Number(b.offer_price) || 9999));
+
+        if (!matches.length) {
+          return `
+            <div class="staple-pill" onclick="quickSearch('${st.query}')">
+              <div class="staple-top"><span>${st.emoji} ${st.label}</span><span class="staple-sig none">NO FLYER</span></div>
+              <div class="staple-sub">Not on current flyers</div>
+            </div>
+          `;
+        }
+
+        const best = matches[0];
+        const metric = Number(best.unit_price_numeric) || Number(best.offer_price) || 0;
+        const hEntries = (priceHistory[normalizeHistoryKey(best)] || []).filter(e => Number(e.metric) > 0);
+        const ref = hEntries.length >= 2
+          ? hEntries.reduce((s, e) => s + Number(e.metric), 0) / hEntries.length
+          : st.fallback;
+
+        let cls = "fair", sigText = "FAIR";
+        if (best.is_30d_low || best.is_steal || metric <= ref * 0.95) {
+          cls = "buy"; sigText = "BUY NOW";
+        } else if (metric > ref * 1.05) {
+          cls = "wait"; sigText = "WAIT";
+        }
+
+        const priceTxt = best.unit_price || `AED ${Number(best.offer_price).toFixed(2)}`;
+        return `
+          <div class="staple-pill ${cls}" onclick="quickSearch('${st.query}')">
+            <div class="staple-top"><span>${st.emoji} ${st.label}</span><span class="staple-sig ${cls}">${sigText}</span></div>
+            <div class="staple-sub">${priceTxt} • ${best.store}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickSearch(term) {
+      const box = document.getElementById("search");
+      box.value = box.value.toLowerCase() === term.toLowerCase() ? "" : term;
+      selectedCat = "All";
+      selectedStore = "All";
+      buildCatChips();
+      buildStoreChips();
+      render();
+    }
+
     const STOP_WORDS = new Set(["per", "pack", "fresh", "the", "with", "and", "for", "pcs", "assorted", "premium"]);
 
     function itemTokens(str) {
@@ -180,7 +307,6 @@
         .filter(w => w.length > 2 && !STOP_WORDS.has(w));
     }
 
-    // Cross-reference multi-store basket against single-store alternatives in deals.json
     function buildSplitComparison() {
       const uniqueStores = [...new Set(basket.map(i => i.store).filter(Boolean))];
       if (uniqueStores.length < 2 || !allItems.length) return "";
@@ -206,7 +332,6 @@
           const bTokens = itemTokens(bItem.item);
           const bCat = String(bItem.category || "").toLowerCase();
 
-          // Find closest matching item at this candidate store
           const matches = storeItems.filter(sItem => {
             if (bCat && String(sItem.category || "").toLowerCase() !== bCat) return false;
             const sTokens = new Set(itemTokens(sItem.item));
@@ -482,6 +607,7 @@
           document.getElementById("meta").textContent =
             `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} active items` +
             (trackedCount ? ` • ${trackedCount} items in 30d history` : "");
+          renderScorecard();
           buildCatChips();
           buildStoreChips();
           render();
@@ -514,10 +640,12 @@
       let filtered = allItems.filter(i => {
         const matchStore = selectedStore === "All" || i.store === selectedStore;
         const matchCat = selectedCat === "All" || (i.category || "").toLowerCase() === selectedCat.toLowerCase();
-        const matchSteal = !stealsOnly || i.is_steal;
+        const matchSteal = !stealsOnly || i.is_steal || i.is_30d_low || i.is_watch_hit;
+        const daysLeft = getDaysUntilExpiry(i.valid_until);
+        const matchSoon = !endingSoonOnly || (daysLeft !== null && daysLeft >= 0 && daysLeft <= 1);
         const hay = `${i.item} ${i.category} ${i.store} ${i.pack_size}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
-        return matchStore && matchCat && matchSteal && matchQ;
+        return matchStore && matchCat && matchSteal && matchSoon && matchQ;
       });
 
       filtered.sort((a, b) => {
@@ -541,7 +669,13 @@
       grid.innerHTML = filtered.map((i, idx) => {
         const isAdded = basketKeys.has(itemKey(i));
         const hist = analyzeHistory(i);
-        const cardClass = i.is_steal ? 'steal' : (hist && hist.isFakeDiscount ? 'fake' : '');
+        const daysLeft = getDaysUntilExpiry(i.valid_until);
+        const soonBadge = daysLeft === 0
+          ? '<span class="badge soon">⏳ ENDS TODAY</span>'
+          : (daysLeft === 1 ? '<span class="badge soon">⏳ ENDS TOMORROW</span>' : '');
+        const cardClass = i.is_watch_hit
+          ? 'watch-hit'
+          : (i.is_steal ? 'steal' : (hist && hist.isFakeDiscount ? 'fake' : ''));
 
         return `
           <div class="card ${cardClass}">
@@ -550,8 +684,10 @@
               <div>
                 <div class="badges">
                   <span class="badge store">${i.store || 'Store'}</span>
+                  ${i.is_watch_hit ? '<span class="badge target">🎯 TARGET HIT</span>' : ''}
                   ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
                   ${i.is_30d_low ? '<span class="badge low">📉 30-DAY LOW</span>' : ''}
+                  ${soonBadge}
                   ${hist && hist.isFakeDiscount ? `<span class="badge fake" title="Claims ${hist.claimedPct}% off, but 30d avg is AED ${hist.avg.toFixed(2)}">⚠️ INFLATED MRP</span>` : ''}
                 </div>
                 <div class="title">${i.item}</div>
@@ -589,6 +725,11 @@
     document.getElementById("stealsBtn").addEventListener("click", (e) => {
       stealsOnly = !stealsOnly;
       e.target.classList.toggle("active", stealsOnly);
+      render();
+    });
+    document.getElementById("soonBtn").addEventListener("click", (e) => {
+      endingSoonOnly = !endingSoonOnly;
+      e.target.classList.toggle("soon-active", endingSoonOnly);
       render();
     });
     document.getElementById("sortBtn").addEventListener("click", (e) => {
