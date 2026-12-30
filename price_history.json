@@ -226,6 +226,11 @@
       "date": "2026-12-24",
       "metric": 1249.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1249.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|acer laptop aspire lite": [
@@ -729,6 +734,11 @@
       "date": "2026-12-29",
       "metric": 89.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 0.89,
+      "store": "Carrefour"
     }
   ],
   "pantry & other|davidoff cool water for": [
@@ -740,6 +750,11 @@
     {
       "date": "2026-12-29",
       "metric": 68.0,
+      "store": "LuLu Hypermarket"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 0.54,
       "store": "LuLu Hypermarket"
     }
   ],
@@ -753,6 +768,11 @@
       "date": "2026-12-29",
       "metric": 103.1,
       "store": "LuLu Hypermarket"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 1.03,
+      "store": "LuLu Hypermarket"
     }
   ],
   "pantry & other|leader sport sport cm003": [
@@ -760,11 +780,21 @@
       "date": "2026-12-23",
       "metric": 5.0,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 5.0,
+      "store": "Nesto"
     }
   ],
   "pantry & other|nike pacific womens laced": [
     {
       "date": "2026-12-23",
+      "metric": 79.39,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 79.39,
       "store": "Nesto"
     }
@@ -783,6 +813,11 @@
     {
       "date": "2026-12-26",
       "metric": 1.01,
+      "store": "Union Coop"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 100.8,
       "store": "Union Coop"
     }
   ],
@@ -1062,6 +1097,11 @@
       "date": "2026-12-24",
       "metric": 31.0,
       "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 13.95,
+      "store": "West Zone"
     }
   ],
   "chicken|seara chicken griller": [
@@ -1072,6 +1112,11 @@
     },
     {
       "date": "2026-12-29",
+      "metric": 11.95,
+      "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 11.95,
       "store": "West Zone"
     }
@@ -1588,11 +1633,21 @@
       "date": "2026-12-29",
       "metric": 469.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 469.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|laptop 15fc007one": [
     {
       "date": "2026-12-29",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 1999.0,
       "store": "Carrefour"
     }
@@ -1624,6 +1679,11 @@
   "electronics|motorola g37 dual sim": [
     {
       "date": "2026-12-29",
+      "metric": 499.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 499.0,
       "store": "Carrefour"
     }
@@ -1741,11 +1801,21 @@
       "date": "2026-12-29",
       "metric": 8.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 8.99,
+      "store": "Nesto"
     }
   ],
   "pantry & other|sunwhite calrose rice": [
     {
       "date": "2026-12-29",
+      "metric": 7.99,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 7.99,
       "store": "Nesto"
     }
@@ -1762,11 +1832,21 @@
       "date": "2026-12-29",
       "metric": 58.33,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 58.33,
+      "store": "Nesto"
     }
   ],
   "pantry & other|neskers peanut butter creamycrunchy": [
     {
       "date": "2026-12-29",
+      "metric": 14.68,
+      "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 14.68,
       "store": "Nesto"
     }
@@ -1776,11 +1856,21 @@
       "date": "2026-12-29",
       "metric": 27.98,
       "store": "Nesto"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 27.98,
+      "store": "Nesto"
     }
   ],
   "eggs|cosco white eggs medium": [
     {
       "date": "2026-12-29",
+      "metric": 0.43,
+      "store": "West Zone"
+    },
+    {
+      "date": "2026-12-30",
       "metric": 0.43,
       "store": "West Zone"
     }
@@ -2068,6 +2158,11 @@
       "date": "2026-12-29",
       "metric": 17.95,
       "store": "LuLu"
+    },
+    {
+      "date": "2026-12-30",
+      "metric": 17.95,
+      "store": "LuLu"
     }
   ],
   "pantry & other|tresemme shampoo keratin smooth": [
@@ -2188,6 +2283,531 @@
       "date": "2026-12-30",
       "metric": 17.95,
       "store": "LuLu"
+    }
+  ],
+  "electronics|samsung tab a11 smx135": [
+    {
+      "date": "2026-12-30",
+      "metric": 649.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|samsung uhd smart ua65u8000ohu": [
+    {
+      "date": "2026-12-30",
+      "metric": 1599.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|philips qled google 50pqt853056": [
+    {
+      "date": "2026-12-30",
+      "metric": 1199.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|northway google nw43gzu": [
+    {
+      "date": "2026-12-30",
+      "metric": 599.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|trister digital monitor 300bp": [
+    {
+      "date": "2026-12-30",
+      "metric": 59.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|sony ps5 slim 1tb": [
+    {
+      "date": "2026-12-30",
+      "metric": 3499.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|panasonic trimmer er206": [
+    {
+      "date": "2026-12-30",
+      "metric": 89.0,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|impex portable speaker 4001": [
+    {
+      "date": "2026-12-30",
+      "metric": 89.0,
+      "store": "Nesto"
+    }
+  ],
+  "snacks & favorites|sunshines breadmart special assorted": [
+    {
+      "date": "2026-12-30",
+      "metric": 9.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|cream silk conditioner assorted": [
+    {
+      "date": "2026-12-30",
+      "metric": 42.39,
+      "store": "Nesto"
+    }
+  ],
+  "fish & seafood|century tuna assorted": [
+    {
+      "date": "2026-12-30",
+      "metric": 27.76,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|golden swan pancit canton": [
+    {
+      "date": "2026-12-30",
+      "metric": 32.82,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|coco mama premium coconut": [
+    {
+      "date": "2026-12-30",
+      "metric": 29.95,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|barrio fiesta crispy joy": [
+    {
+      "date": "2026-12-30",
+      "metric": 39.52,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|super sun cooking frying": [
+    {
+      "date": "2026-12-30",
+      "metric": 7.0,
+      "store": "Nesto"
+    }
+  ],
+  "snacks & favorites|tiffany break time chocolate": [
+    {
+      "date": "2026-12-30",
+      "metric": 32.02,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|mama sita oyster sauce": [
+    {
+      "date": "2026-12-30",
+      "metric": 27.44,
+      "store": "Nesto"
+    }
+  ],
+  "snacks & favorites|americana butter cookies tin": [
+    {
+      "date": "2026-12-30",
+      "metric": 26.41,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|purefoods corned beef": [
+    {
+      "date": "2026-12-30",
+      "metric": 38.07,
+      "store": "Nesto"
+    }
+  ],
+  "milk|nestle coffee mate creamer": [
+    {
+      "date": "2026-12-30",
+      "metric": 19.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|ariel washing powder automatic": [
+    {
+      "date": "2026-12-30",
+      "metric": 8.44,
+      "store": "Nesto"
+    }
+  ],
+  "milk|bear brand fortified powdered": [
+    {
+      "date": "2026-12-30",
+      "metric": 43.3,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|crest tooth paste cavity": [
+    {
+      "date": "2026-12-30",
+      "metric": 19.96,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|nesto christmas tissue": [
+    {
+      "date": "2026-12-30",
+      "metric": 6.99,
+      "store": "Nesto"
+    }
+  ],
+  "snacks & favorites|nestle nesquik cereals bowl": [
+    {
+      "date": "2026-12-30",
+      "metric": 51.48,
+      "store": "Nesto"
+    }
+  ],
+  "milk|luna evaporated milk full": [
+    {
+      "date": "2026-12-30",
+      "metric": 10.77,
+      "store": "Nesto"
+    }
+  ],
+  "milk|nestle everyday milk powder": [
+    {
+      "date": "2026-12-30",
+      "metric": 47.05,
+      "store": "Nesto"
+    }
+  ],
+  "milk|luna condensed milk": [
+    {
+      "date": "2026-12-30",
+      "metric": 13.5,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|siblings light brown sugar": [
+    {
+      "date": "2026-12-30",
+      "metric": 11.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|natures choice lightraw dark": [
+    {
+      "date": "2026-12-30",
+      "metric": 11.98,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|fares fine brown sugar": [
+    {
+      "date": "2026-12-30",
+      "metric": 8.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|american garden pancake syrup": [
+    {
+      "date": "2026-12-30",
+      "metric": 14.09,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|fiesta sparkling fruit juice": [
+    {
+      "date": "2026-12-30",
+      "metric": 22.65,
+      "store": "Nesto"
+    }
+  ],
+  "milk|kdd thick cream": [
+    {
+      "date": "2026-12-30",
+      "metric": 17.98,
+      "store": "Nesto"
+    }
+  ],
+  "milk|nadec long life cream": [
+    {
+      "date": "2026-12-30",
+      "metric": 12.89,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|fresh caf instant coffee": [
+    {
+      "date": "2026-12-30",
+      "metric": 119.9,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|foco organic coconut water": [
+    {
+      "date": "2026-12-30",
+      "metric": 15.0,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|gulaman jelly mix powder": [
+    {
+      "date": "2026-12-30",
+      "metric": 79.6,
+      "store": "Nesto"
+    }
+  ],
+  "milk|fortified powdered milk drink": [
+    {
+      "date": "2026-12-30",
+      "metric": 53.03,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|horlicks standard": [
+    {
+      "date": "2026-12-30",
+      "metric": 11.99,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|nescafe gold": [
+    {
+      "date": "2026-12-30",
+      "metric": 152.58,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|super golden bihon rice": [
+    {
+      "date": "2026-12-30",
+      "metric": 21.98,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|mama sita tamarind seasoning": [
+    {
+      "date": "2026-12-30",
+      "metric": 64.95,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|maggi magic sarap all": [
+    {
+      "date": "2026-12-30",
+      "metric": 46.35,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|crispy fry ajinomoto breading": [
+    {
+      "date": "2026-12-30",
+      "metric": 48.23,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|knorr tamarind mix with": [
+    {
+      "date": "2026-12-30",
+      "metric": 90.45,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|white king fiesta spaghetti": [
+    {
+      "date": "2026-12-30",
+      "metric": 16.67,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|ivory rice vermicelli noodles": [
+    {
+      "date": "2026-12-30",
+      "metric": 12.25,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|longkou jumbo vermicelli": [
+    {
+      "date": "2026-12-30",
+      "metric": 23.96,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|knorr sinigang tamarind soup": [
+    {
+      "date": "2026-12-30",
+      "metric": 67.95,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|knorr cream mushroom soup": [
+    {
+      "date": "2026-12-30",
+      "metric": 56.56,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|knorr soup cream mushroom": [
+    {
+      "date": "2026-12-30",
+      "metric": 87.9,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|knorr broth cubes assorted": [
+    {
+      "date": "2026-12-30",
+      "metric": 83.17,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|barrio fiesta broth cubes": [
+    {
+      "date": "2026-12-30",
+      "metric": 66.5,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|mama sita annato food": [
+    {
+      "date": "2026-12-30",
+      "metric": 299.0,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|3jm cheese powder": [
+    {
+      "date": "2026-12-30",
+      "metric": 99.8,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|ajinomoto packet": [
+    {
+      "date": "2026-12-30",
+      "metric": 24.21,
+      "store": "Nesto"
+    }
+  ],
+  "pantry & other|emirates macaroni assorted": [
+    {
+      "date": "2026-12-30",
+      "metric": 9.99,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|cucumber per uae": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|okra per india uae": [
+    {
+      "date": "2026-12-30",
+      "metric": 5.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|beetroot per india uae": [
+    {
+      "date": "2026-12-30",
+      "metric": 2.99,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|pumpkin large per oman": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.89,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|white round cabbage per": [
+    {
+      "date": "2026-12-30",
+      "metric": 1.99,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|samsung mini led 65m70hauxzn": [
+    {
+      "date": "2026-12-30",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|jbl earbuds wave flex": [
+    {
+      "date": "2026-12-30",
+      "metric": 179.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|sony true wireless wfction": [
+    {
+      "date": "2026-12-30",
+      "metric": 219.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|mophi power bank redbull": [
+    {
+      "date": "2026-12-30",
+      "metric": 49.0,
+      "store": "Carrefour"
+    }
+  ],
+  "electronics|huawei tablet matepad kids": [
+    {
+      "date": "2026-12-30",
+      "metric": 699.0,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|maggi minutes noodles chickencurry": [
+    {
+      "date": "2026-12-30",
+      "metric": 9.95,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|nat chicken griller": [
+    {
+      "date": "2026-12-30",
+      "metric": 12.95,
+      "store": "West Zone"
+    }
+  ],
+  "pantry & other|pearl everyday long grain": [
+    {
+      "date": "2026-12-30",
+      "metric": 3.59,
+      "store": "West Zone"
+    }
+  ],
+  "chicken|sadia chicken griller 1000g": [
+    {
+      "date": "2026-12-30",
+      "metric": 13.95,
+      "store": "West Zone"
+    }
+  ],
+  "milk|lacnor full cream long": [
+    {
+      "date": "2026-12-30",
+      "metric": 14.95,
+      "store": "West Zone"
+    }
+  ],
+  "pantry & other|john west light meat": [
+    {
+      "date": "2026-12-30",
+      "metric": 5.66,
+      "store": "Carrefour"
+    }
+  ],
+  "vegetables|strawberry pack 250g egypt": [
+    {
+      "date": "2026-12-30",
+      "metric": 19.96,
+      "store": "Carrefour"
     }
   ]
 }
