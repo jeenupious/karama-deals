@@ -64,8 +64,13 @@
     .store-group h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); border-bottom: 1px solid #334155; padding-bottom: 4px; }
     .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
     .remove-btn { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 2px 6px; }
-    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-    .foot-btns { display: flex; gap: 8px; }
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .foot-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .foot-btns .btn { flex: 1; text-align: center; min-width: 120px; }
+    .mode-toggle { display: inline-flex; background: #0f172a; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .mode-btn { background: none; border: none; color: var(--muted); padding: 6px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: var(--blue); color: #082f49; }
   </style>
 </head>
 <body>
@@ -101,10 +106,17 @@
       </div>
       <div class="modal-body" id="basketBody"></div>
       <div class="modal-foot">
-        <div id="modalTotals" style="font-size:0.88rem;"></div>
+        <div class="foot-top">
+          <div id="modalTotals" style="font-size:0.88rem;"></div>
+          <div class="mode-toggle" title="Google Maps travel mode">
+            <button class="mode-btn active" id="modeWalk" onclick="setTravelMode('walking')">🚶 Walk</button>
+            <button class="mode-btn" id="modeDrive" onclick="setTravelMode('driving')">🚗 Drive</button>
+          </div>
+        </div>
         <div class="foot-btns">
-          <button class="btn" onclick="clearBasket()" style="color:#f87171;">Clear</button>
+          <button class="btn sort-active" onclick="openMapsRoute()">🗺️ Open Route in Maps</button>
           <button class="btn active" id="copyBtn" onclick="copyList()">📋 Copy for WhatsApp</button>
+          <button class="btn" onclick="clearBasket()" style="color:#f87171; flex:0 0 auto; min-width:auto;">Clear</button>
         </div>
       </div>
     </div>
@@ -116,6 +128,7 @@
     let selectedCat = "All";
     let stealsOnly = false;
     let sortByUnit = true;
+    let travelMode = "walking";
     let basket = JSON.parse(localStorage.getItem("karama_basket") || "[]");
 
     const QUICK_CATS = [
@@ -128,6 +141,53 @@
       { label: "🥜 Cashew, Dates & Pista", key: "Cashew, Dates & Pista" },
       { label: "🔌 Electronics", key: "Electronics" }
     ];
+
+    // Exact Al Karama / BurJuman branch locations for Google Maps routing
+    const STORE_LOCATIONS = {
+      "lulu": "LuLu Hypermarket Al Karama, Dubai",
+      "nesto": "Nesto Hypermarket Al Karama, Dubai",
+      "al madina": "Al Madina Hypermarket Al Karama, Dubai",
+      "day to day": "Day to Day Al Karama, Dubai",
+      "viva": "VIVA Supermarket Al Karama, Dubai",
+      "west zone": "West Zone Fresh Supermarket Al Karama, Dubai",
+      "km trading": "KM Trading Al Karama, Dubai",
+      "carrefour": "Carrefour Hypermarket BurJuman, Dubai",
+      "al maya": "Al Maya Supermarket Al Karama, Dubai",
+      "union coop": "Union Coop Al Karama, Dubai",
+      "sharaf dg": "Sharaf DG BurJuman, Dubai",
+      "al adil": "Al Adil Supermarket Al Karama, Dubai",
+      "centro": "Centro Discount Center Al Karama, Dubai",
+      "jumbo": "Jumbo Electronics BurJuman, Dubai"
+    };
+
+    function resolveStoreLocation(storeName) {
+      const low = (storeName || "").toLowerCase();
+      for (const [key, addr] of Object.entries(STORE_LOCATIONS)) {
+        if (low.includes(key)) return addr;
+      }
+      return `${storeName || "Supermarket"} Al Karama, Dubai`;
+    }
+
+    function setTravelMode(mode) {
+      travelMode = mode;
+      document.getElementById("modeWalk").classList.toggle("active", mode === "walking");
+      document.getElementById("modeDrive").classList.toggle("active", mode === "driving");
+    }
+
+    function openMapsRoute() {
+      const uniqueStores = [...new Set(basket.map(i => i.store).filter(Boolean))];
+      if (!uniqueStores.length) return;
+
+      const stops = uniqueStores.map(resolveStoreLocation);
+      const destination = stops[stops.length - 1];
+      const waypoints = stops.slice(0, -1).slice(0, 9); // Google Maps supports up to 9 waypoints
+
+      let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=${travelMode}`;
+      if (waypoints.length) {
+        url += `&waypoints=${encodeURIComponent(waypoints.join("|"))}`;
+      }
+      window.open(url, "_blank");
+    }
 
     function itemKey(i) {
       return `${i.store || ""}|${i.item || ""}|${i.offer_price || ""}`;
