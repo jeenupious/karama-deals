@@ -25,6 +25,13 @@ HISTORY_FILE = BASE_DIR / "price_history.json"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
+# Add any future favorite snacks/brands here
+FREQUENT_BUYS = [
+    "Loacker Wafers",
+    "Emirates Pofaki",
+    "Mr Krisps Cheez Balls",
+]
+
 STORE_URLS = [
     ("LuLu Hypermarket", "https://3orod.net/ae/en/store/lulu-hypermarket/?town=dubai"),
     ("Nesto", "https://3orod.net/ae/en/store/nesto/?town=dubai"),
@@ -71,6 +78,7 @@ WATCHLIST_RULES = """
 7. Dates (Khalas, Khudri, Sagai, Madjool): Steal if <= 10.00 AED/kg (Khalas) or <= 16.00 AED/kg (premium).
 8. Pistachios (Pista): Steal if <= 44.00 AED/kg (<= 22.00 AED for 500g).
 9. Electronics & Gadgets: Steal if >= 25% genuine discount on appliances, kitchen gadgets, TVs, or phones.
+10. Snacks & Favorites (Loacker Wafers, Emirates Pofaki, Mr Krisps Cheez Balls): Steal if >= 20% off regular price or strong multipack value.
 """
 
 HEADERS = {
@@ -134,7 +142,6 @@ def update_price_history(items: list[dict], today_iso: str) -> list[dict]:
 
 
 async def fetch_personal_watchlist(http: httpx.AsyncClient) -> list[dict]:
-    """Fetch user's /watch price targets from the Cloudflare Worker."""
     try:
         resp = await http.get(WATCHLIST_URL, timeout=10)
         if resp.status_code == 200:
@@ -145,7 +152,6 @@ async def fetch_personal_watchlist(http: httpx.AsyncClient) -> list[dict]:
 
 
 def apply_personal_watchlist(items: list[dict], rules: list[dict]) -> list[dict]:
-    """Flag any item matching a /watch rule at or below the target price."""
     hits = []
     for it in items:
         it["is_watch_hit"] = False
@@ -180,6 +186,64 @@ def format_watch_hits_html(hits: list[dict]) -> str:
         target = float(it.get("watch_target") or 0)
         lines.append(f"• {name}{pack} @ {store} — <b>AED {price:.2f}</b> (target ≤ {target:.2f}{unit})")
     return "\n".join(lines) + "\n\n"
+
+
+def fetch_online_frequent_buys(today_str: str) -> list[dict]:
+    """Use Gemini + Google Search Grounding to fetch live UAE online prices for FREQUENT_BUYS."""
+    if not FREQUENT_BUYS:
+        return []
+
+    products_str = ", ".join(FREQUENT_BUYS)
+    prompt = f"""
+    Today's date in Dubai, UAE is {today_str}.
+    Search current UAE online grocery & e-commerce prices (in AED) for these exact products:
+    {products_str}
+
+    Check across: Carrefour UAE (carrefouruae.com), LuLu Hypermarket UAE (gcc.luluhypermarket.com), Amazon.ae, Noon / Noon Minutes, Union Coop, and Kibsons.
+    Return ONLY a valid JSON object (no markdown fences, no commentary) with up to 12 verified current listings:
+    {{
+      "items": [
+        {{
+          "item": "Loacker Quadratini Napolitaner Wafers",
+          "pack_size": "250 g",
+          "store": "Carrefour Online",
+          "category": "Snacks & Favorites",
+          "offer_price": 14.95,
+          "regular_price": 18.50,
+          "unit_price": "AED 5.98/100g",
+          "unit_price_numeric": 5.98,
+          "valid_until": "Online Live",
+          "is_steal": false,
+          "image_url": "",
+          "flyer_url": "https://www.carrefouruae.com/..."
+        }}
+      ]
+    }}
+
+    RULES:
+    - Set `store` to the online retailer name (e.g., "Amazon.ae", "Carrefour Online", "LuLu Online", "Noon", "Union Coop Online").
+    - Set `category` strictly to "Snacks & Favorites".
+    - Only include listings where you found an actual current AED price.
+    - Mark `"is_steal": true` only if discounted >= 20% off regular price.
+    """
+    for attempt in range(2):
+        try:
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                    temperature=0.1,
+                ),
+            )
+            match = re.search(r"\{.*\}", resp.text or "", re.DOTALL)
+            if match:
+                data = json.loads(match.group(0))
+                return data.get("items", [])
+        except Exception as exc:
+            print(f"[WARN] Online Frequent Buys attempt {attempt + 1} failed: {exc}")
+            time.sleep(3)
+    return []
 
 
 async def discover_active_flyers(http: httpx.AsyncClient) -> list[dict]:
@@ -275,6 +339,7 @@ async def extract_flyer_content(http: httpx.AsyncClient, flyer: dict) -> dict:
 
 
 def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
+    favs = ", ".join(FREQUENT_BUYS)
     prompt = f"""
     Today's date in Dubai is: {today_str}.
     You are a Dubai supermarket price-indexing engine for Al Karama, Dubai.
@@ -284,11 +349,15 @@ def parse_batch_with_gemini(batch_blob: str, today_str: str) -> list[dict]:
     - COMPLETELY DROP any flyer or item whose end date is BEFORE {today_str}.
     - Only keep items active on or after {today_str} (or with no end date listed that appear current).
 
+    PRIORITY FREQUENT BUYS:
+    - ALWAYS extract these items FIRST if they appear anywhere in the batch: {favs}.
+    - Assign them to category `"Snacks & Favorites"`.
+
     EXTRACTION RULES:
-    - Extract up to 60 grocery, fresh food, household, and electronics items from this batch.
+    - Extract up to 60 grocery, fresh food, snacks, household, and electronics items from this batch.
     - Set `store` to the ACTUAL supermarket/retailer name (e.g., "Nesto", "LuLu Hypermarket", "VIVA", "Day to Day", "Al Madina", "Carrefour", "KM Trading", "West Zone", "Al Maya", "Union Coop", "Sharaf DG", "Al Adil", "Centro", "Jumbo"), NOT the aggregator name.
     - Assign each item to ONE of these exact categories:
-      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
+      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Snacks & Favorites", "Electronics", "Pantry & Other"
     - Calculate `unit_price` (string like "AED 9.33/kg") AND `unit_price_numeric` (number in AED per kg, per L, or per 30-egg tray).
     - Mark `"is_steal": true` ONLY if the item meets these strict thresholds:
       {WATCHLIST_RULES}
@@ -351,6 +420,7 @@ async def parse_vision_flyer(http: httpx.AsyncClient, v_flyer: dict, today_str: 
     if not parts:
         return []
 
+    favs = ", ".join(FREQUENT_BUYS)
     prompt = f"""
     Today's date in Dubai is: {today_str}.
     You are reading a Dubai supermarket flyer image for {v_flyer['store']} ({v_flyer['title']}).
@@ -360,11 +430,12 @@ async def parse_vision_flyer(http: httpx.AsyncClient, v_flyer: dict, today_str: 
     - If the flyer clearly shows an end date BEFORE {today_str}, return {{"items": []}}.
 
     EXTRACTION RULES:
-    - Read up to 25 clearly visible grocery, fresh food, or electronics deals from these flyer images.
+    - ALWAYS prioritize these frequent buys if visible: {favs} (category: "Snacks & Favorites").
+    - Read up to 25 clearly visible grocery, fresh food, snacks, or electronics deals from these flyer images.
     - Set `store` to the ACTUAL supermarket name visible on the flyer (or "{v_flyer['store']}").
     - Set `flyer_url` to "{v_flyer['url']}" and `image_url` to "".
     - Assign each item to ONE of these categories:
-      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Electronics", "Pantry & Other"
+      "Chicken", "Eggs", "Milk", "Fish & Seafood", "Vegetables", "Cashew, Dates & Pista", "Snacks & Favorites", "Electronics", "Pantry & Other"
     - Calculate `unit_price` (e.g., "AED 9.33/kg") and `unit_price_numeric` (number).
     - Mark `"is_steal": true` ONLY if it meets:
       {WATCHLIST_RULES}
@@ -441,6 +512,7 @@ def build_telegram_digest(steal_items: list[dict], today_str: str) -> str:
       🐟 <b>Fish &amp; Seafood</b>
       🥦 <b>Vegetables</b>
       🥜 <b>Cashew, Dates &amp; Pista</b>
+      🍿 <b>Snacks &amp; Favorites</b>
       🔌 <b>Top 5 Electronics &amp; Gadgets</b>
     - Format each bullet cleanly: • Item (Pack) @ Store — <b>AED X.XX</b> (Unit price, valid date). If `"is_30d_low": true`, append `📉 30-DAY LOW`.
     - Escape any & as &amp; in HTML. Do NOT use <br> or unsupported tags.
@@ -500,7 +572,7 @@ async def main():
     now_str = now.strftime("%d %b %Y, %I:%M %p GST")
     today_str = now.strftime("%d %b %Y")
     today_iso = now.strftime("%Y-%m-%d")
-    print(f"[{now_str}] Scanning 5 UAE flyer platforms + Vision Mode for Karama deals...")
+    print(f"[{now_str}] Scanning 5 UAE flyer platforms + Vision Mode + Online Frequent Buys...")
 
     async with httpx.AsyncClient(follow_redirects=True) as http:
         flyers, watch_rules = await asyncio.gather(
@@ -508,26 +580,30 @@ async def main():
             fetch_personal_watchlist(http),
         )
         print(f"Found {len(flyers)} flyer pages. Loaded {len(watch_rules)} personal /watch alerts.")
-        if not flyers:
-            return
-
-        extracted = await asyncio.gather(*(extract_flyer_content(http, f) for f in flyers))
-        text_pages = [e["text"] for e in extracted if e.get("mode") == "text"]
-        vision_flyers = [e for e in extracted if e.get("mode") == "vision"][:4]
-        print(f"Extracted {len(text_pages)} text flyers and {len(vision_flyers)} image-only flyers for Vision.")
 
         all_items = []
-        batch_size = 4
-        for i in range(0, len(text_pages), batch_size):
-            batch_blob = "\n\n".join(text_pages[i:i + batch_size])
-            batch_items = parse_batch_with_gemini(batch_blob, today_str)
-            all_items.extend(batch_items)
-            print(f"Text batch {i // batch_size + 1}: +{len(batch_items)} active items")
+        if flyers:
+            extracted = await asyncio.gather(*(extract_flyer_content(http, f) for f in flyers))
+            text_pages = [e["text"] for e in extracted if e.get("mode") == "text"]
+            vision_flyers = [e for e in extracted if e.get("mode") == "vision"][:4]
+            print(f"Extracted {len(text_pages)} text flyers and {len(vision_flyers)} image-only flyers for Vision.")
 
-        for vf in vision_flyers:
-            v_items = await parse_vision_flyer(http, vf, today_str)
-            all_items.extend(v_items)
-            print(f"Vision ({vf['store']}): +{len(v_items)} active items")
+            batch_size = 4
+            for i in range(0, len(text_pages), batch_size):
+                batch_blob = "\n\n".join(text_pages[i:i + batch_size])
+                batch_items = parse_batch_with_gemini(batch_blob, today_str)
+                all_items.extend(batch_items)
+                print(f"Text batch {i // batch_size + 1}: +{len(batch_items)} active items")
+
+            for vf in vision_flyers:
+                v_items = await parse_vision_flyer(http, vf, today_str)
+                all_items.extend(v_items)
+                print(f"Vision ({vf['store']}): +{len(v_items)} active items")
+
+        # Online Frequent Buys (Amazon.ae, Carrefour Online, LuLu Online, Noon, etc.)
+        online_items = fetch_online_frequent_buys(today_str)
+        all_items.extend(online_items)
+        print(f"Online Frequent Buys: +{len(online_items)} live listings")
 
         deduped = []
         seen_keys = set()
