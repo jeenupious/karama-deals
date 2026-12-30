@@ -65,6 +65,11 @@
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .modal-head h2 { margin: 0; font-size: 1.1rem; }
     .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+    .split-box { background: rgba(15,23,42,0.75); border: 1px solid var(--blue); border-radius: 12px; padding: 12px; margin-bottom: 16px; font-size: 0.84rem; line-height: 1.45; }
+    .split-box-title { font-weight: 800; color: var(--blue); margin-bottom: 6px; font-size: 0.88rem; }
+    .split-verdict { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(51,65,85,0.8); font-weight: 700; }
+    .split-verdict.good { color: #4ade80; }
+    .split-verdict.skip { color: #fbbf24; }
     .store-group { margin-bottom: 16px; }
     .store-group h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); border-bottom: 1px solid #334155; padding-bottom: 4px; }
     .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
@@ -165,7 +170,95 @@
       "jumbo": "Jumbo Electronics BurJuman, Dubai"
     };
 
-    // Matches karama_deal_spotter.py's normalize_item_key()
+    const STOP_WORDS = new Set(["per", "pack", "fresh", "the", "with", "and", "for", "pcs", "assorted", "premium"]);
+
+    function itemTokens(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, "")
+        .split(/\s+/)
+        .filter(w => w.length > 2 && !STOP_WORDS.has(w));
+    }
+
+    // Cross-reference multi-store basket against single-store alternatives in deals.json
+    function buildSplitComparison() {
+      const uniqueStores = [...new Set(basket.map(i => i.store).filter(Boolean))];
+      if (uniqueStores.length < 2 || !allItems.length) return "";
+
+      const candidateStores = [...new Set(allItems.map(i => i.store).filter(Boolean))];
+      let bestAlt = null;
+
+      for (const store of candidateStores) {
+        const storeItems = allItems.filter(i => i.store === store);
+        let matchedCount = 0;
+        let singleStoreTotal = 0;
+        let splitSubsetTotal = 0;
+
+        for (const bItem of basket) {
+          const bOffer = Number(bItem.offer_price) || 0;
+          if (bItem.store === store) {
+            matchedCount++;
+            singleStoreTotal += bOffer;
+            splitSubsetTotal += bOffer;
+            continue;
+          }
+
+          const bTokens = itemTokens(bItem.item);
+          const bCat = String(bItem.category || "").toLowerCase();
+
+          // Find closest matching item at this candidate store
+          const matches = storeItems.filter(sItem => {
+            if (bCat && String(sItem.category || "").toLowerCase() !== bCat) return false;
+            const sTokens = new Set(itemTokens(sItem.item));
+            return bTokens.some(t => sTokens.has(t));
+          });
+
+          if (matches.length) {
+            matches.sort((a, b) => (Number(a.unit_price_numeric) || Number(a.offer_price) || 9999) - (Number(b.unit_price_numeric) || Number(b.offer_price) || 9999));
+            matchedCount++;
+            singleStoreTotal += Number(matches[0].offer_price) || 0;
+            splitSubsetTotal += bOffer;
+          }
+        }
+
+        if (matchedCount >= 2) {
+          if (
+            !bestAlt ||
+            matchedCount > bestAlt.matchedCount ||
+            (matchedCount === bestAlt.matchedCount && singleStoreTotal < bestAlt.singleStoreTotal)
+          ) {
+            bestAlt = { store, matchedCount, singleStoreTotal, splitSubsetTotal };
+          }
+        }
+      }
+
+      if (!bestAlt) return "";
+
+      const diff = bestAlt.singleStoreTotal - bestAlt.splitSubsetTotal;
+      const isFullMatch = bestAlt.matchedCount === basket.length;
+      const scopeLabel = isFullMatch
+        ? `all ${basket.length} items`
+        : `${bestAlt.matchedCount} of ${basket.length} items on flyer`;
+
+      let verdictHtml = "";
+      if (diff <= 0) {
+        verdictHtml = `<div class="split-verdict skip">💡 ${bestAlt.store} matches or beats your split on ${scopeLabel} — save the extra walk!</div>`;
+      } else if (diff <= 5 && isFullMatch) {
+        verdictHtml = `<div class="split-verdict skip">💡 Splitting only saves AED ${diff.toFixed(2)} — 1 stop at ${bestAlt.store} might be easier.</div>`;
+      } else {
+        verdictHtml = `<div class="split-verdict good">✅ Splitting across ${uniqueStores.length} stores saves AED ${diff.toFixed(2)} over ${bestAlt.store} — worth the route!</div>`;
+      }
+
+      return `
+        <div class="split-box">
+          <div class="split-box-title">⚖️ Split vs. Single-Store Check</div>
+          <div>• <strong>Multi-Store Split (${uniqueStores.length} stores):</strong> AED ${bestAlt.splitSubsetTotal.toFixed(2)} <span style="color:#94a3b8;">(${scopeLabel})</span></div>
+          <div>• <strong>Best 1-Stop (${bestAlt.store}):</strong> AED ${bestAlt.singleStoreTotal.toFixed(2)}</div>
+          ${verdictHtml}
+        </div>
+      `;
+    }
+
     function normalizeHistoryKey(item) {
       const cat = String(item.category || "other").toLowerCase().trim();
       const name = String(item.item || "").toLowerCase().replace(/[^a-z0-9\s]/g, "");
@@ -187,13 +280,11 @@
       const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
       const current = Number(item.unit_price_numeric) || Number(item.offer_price) || vals[vals.length - 1];
 
-      // Fake discount check: claims >= 15% off regular_price, but current price is >= 98% of 30d avg
       const offer = Number(item.offer_price) || 0;
       const reg = Number(item.regular_price) || 0;
       const claimedDiscount = reg > offer && offer > 0 ? (reg - offer) / reg : 0;
       const isFakeDiscount = claimedDiscount >= 0.15 && current >= avg * 0.98 && !item.is_30d_low;
 
-      // Build inline SVG sparkline (100x24)
       const w = 100, h = 24, pad = 3;
       const range = max - min;
       const pts = vals.map((v, idx) => {
@@ -211,15 +302,7 @@
         </svg>
       `;
 
-      return {
-        min,
-        max,
-        avg,
-        count: entries.length,
-        isFakeDiscount,
-        claimedPct: Math.round(claimedDiscount * 100),
-        svg
-      };
+      return { min, max, avg, count: entries.length, isFakeDiscount, claimedPct: Math.round(claimedDiscount * 100), svg };
     }
 
     function resolveStoreLocation(storeName) {
@@ -333,7 +416,9 @@
       });
 
       const body = document.getElementById("basketBody");
-      body.innerHTML = Object.keys(grouped).sort().map(store => `
+      const splitHtml = buildSplitComparison();
+
+      body.innerHTML = splitHtml + Object.keys(grouped).sort().map(store => `
         <div class="store-group">
           <h3>🏪 ${store} (${grouped[store].length})</h3>
           ${grouped[store].map(i => `
