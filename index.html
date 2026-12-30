@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json" />
   <title>Karama Deal Finder</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --blue: #38bdf8; --warn: #f59e0b; --danger: #f87171; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 96px; max-width: 1020px; margin-inline: auto; }
     h1 { margin: 0 0 4px; font-size: 1.55rem; }
@@ -23,10 +23,11 @@
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-size: 0.82rem; }
     .chip.active { background: var(--blue); color: #082f49; border-color: var(--blue); font-weight: 700; }
-    .chip.cat-active { background: #f59e0b; color: #451a03; border-color: #f59e0b; font-weight: 700; }
+    .chip.cat-active { background: var(--warn); color: #451a03; border-color: var(--warn); font-weight: 700; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 14px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .card.steal { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,0.25); }
+    .card.fake { border-color: rgba(245,158,11,0.55); }
     .card-top { display: flex; gap: 10px; align-items: flex-start; }
     .thumb { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; flex-shrink: 0; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
@@ -34,8 +35,12 @@
     .badge.store { background: #334155; color: #e2e8f0; }
     .badge.steal { background: rgba(34,197,94,0.2); color: #4ade80; }
     .badge.low { background: rgba(56,189,248,0.2); color: #38bdf8; }
+    .badge.fake { background: rgba(245,158,11,0.2); color: #fbbf24; }
     .title { font-weight: 700; font-size: 0.96rem; line-height: 1.25; margin-bottom: 3px; }
     .sub { color: var(--muted); font-size: 0.8rem; }
+    .spark-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15,23,42,0.55); border: 1px solid rgba(51,65,85,0.7); border-radius: 8px; padding: 6px 8px; }
+    .spark-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+    .spark-meta strong { color: var(--text); }
     .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
     .price-row { display: flex; align-items: baseline; gap: 8px; }
     .price { font-size: 1.28rem; font-weight: 800; color: #4ade80; }
@@ -63,7 +68,7 @@
     .store-group { margin-bottom: 16px; }
     .store-group h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--blue); border-bottom: 1px solid #334155; padding-bottom: 4px; }
     .basket-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.88rem; }
-    .remove-btn { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 2px 6px; }
+    .remove-btn { background: none; border: none; color: var(--danger); cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 2px 6px; }
     .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
     .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .foot-btns { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -124,6 +129,7 @@
 
   <script>
     let allItems = [];
+    let priceHistory = {};
     let selectedStore = "All";
     let selectedCat = "All";
     let stealsOnly = false;
@@ -142,7 +148,6 @@
       { label: "🔌 Electronics", key: "Electronics" }
     ];
 
-    // Exact Al Karama / BurJuman branch locations for Google Maps routing
     const STORE_LOCATIONS = {
       "lulu": "LuLu Hypermarket Al Karama, Dubai",
       "nesto": "Nesto Hypermarket Al Karama, Dubai",
@@ -159,6 +164,63 @@
       "centro": "Centro Discount Center Al Karama, Dubai",
       "jumbo": "Jumbo Electronics BurJuman, Dubai"
     };
+
+    // Matches karama_deal_spotter.py's normalize_item_key()
+    function normalizeHistoryKey(item) {
+      const cat = String(item.category || "other").toLowerCase().trim();
+      const name = String(item.item || "").toLowerCase().replace(/[^a-z0-9\s]/g, "");
+      const words = name.split(/\s+/).filter(w => w.length > 2).slice(0, 4);
+      return `${cat}|${words.join(" ")}`;
+    }
+
+    function analyzeHistory(item) {
+      const key = normalizeHistoryKey(item);
+      const entries = (priceHistory[key] || [])
+        .filter(e => Number(e.metric) > 0)
+        .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+      if (entries.length < 2) return null;
+
+      const vals = entries.map(e => Number(e.metric));
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+      const current = Number(item.unit_price_numeric) || Number(item.offer_price) || vals[vals.length - 1];
+
+      // Fake discount check: claims >= 15% off regular_price, but current price is >= 98% of 30d avg
+      const offer = Number(item.offer_price) || 0;
+      const reg = Number(item.regular_price) || 0;
+      const claimedDiscount = reg > offer && offer > 0 ? (reg - offer) / reg : 0;
+      const isFakeDiscount = claimedDiscount >= 0.15 && current >= avg * 0.98 && !item.is_30d_low;
+
+      // Build inline SVG sparkline (100x24)
+      const w = 100, h = 24, pad = 3;
+      const range = max - min;
+      const pts = vals.map((v, idx) => {
+        const x = pad + (idx / (vals.length - 1)) * (w - pad * 2);
+        const y = range === 0 ? h / 2 : h - pad - ((v - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const lastPt = pts[pts.length - 1].split(",");
+      const dotColor = current <= avg ? "#4ade80" : "#fbbf24";
+
+      const svg = `
+        <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="flex-shrink:0;">
+          <polyline fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
+          <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3" fill="${dotColor}" />
+        </svg>
+      `;
+
+      return {
+        min,
+        max,
+        avg,
+        count: entries.length,
+        isFakeDiscount,
+        claimedPct: Math.round(claimedDiscount * 100),
+        svg
+      };
+    }
 
     function resolveStoreLocation(storeName) {
       const low = (storeName || "").toLowerCase();
@@ -180,7 +242,7 @@
 
       const stops = uniqueStores.map(resolveStoreLocation);
       const destination = stops[stops.length - 1];
-      const waypoints = stops.slice(0, -1).slice(0, 9); // Google Maps supports up to 9 waypoints
+      const waypoints = stops.slice(0, -1).slice(0, 9);
 
       let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=${travelMode}`;
       if (waypoints.length) {
@@ -318,15 +380,29 @@
 
     async function init() {
       updateBasketBar();
+      const ts = Date.now();
       try {
-        const res = await fetch("deals.json?v=" + Date.now());
-        const data = await res.json();
-        allItems = data.items || [];
-        document.getElementById("meta").textContent =
-          `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} active items across Karama`;
-        buildCatChips();
-        buildStoreChips();
-        render();
+        const [dealsRes, histRes] = await Promise.allSettled([
+          fetch("deals.json?v=" + ts),
+          fetch("price_history.json?v=" + ts)
+        ]);
+
+        if (histRes.status === "fulfilled" && histRes.value.ok) {
+          priceHistory = await histRes.value.json();
+        }
+        if (dealsRes.status === "fulfilled" && dealsRes.value.ok) {
+          const data = await dealsRes.value.json();
+          allItems = data.items || [];
+          const trackedCount = Object.keys(priceHistory).length;
+          document.getElementById("meta").textContent =
+            `Last updated: ${data.updated_at || "Just now"} • ${allItems.length} active items` +
+            (trackedCount ? ` • ${trackedCount} items in 30d history` : "");
+          buildCatChips();
+          buildStoreChips();
+          render();
+        } else {
+          throw new Error("deals.json missing");
+        }
       } catch (e) {
         document.getElementById("meta").textContent = "No deals.json found yet. Run the GitHub Action once to populate prices.";
       }
@@ -379,8 +455,11 @@
 
       grid.innerHTML = filtered.map((i, idx) => {
         const isAdded = basketKeys.has(itemKey(i));
+        const hist = analyzeHistory(i);
+        const cardClass = i.is_steal ? 'steal' : (hist && hist.isFakeDiscount ? 'fake' : '');
+
         return `
-          <div class="card ${i.is_steal ? 'steal' : ''}">
+          <div class="card ${cardClass}">
             <div class="card-top">
               ${i.image_url ? `<img class="thumb" src="${i.image_url}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ''}
               <div>
@@ -388,11 +467,21 @@
                   <span class="badge store">${i.store || 'Store'}</span>
                   ${i.is_steal ? '<span class="badge steal">🔥 STEAL</span>' : ''}
                   ${i.is_30d_low ? '<span class="badge low">📉 30-DAY LOW</span>' : ''}
+                  ${hist && hist.isFakeDiscount ? `<span class="badge fake" title="Claims ${hist.claimedPct}% off, but 30d avg is AED ${hist.avg.toFixed(2)}">⚠️ INFLATED MRP</span>` : ''}
                 </div>
                 <div class="title">${i.item}</div>
                 <div class="sub">${i.pack_size || ''} ${i.valid_until ? '• Valid ' + i.valid_until : ''}</div>
               </div>
             </div>
+            ${hist ? `
+              <div class="spark-row">
+                <div class="spark-meta">
+                  30d: <strong>${hist.min.toFixed(2)}–${hist.max.toFixed(2)}</strong><br>
+                  Avg: AED ${hist.avg.toFixed(2)} (${hist.count}d)
+                </div>
+                ${hist.svg}
+              </div>
+            ` : ''}
             <div class="card-bottom">
               <div>
                 <div class="price-row">
