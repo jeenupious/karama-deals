@@ -162,6 +162,11 @@
       "date": "2026-12-30",
       "metric": 13.95,
       "store": "West Zone"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 13.95,
+      "store": "West Zone"
     }
   ],
   "electronics|asus vivobook laptop": [
@@ -953,6 +958,11 @@
       "date": "2026-12-26",
       "metric": 4.99,
       "store": "Al Maya"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 2.99,
+      "store": "Al Maya"
     }
   ],
   "vegetables|carrot per": [
@@ -989,11 +999,21 @@
       "date": "2026-12-23",
       "metric": 25.98,
       "store": "Al Maya"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 23.98,
+      "store": "Al Maya"
     }
   ],
   "fish & seafood|sardine big 500gm": [
     {
       "date": "2026-12-23",
+      "metric": 9.98,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 9.98,
       "store": "Al Maya"
     }
@@ -1041,6 +1061,11 @@
     {
       "date": "2026-12-26",
       "metric": 3.99,
+      "store": "Al Maya"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1.99,
       "store": "Al Maya"
     }
   ],
@@ -1234,6 +1259,11 @@
       "date": "2026-12-31",
       "metric": 16.67,
       "store": "West Zone"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 16.67,
+      "store": "West Zone"
     }
   ],
   "electronics|leader sport sport cm003": [
@@ -1392,6 +1422,11 @@
     },
     {
       "date": "2026-12-29",
+      "metric": 3.99,
+      "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 3.99,
       "store": "Nesto"
     }
@@ -1613,6 +1648,11 @@
       "date": "2026-12-29",
       "metric": 4.5,
       "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 5.0,
+      "store": "Al Maya"
     }
   ],
   "chicken|seara chicken 12kg": [
@@ -1748,6 +1788,11 @@
       "date": "2026-12-31",
       "metric": 469.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 469.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|laptop 15fc007one": [
@@ -1763,6 +1808,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1999.0,
       "store": "Carrefour"
     }
@@ -1799,6 +1849,11 @@
       "date": "2026-12-31",
       "metric": 3999.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 3999.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|motorola g37 dual sim": [
@@ -1823,6 +1878,11 @@
       "date": "2026-12-29",
       "metric": 6.67,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 6.67,
+      "store": "Carrefour UAE"
     }
   ],
   "eggs|dana omega white eggs": [
@@ -1838,6 +1898,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 0.81,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 0.81,
       "store": "Carrefour"
     }
@@ -1857,6 +1922,11 @@
       "date": "2026-12-31",
       "metric": 4.22,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 4.0,
+      "store": "Carrefour UAE"
     }
   ],
   "vegetables|cucumber uae": [
@@ -1920,6 +1990,11 @@
       "date": "2026-12-29",
       "metric": 2.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 2.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|cabbage": [
@@ -1927,11 +2002,21 @@
       "date": "2026-12-29",
       "metric": 1.99,
       "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1.99,
+      "store": "Nesto"
     }
   ],
   "vegetables|pumpkin red": [
     {
       "date": "2026-12-29",
+      "metric": 1.99,
+      "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1.99,
       "store": "Nesto"
     }
@@ -2017,6 +2102,11 @@
     {
       "date": "2026-12-31",
       "metric": 0.43,
+      "store": "West Zone"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 12.95,
       "store": "West Zone"
     }
   ],
@@ -2110,6 +2200,11 @@
       "date": "2026-12-30",
       "metric": 1249.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1249.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|samsung galaxy a07 lte": [
@@ -2120,6 +2215,11 @@
     },
     {
       "date": "2026-12-30",
+      "metric": 599.9,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 599.9,
       "store": "Sharaf DG"
     }
@@ -2134,6 +2234,11 @@
       "date": "2026-12-30",
       "metric": 1699.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1699.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|huawei nova max": [
@@ -2144,6 +2249,11 @@
     },
     {
       "date": "2026-12-30",
+      "metric": 1449.0,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1449.0,
       "store": "Sharaf DG"
     }
@@ -2158,6 +2268,11 @@
       "date": "2026-12-30",
       "metric": 429.9,
       "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 429.9,
+      "store": "Sharaf DG"
     }
   ],
   "electronics|oppo reno16 cph2859": [
@@ -2168,6 +2283,11 @@
     },
     {
       "date": "2026-12-30",
+      "metric": 1799.9,
+      "store": "Sharaf DG"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1799.9,
       "store": "Sharaf DG"
     }
@@ -2206,6 +2326,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 96.99,
+      "store": "Carrefour UAE"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 96.99,
       "store": "Carrefour UAE"
     }
@@ -2264,6 +2389,11 @@
       "date": "2026-12-29",
       "metric": 0.81,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 0.81,
+      "store": "Carrefour UAE"
     }
   ],
   "chicken|sadia white chicken bag": [
@@ -2278,6 +2408,11 @@
       "date": "2026-12-29",
       "metric": 0.75,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 0.37,
+      "store": "Carrefour UAE"
     }
   ],
   "pantry & other|sunria cooking frying oil": [
@@ -2285,6 +2420,11 @@
       "date": "2026-12-29",
       "metric": 5.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 5.0,
+      "store": "Carrefour UAE"
     }
   ],
   "pantry & other|cadbury dairy milk chocolate": [
@@ -2361,6 +2501,11 @@
       "date": "2026-12-30",
       "metric": 12.17,
       "store": "West Zone"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 12.17,
+      "store": "West Zone"
     }
   ],
   "electronics|ninja air fryer": [
@@ -2415,6 +2560,11 @@
       "date": "2026-12-31",
       "metric": 3.6,
       "store": "Carrefour UAE"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 3.6,
+      "store": "Carrefour UAE"
     }
   ],
   "vegetables|cucumbers per local": [
@@ -2425,6 +2575,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 1.99,
+      "store": "Carrefour UAE"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1.99,
       "store": "Carrefour UAE"
     }
@@ -2444,6 +2599,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 12.99,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 12.99,
       "store": "Carrefour"
     }
@@ -2871,6 +3031,11 @@
       "date": "2026-12-31",
       "metric": 1.99,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1.99,
+      "store": "Carrefour"
     }
   ],
   "vegetables|okra per india uae": [
@@ -2881,6 +3046,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 5.99,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 5.99,
       "store": "Carrefour"
     }
@@ -2895,6 +3065,11 @@
       "date": "2026-12-31",
       "metric": 2.99,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 2.99,
+      "store": "Carrefour"
     }
   ],
   "vegetables|pumpkin large per oman": [
@@ -2905,6 +3080,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 1.89,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1.89,
       "store": "Carrefour"
     }
@@ -2919,6 +3099,11 @@
       "date": "2026-12-31",
       "metric": 1.99,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 1.99,
+      "store": "Carrefour"
     }
   ],
   "electronics|samsung mini led 65m70hauxzn": [
@@ -2929,6 +3114,11 @@
     },
     {
       "date": "2026-12-31",
+      "metric": 1999.0,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 1999.0,
       "store": "Carrefour"
     }
@@ -3026,6 +3216,11 @@
       "date": "2026-12-30",
       "metric": 5.66,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 5.66,
+      "store": "Carrefour UAE"
     }
   ],
   "vegetables|strawberry pack 250g egypt": [
@@ -3073,6 +3268,11 @@
   "cashew, dates & pista|cashew nut roasted w320": [
     {
       "date": "2026-12-31",
+      "metric": 31.98,
+      "store": "Nesto"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 31.98,
       "store": "Nesto"
     }
@@ -3320,6 +3520,11 @@
       "date": "2026-12-31",
       "metric": 89.0,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 89.0,
+      "store": "Carrefour"
     }
   ],
   "electronics|belkin soundform rhythm tws": [
@@ -3390,11 +3595,21 @@
       "date": "2026-12-31",
       "metric": 5.99,
       "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 5.99,
+      "store": "Carrefour"
     }
   ],
   "vegetables|premium eggplant per uae": [
     {
       "date": "2026-12-31",
+      "metric": 4.99,
+      "store": "Carrefour"
+    },
+    {
+      "date": "2027-01-02",
       "metric": 4.99,
       "store": "Carrefour"
     }
@@ -3439,12 +3654,248 @@
       "date": "2026-12-31",
       "metric": 12.99,
       "store": "Carrefour UAE"
+    },
+    {
+      "date": "2027-01-02",
+      "metric": 12.99,
+      "store": "Carrefour UAE"
     }
   ],
   "milk|carrefour fresh whole milk": [
     {
       "date": "2026-12-31",
       "metric": 4.0,
+      "store": "Carrefour UAE"
+    }
+  ],
+  "fish & seafood|fresh prawns": [
+    {
+      "date": "2027-01-02",
+      "metric": 17.98,
+      "store": "Nesto"
+    }
+  ],
+  "milk|marinum milk full cream": [
+    {
+      "date": "2027-01-02",
+      "metric": 5.0,
+      "store": "Nesto"
+    }
+  ],
+  "vegetables|carrot": [
+    {
+      "date": "2027-01-02",
+      "metric": 4.99,
+      "store": "Nesto"
+    }
+  ],
+  "electronics|macbook air supercharged": [
+    {
+      "date": "2027-01-02",
+      "metric": 5449.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|macbook neo love first": [
+    {
+      "date": "2027-01-02",
+      "metric": 3479.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "electronics|ipad air": [
+    {
+      "date": "2027-01-02",
+      "metric": 3899.0,
+      "store": "Sharaf DG"
+    }
+  ],
+  "pantry & other|india gate super basmati": [
+    {
+      "date": "2027-01-02",
+      "metric": 6.79,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "pantry & other|afia pure corn oil": [
+    {
+      "date": "2027-01-02",
+      "metric": 13.32,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "eggs|mazraa white large egg": [
+    {
+      "date": "2027-01-02",
+      "metric": 0.67,
+      "store": "Al Maya"
+    }
+  ],
+  "chicken|nat whole chicken 1200gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 10.83,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|potato per": [
+    {
+      "date": "2027-01-02",
+      "metric": 2.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|red pumpkin per": [
+    {
+      "date": "2027-01-02",
+      "metric": 1.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|white radish per": [
+    {
+      "date": "2027-01-02",
+      "metric": 2.99,
+      "store": "Al Maya"
+    }
+  ],
+  "vegetables|baby eggplant per": [
+    {
+      "date": "2027-01-02",
+      "metric": 3.99,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|golden grain basmati rice": [
+    {
+      "date": "2027-01-02",
+      "metric": 4.2,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|lipton tea bags 200s": [
+    {
+      "date": "2027-01-02",
+      "metric": 0.13,
+      "store": "Al Maya"
+    }
+  ],
+  "snacks & favorites|mms chocolate 150gm 82gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 43.06,
+      "store": "Al Maya"
+    }
+  ],
+  "milk|ain uht milk 4x1ltr": [
+    {
+      "date": "2027-01-02",
+      "metric": 4.0,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|pillsbury chakki atta 5kg": [
+    {
+      "date": "2027-01-02",
+      "metric": 3.6,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|aliyah sunflower oil 5ltr": [
+    {
+      "date": "2027-01-02",
+      "metric": 8.0,
+      "store": "Al Maya"
+    }
+  ],
+  "snacks & favorites|sprite fanta coca cola": [
+    {
+      "date": "2027-01-02",
+      "metric": 6.8,
+      "store": "Al Maya"
+    }
+  ],
+  "snacks & favorites|galaxy chocolate 2x80gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 62.44,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|nutella chocolate spread 400gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 39.98,
+      "store": "Al Maya"
+    }
+  ],
+  "snacks & favorites|quanta mini snacking mix": [
+    {
+      "date": "2027-01-02",
+      "metric": 38.18,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|nestle water 615ltr": [
+    {
+      "date": "2027-01-02",
+      "metric": 0.61,
+      "store": "Al Maya"
+    }
+  ],
+  "chicken|farm fresh chicken frank": [
+    {
+      "date": "2027-01-02",
+      "metric": 9.79,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|shrimp white 500gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 27.98,
+      "store": "Al Maya"
+    }
+  ],
+  "fish & seafood|mussels 500gm": [
+    {
+      "date": "2027-01-02",
+      "metric": 27.98,
+      "store": "Al Maya"
+    }
+  ],
+  "pantry & other|perfume davidoff adventure for": [
+    {
+      "date": "2027-01-02",
+      "metric": 890.0,
+      "store": "Carrefour"
+    }
+  ],
+  "pantry & other|perfume davidoff cool water": [
+    {
+      "date": "2027-01-02",
+      "metric": 544.0,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "pantry & other|perfume hugo boss bottled": [
+    {
+      "date": "2027-01-02",
+      "metric": 1031.0,
+      "store": "LuLu Hypermarket"
+    }
+  ],
+  "vegetables|strawberry pouch 250g egypt": [
+    {
+      "date": "2027-01-02",
+      "metric": 19.96,
+      "store": "Carrefour UAE"
+    }
+  ],
+  "snacks & favorites|cadbury dairy milk chocolate": [
+    {
+      "date": "2027-01-02",
+      "metric": 4.16,
       "store": "Carrefour UAE"
     }
   ]
